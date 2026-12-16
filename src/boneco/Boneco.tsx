@@ -26,7 +26,7 @@ export function CenaSvg({ cena, rotulo, className, caixa }: {
             <path key={`f${k}`} d={f.d} fill={f.cor} stroke={f.traco ? f.cor : undefined} strokeWidth={f.traco} strokeLinejoin="round" />
           ))}
           {c.destaques.map((f, k) => (
-            <path key={`d${k}`} d={f.d} fill={f.cor} fillOpacity={f.opacidade} stroke={f.cor} strokeOpacity={f.opacidade} strokeWidth={2} strokeLinejoin="round" />
+            <path key={`d${k}`} d={f.d} fill={f.cor} fillOpacity={f.opacidade} />
           ))}
         </g>
       ))}

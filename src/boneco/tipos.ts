@@ -90,6 +90,8 @@ export interface Animacao {
   equipamentos?: Equipamento[]
   /** Altura (y) da superfície onde os pés pisam, se não for o chão (ex.: a lona da esteira). */
   superficie?: number
+  /** Vista lateral: desenha o braço da frente atrás do tronco (mãos afastadas na barra, como no agachamento). */
+  bracoAtras?: boolean
   dobra?: Partial<Record<'cotoveloE' | 'cotoveloD' | 'joelhoE' | 'joelhoD', RegraDobra>>
 }
 

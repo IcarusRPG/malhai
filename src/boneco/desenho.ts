@@ -58,6 +58,21 @@ export function circulo(c: Vec, r: number): string {
 
 const poligono = (pts: Vec[]) => `M${pts.map(pt).join('L')}Z`
 
+/** Curva fechada suave: liga os pontos médios com curvas que passam perto de cada ponto. */
+function curvaFechada(pts: Vec[]): string {
+  const n = pts.length
+  const meio = (i: number): Vec => {
+    const [a, b] = [pts[i % n], pts[(i + 1) % n]]
+    return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
+  }
+  let d = `M${pt(meio(n - 1))}`
+  for (let i = 0; i < n; i++) d += `Q${pt(pts[i])} ${pt(meio(i))}`
+  return `${d}Z`
+}
+
+/** Perfil de fuso: largura total no meio do músculo, afinando até as pontas. */
+const fuso = (t: number) => Math.pow(Math.max(0, Math.sin(Math.PI * t)), 0.28)
+
 /** Espessura (raio) de cada parte do corpo nas duas pontas. */
 const RAIOS = {
   braco: [7.5, 6],
@@ -90,7 +105,7 @@ const TRONCO: Record<Vista, [number, number, number][]> = {
 }
 const TRACO_TRONCO = 6
 
-type Parte = 'tronco' | 'braco' | 'antebraco' | 'coxa' | 'canela'
+type Parte = 'tronco' | 'bacia' | 'braco' | 'antebraco' | 'coxa' | 'canela'
 type LadoDestaque = 'ant' | 'post' | 'centro' | 'externo'
 interface Regiao { parte: Parte; de: number; ate: number; lado: LadoDestaque }
 const R = (parte: Parte, de: number, ate: number, lado: LadoDestaque): Regiao => ({ parte, de, ate, lado })
@@ -99,7 +114,7 @@ const R = (parte: Parte, de: number, ate: number, lado: LadoDestaque): Regiao =>
 export const MUSCULOS: Record<Musculo, { nome: string; lateral: Regiao[]; frontal: Regiao[] }> = {
   quadriceps: { nome: 'Quadríceps', lateral: [R('coxa', 0.12, 0.88, 'ant')], frontal: [R('coxa', 0.12, 0.88, 'centro')] },
   'posterior-coxa': { nome: 'Posterior de coxa', lateral: [R('coxa', 0.15, 0.85, 'post')], frontal: [] },
-  gluteos: { nome: 'Glúteos', lateral: [R('tronco', 0, 0.16, 'post'), R('coxa', 0, 0.22, 'post')], frontal: [R('tronco', 0, 0.12, 'externo')] },
+  gluteos: { nome: 'Glúteos', lateral: [R('bacia', 0, 1, 'post')], frontal: [R('tronco', 0, 0.12, 'externo')] },
   panturrilha: { nome: 'Panturrilha', lateral: [R('canela', 0.08, 0.55, 'post')], frontal: [R('canela', 0.08, 0.5, 'externo')] },
   core: { nome: 'Abdômen e core', lateral: [R('tronco', 0.06, 0.6, 'ant')], frontal: [R('tronco', 0.06, 0.6, 'centro')] },
   lombar: { nome: 'Lombar', lateral: [R('tronco', 0.12, 0.45, 'post')], frontal: [] },
@@ -154,22 +169,38 @@ function bacia(q: Quadro, vista: Vista): string {
 }
 
 function destaqueTronco(q: Quadro, vista: Vista, r: Regiao): string[] {
-  const ss = amostras(r.de, r.ate)
+  const ss = amostras(r.de, r.ate, 12)
   const faixa = (de: number, ate: number) => {
-    // de/ate: fração da largura, positiva para a frente, negativa para trás
-    const lado = (k: number) => ss.map((s) => {
+    // de/ate: fração da largura, positiva para a frente, negativa para trás. A faixa tem forma de fuso.
+    const [c, h] = [(de + ate) / 2, (ate - de) / 2]
+    const lado = (sinal: number) => ss.map((s, i) => {
+      const k = c + sinal * h * fuso(i / (ss.length - 1))
       const { p, n } = eixoTronco(q, s)
       const [fr, tr] = larguraTronco(vista, s)
       return soma(p, esc(n, k >= 0 ? k * fr : k * tr))
     })
-    return poligono([...lado(ate), ...lado(de).reverse()])
+    return curvaFechada([...lado(1), ...lado(-1).slice(1, -1).reverse()])
   }
   switch (r.lado) {
-    case 'ant': return [faixa(0.2, 1.05)]
-    case 'post': return [faixa(-1.05, -0.2)]
-    case 'centro': return [faixa(-0.6, 0.6)]
-    case 'externo': return [faixa(0.55, 1.05), faixa(-1.05, -0.55)]
+    case 'ant': return [faixa(0.12, 0.98)]
+    case 'post': return [faixa(-0.98, -0.12)]
+    case 'centro': return [faixa(-0.62, 0.62)]
+    case 'externo': return [faixa(0.4, 0.98), faixa(-0.98, -0.4)]
   }
+}
+
+/** Glúteo na vista lateral: uma forma só, entre o fim do tronco e o alto da coxa, na parte de trás. */
+function destaqueGluteo(q: Quadro): string {
+  const { p, n } = eixoTronco(q, 0.04)
+  const tr = larguraTronco('lateral', 0.04)[1]
+  const noTronco = sub(p, esc(n, tr * 0.3))
+  const [a, b] = [q.posicoes.quadrilD, q.posicoes.joelhoD]
+  const u = sub(b, a)
+  const un: Vec = esc(u, 1 / Math.hypot(u[0], u[1]))
+  const tras: Vec = [-un[1], un[0]]
+  const naCoxa = soma(soma(a, esc(u, 0.16)), esc(tras, RAIOS.coxa[0] * 0.3))
+  const centro: Vec = [(noTronco[0] + naCoxa[0]) / 2, (noTronco[1] + naCoxa[1]) / 2]
+  return circulo(centro, 7)
 }
 
 /** Faixa de músculo dentro de um osso, sem sair do contorno. */
@@ -191,13 +222,14 @@ function destaqueMembro(a: Vec, b: Vec, r1: number, r2: number, r: Regiao, vista
       lado = 'ant'
     }
   }
-  const [k0, k1] = lado === 'centro' ? [-0.55, 0.55] : lado === 'post' ? [-0.95, -0.15] : [0.15, 0.95]
-  const ss = amostras(Math.max(0, r.de), Math.min(1, r.ate), 6)
-  const borda = (k: number) => ss.map((s) => {
+  const [k0, k1] = lado === 'centro' ? [-0.6, 0.6] : lado === 'post' ? [-0.92, -0.05] : [0.05, 0.92]
+  const [c, h] = [(k0 + k1) / 2, (k1 - k0) / 2]
+  const ss = amostras(Math.max(0, r.de), Math.min(1, r.ate), 10)
+  const borda = (sinal: number) => ss.map((s, i) => {
     const raio = r1 + (r2 - r1) * s
-    return soma(soma(a, esc(u, s)), esc(n, k * raio))
+    return soma(soma(a, esc(u, s)), esc(n, (c + sinal * h * fuso(i / (ss.length - 1))) * raio))
   })
-  return poligono([...borda(k1), ...borda(k0).reverse()])
+  return curvaFechada([...borda(1), ...borda(-1).slice(1, -1).reverse()])
 }
 
 interface Opcoes {
@@ -274,6 +306,7 @@ export function montarCena(ex: Exercicio, q: Quadro, opcoes: Opcoes): Cena {
         const op = nivel(m)
         if (!op) continue
         for (const reg of MUSCULOS[m][vista]) {
+          if (reg.parte === 'bacia') destaques.push({ d: destaqueGluteo(q), cor: CORES.destaque, opacidade: op })
           if (reg.parte !== 'tronco') continue
           for (const d of destaqueTronco(q, vista, reg)) destaques.push({ d, cor: CORES.destaque, opacidade: op })
         }
@@ -358,14 +391,16 @@ export function montarCena(ex: Exercicio, q: Quadro, opcoes: Opcoes): Cena {
     // Halteres: o primeiro é o da mão de trás, desenhado antes do braço de trás.
     const halterTras = presos.filter((e) => e.tipo === 'halteres').slice(0, 1)
     const frente = presos.filter((e) => !halterTras.includes(e))
+    const atras = !!ex.animacao.bracoAtras
     camadas.push(
       ...camadaSe(halterTras),
       braco('E', CORES.corpoTras),
       perna('E', CORES.corpoTras),
       ...camadaSe(parados),
+      ...(atras ? [braco('D', CORES.corpo)] : []),
       juntar(perna('D', CORES.corpo), tronco()),
       ...camadaSe(frente),
-      braco('D', CORES.corpo),
+      ...(atras ? [] : [braco('D', CORES.corpo)]),
     )
   } else {
     camadas.push(
@@ -404,7 +439,7 @@ export function cenaParaSvg(cena: Cena, opcoes: { chao?: boolean; tamanho?: numb
         ? `<path d="${f.d}" fill="${f.cor}" stroke="${f.cor}" stroke-width="${f.traco}" stroke-linejoin="round"/>`
         : `<path d="${f.d}" fill="${f.cor}"/>`)
     }
-    for (const f of c.destaques) partes.push(`<path d="${f.d}" fill="${f.cor}" fill-opacity="${f.opacidade ?? 1}" stroke="${f.cor}" stroke-opacity="${f.opacidade ?? 1}" stroke-width="2" stroke-linejoin="round"/>`)
+    for (const f of c.destaques) partes.push(`<path d="${f.d}" fill="${f.cor}" fill-opacity="${f.opacidade ?? 1}"/>`)
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${AREA.largura} ${AREA.altura}" width="${tamanho}" height="${tamanho}">${partes.join('')}</svg>`
 }

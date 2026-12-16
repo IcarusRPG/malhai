@@ -88,12 +88,12 @@
           "canelaD": 103,
           "peE": 70,
           "peD": 110,
-          "bracoE": -95,
-          "bracoD": 275,
-          "antebracoE": -100,
-          "antebracoD": 280,
-          "maoE": -105,
-          "maoD": 285
+          "bracoE": -105,
+          "bracoD": 285,
+          "antebracoE": -110,
+          "antebracoD": 290,
+          "maoE": -115,
+          "maoD": 295
         }
       }
     ],

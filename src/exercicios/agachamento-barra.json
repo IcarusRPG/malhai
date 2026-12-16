@@ -103,6 +103,7 @@
       "descida": 2.0,
       "pausa": 0.3,
       "subida": 1.2
-    }
+    },
+    "bracoAtras": true
   }
 }

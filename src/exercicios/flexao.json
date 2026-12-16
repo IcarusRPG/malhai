@@ -43,11 +43,11 @@
     ],
     "apoios": {
       "mao-esquerda": [
-        190,
+        176,
         280.4
       ],
       "mao-direita": [
-        190,
+        176,
         280.4
       ]
     },
@@ -75,12 +75,12 @@
           280.5
         ],
         "angulos": {
-          "tronco": -3.15,
-          "torax": -3.15,
-          "cabeca": 0,
-          "coxa": 176.85,
-          "canela": 176.85,
-          "pe": 78.8
+          "tronco": -0.6,
+          "torax": -0.6,
+          "cabeca": 4,
+          "coxa": 179.4,
+          "canela": 179.4,
+          "pe": 81.35
         }
       }
     ],
