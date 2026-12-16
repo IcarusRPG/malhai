@@ -1,0 +1,105 @@
+{
+  "id": "puxada-supinada",
+  "duracao": 3.0,
+  "modo": "ida-e-volta",
+  "principais": [
+    "dorsais"
+  ],
+  "secundarios": [
+    "biceps"
+  ],
+  "camera": {
+    "pos": [
+      -2.3,
+      0.9,
+      1.45
+    ],
+    "alvo": [
+      0,
+      -0.1,
+      1.1
+    ],
+    "lente": 36
+  },
+  "equipamento": [
+    {
+      "tipo": "polia",
+      "pos": [
+        0,
+        -0.85
+      ],
+      "alta": true,
+      "braco": 0.72,
+      "assento_y": 0.05,
+      "assento_z": 0.44,
+      "rolo": [
+        0.7,
+        -0.2
+      ]
+    },
+    {
+      "tipo": "barra",
+      "comprimento": 1.2,
+      "raio_anilha": 0
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0.02,
+        -0.4
+      ],
+      "bacia": 0,
+      "tronco": -6,
+      "pescoco": 4,
+      "pe_l": [
+        0.17,
+        -0.48,
+        0.071
+      ],
+      "pe_r": [
+        -0.17,
+        -0.48,
+        0.071
+      ],
+      "joelho_l": [
+        0.25,
+        -1.0,
+        1.2
+      ],
+      "joelho_r": [
+        -0.25,
+        -1.0,
+        1.2
+      ],
+      "cotovelo_l": [
+        0.5,
+        -0.3,
+        0.9
+      ],
+      "cotovelo_r": [
+        -0.5,
+        -0.3,
+        0.9
+      ],
+      "barra": [
+        0,
+        -0.1,
+        1.52
+      ],
+      "pega_l": 0.17,
+      "pega_r": -0.17,
+      "sentido_l": -1,
+      "sentido_r": 1
+    },
+    {
+      "tronco": -12,
+      "barra": [
+        0,
+        -0.24,
+        1.12
+      ]
+    }
+  ]
+}

@@ -1,0 +1,426 @@
+{
+  "id": "crossover-na-polia",
+  "duracao": 3.0,
+  "modo": "ida-e-volta",
+  "principais": [
+    "peitoral"
+  ],
+  "secundarios": [
+    "ombros",
+    "core"
+  ],
+  "camera": {
+    "pos": [
+      -1.4,
+      -2.9,
+      1.6
+    ],
+    "alvo": [
+      0,
+      0,
+      1.15
+    ],
+    "lente": 32
+  },
+  "equipamento": [
+    {
+      "tipo": "pecas",
+      "fixas": [
+        {
+          "forma": "caixa",
+          "tam": [
+            0.08,
+            0.08,
+            2.1
+          ],
+          "pos": [
+            1.0,
+            0.2,
+            1.05
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.08,
+            0.08,
+            2.1
+          ],
+          "pos": [
+            1.0,
+            0.0,
+            1.05
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.25,
+            0.5,
+            0.04
+          ],
+          "pos": [
+            1.0,
+            0.1,
+            0.02
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.22,
+            0.12,
+            0.6
+          ],
+          "pos": [
+            1.0,
+            0.1,
+            0.35
+          ],
+          "mat": "anilha"
+        },
+        {
+          "forma": "cilindro",
+          "raio": 0.05,
+          "comp": 0.03,
+          "pos": [
+            0.96,
+            0.1,
+            1.95
+          ],
+          "eixo": "X",
+          "mat": "aco"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.1,
+            0.32,
+            0.06
+          ],
+          "pos": [
+            1.0,
+            0.1,
+            2.12
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.08,
+            0.08,
+            2.1
+          ],
+          "pos": [
+            -1.0,
+            0.2,
+            1.05
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.08,
+            0.08,
+            2.1
+          ],
+          "pos": [
+            -1.0,
+            0.0,
+            1.05
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.25,
+            0.5,
+            0.04
+          ],
+          "pos": [
+            -1.0,
+            0.1,
+            0.02
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.22,
+            0.12,
+            0.6
+          ],
+          "pos": [
+            -1.0,
+            0.1,
+            0.35
+          ],
+          "mat": "anilha"
+        },
+        {
+          "forma": "cilindro",
+          "raio": 0.05,
+          "comp": 0.03,
+          "pos": [
+            -0.96,
+            0.1,
+            1.95
+          ],
+          "eixo": "X",
+          "mat": "aco"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.1,
+            0.32,
+            0.06
+          ],
+          "pos": [
+            -1.0,
+            0.1,
+            2.12
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            2.1,
+            0.08,
+            0.06
+          ],
+          "pos": [
+            0,
+            0.1,
+            2.15
+          ],
+          "mat": "metal"
+        }
+      ],
+      "moveis": [
+        {
+          "nome": "manopla_l",
+          "pivo": [
+            0.72,
+            -0.12,
+            1.48
+          ],
+          "partes": [
+            {
+              "forma": "cilindro",
+              "raio": 0.016,
+              "comp": 0.13,
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "eixo": "X",
+              "mat": "anilha"
+            },
+            {
+              "forma": "cilindro",
+              "raio": 0.006,
+              "comp": 0.09,
+              "pos": [
+                0.072,
+                0,
+                0.035
+              ],
+              "eixo": "Z",
+              "mat": "aco"
+            },
+            {
+              "forma": "cilindro",
+              "raio": 0.006,
+              "comp": 0.09,
+              "pos": [
+                -0.072,
+                0,
+                0.035
+              ],
+              "eixo": "Z",
+              "mat": "aco"
+            },
+            {
+              "forma": "cilindro",
+              "raio": 0.007,
+              "comp": 0.05,
+              "pos": [
+                0,
+                0,
+                0.08
+              ],
+              "eixo": "Z",
+              "mat": "aco"
+            }
+          ]
+        },
+        {
+          "nome": "manopla_r",
+          "pivo": [
+            -0.72,
+            -0.12,
+            1.48
+          ],
+          "partes": [
+            {
+              "forma": "cilindro",
+              "raio": 0.016,
+              "comp": 0.13,
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "eixo": "X",
+              "mat": "anilha"
+            },
+            {
+              "forma": "cilindro",
+              "raio": 0.006,
+              "comp": 0.09,
+              "pos": [
+                0.072,
+                0,
+                0.035
+              ],
+              "eixo": "Z",
+              "mat": "aco"
+            },
+            {
+              "forma": "cilindro",
+              "raio": 0.006,
+              "comp": 0.09,
+              "pos": [
+                -0.072,
+                0,
+                0.035
+              ],
+              "eixo": "Z",
+              "mat": "aco"
+            },
+            {
+              "forma": "cilindro",
+              "raio": 0.007,
+              "comp": 0.05,
+              "pos": [
+                0,
+                0,
+                0.08
+              ],
+              "eixo": "Z",
+              "mat": "aco"
+            }
+          ]
+        }
+      ],
+      "cabos": [
+        {
+          "de": [
+            0.96,
+            0.1,
+            1.93
+          ],
+          "ate": "manopla_l"
+        },
+        {
+          "de": [
+            -0.96,
+            0.1,
+            1.93
+          ],
+          "ate": "manopla_r"
+        }
+      ]
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0,
+        0
+      ],
+      "bacia": 12,
+      "tronco": 4,
+      "pe_l": [
+        0.14,
+        -0.18,
+        0.071
+      ],
+      "pe_r": [
+        -0.14,
+        0.2,
+        0.071
+      ],
+      "joelho_l": [
+        0.2,
+        -1.0,
+        0.5
+      ],
+      "joelho_r": [
+        -0.2,
+        -1.0,
+        0.5
+      ],
+      "cotovelo_l": [
+        0.9,
+        0.6,
+        1.2
+      ],
+      "cotovelo_r": [
+        -0.9,
+        0.6,
+        1.2
+      ],
+      "manopla_l": [
+        0,
+        0,
+        0
+      ],
+      "manopla_r": [
+        0,
+        0,
+        0
+      ],
+      "objeto_l": "manopla_l",
+      "objeto_r": "manopla_r",
+      "pega_l": 0,
+      "pega_r": 0,
+      "sentido_l": 1,
+      "sentido_r": -1,
+      "fechar": 1.0
+    },
+    {
+      "manopla_l": [
+        -0.64,
+        -0.4,
+        -0.42
+      ],
+      "manopla_r": [
+        0.64,
+        -0.4,
+        -0.42
+      ],
+      "cotovelo_l": [
+        0.9,
+        0.2,
+        1.0
+      ],
+      "cotovelo_r": [
+        -0.9,
+        0.2,
+        1.0
+      ]
+    }
+  ]
+}

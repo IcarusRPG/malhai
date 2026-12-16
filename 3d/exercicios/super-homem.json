@@ -1,0 +1,146 @@
+{
+  "id": "super-homem",
+  "duracao": 3.0,
+  "modo": "ida-e-volta",
+  "principais": [
+    "lombar",
+    "gluteos"
+  ],
+  "secundarios": [
+    "posterior-coxa",
+    "ombros"
+  ],
+  "camera": {
+    "pos": [
+      -2.4,
+      -1.6,
+      1.0
+    ],
+    "alvo": [
+      0,
+      -0.9,
+      0.3
+    ],
+    "lente": 36
+  },
+  "equipamento": [
+    {
+      "tipo": "tapete",
+      "pos": [
+        0,
+        -1.0
+      ],
+      "comprimento": 2.6
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0.0,
+        0.11
+      ],
+      "raiz_giro": [
+        90,
+        0,
+        0
+      ],
+      "pescoco": -4,
+      "pe_l": [
+        0.12,
+        0.02,
+        0.07
+      ],
+      "pe_r": [
+        -0.12,
+        0.02,
+        0.07
+      ],
+      "pe_l_giro": [
+        150,
+        0,
+        0
+      ],
+      "pe_r_giro": [
+        150,
+        0,
+        0
+      ],
+      "joelho_l": [
+        0.2,
+        -1.0,
+        -1.0
+      ],
+      "joelho_r": [
+        -0.2,
+        -1.0,
+        -1.0
+      ],
+      "cotovelo_l": [
+        0.4,
+        -1.9,
+        1.0
+      ],
+      "cotovelo_r": [
+        -0.4,
+        -1.9,
+        1.0
+      ],
+      "mao_l_livre": [
+        0.25,
+        -2.28,
+        0.05
+      ],
+      "mao_r_livre": [
+        -0.25,
+        -2.28,
+        0.05
+      ],
+      "mao_l_dedos": [
+        0,
+        -1,
+        0
+      ],
+      "mao_l_palma": [
+        0,
+        0,
+        -1
+      ],
+      "mao_r_dedos": [
+        0,
+        -1,
+        0
+      ],
+      "mao_r_palma": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "tronco": -14,
+      "pescoco": -10,
+      "bacia": -4,
+      "pe_l": [
+        0.12,
+        0.04,
+        0.27
+      ],
+      "pe_r": [
+        -0.12,
+        0.04,
+        0.27
+      ],
+      "mao_l_livre": [
+        0.25,
+        -2.2,
+        0.34
+      ],
+      "mao_r_livre": [
+        -0.25,
+        -2.2,
+        0.34
+      ]
+    }
+  ]
+}

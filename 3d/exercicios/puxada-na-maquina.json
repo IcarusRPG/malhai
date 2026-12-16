@@ -1,0 +1,306 @@
+{
+  "id": "puxada-na-maquina",
+  "duracao": 3.0,
+  "modo": "ida-e-volta",
+  "principais": [
+    "dorsais"
+  ],
+  "secundarios": [
+    "biceps",
+    "ombros"
+  ],
+  "camera": {
+    "pos": [
+      -2.4,
+      -1.4,
+      1.6
+    ],
+    "alvo": [
+      0,
+      0.05,
+      1.2
+    ],
+    "lente": 34
+  },
+  "equipamento": [
+    {
+      "tipo": "pecas",
+      "fixas": [
+        {
+          "forma": "caixa",
+          "tam": [
+            0.42,
+            0.4,
+            0.08
+          ],
+          "pos": [
+            0,
+            0.1,
+            0.46
+          ],
+          "mat": "estofado",
+          "chanfro": 0.025
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.08,
+            0.08,
+            0.42
+          ],
+          "pos": [
+            0,
+            0.1,
+            0.21
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "cilindro",
+          "raio": 0.06,
+          "comp": 0.44,
+          "pos": [
+            0,
+            -0.2,
+            0.72
+          ],
+          "eixo": "X",
+          "mat": "estofado",
+          "verts": 24
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.06,
+            0.06,
+            0.72
+          ],
+          "pos": [
+            0,
+            -0.25,
+            0.36
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.1,
+            0.1,
+            2.3
+          ],
+          "pos": [
+            0,
+            0.55,
+            1.15
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.9,
+            1.1,
+            0.04
+          ],
+          "pos": [
+            0,
+            0.15,
+            0.02
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.24,
+            0.14,
+            0.55
+          ],
+          "pos": [
+            0.35,
+            0.55,
+            0.3
+          ],
+          "mat": "anilha"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.1,
+            0.4,
+            0.1
+          ],
+          "pos": [
+            0,
+            0.45,
+            2.25
+          ],
+          "mat": "metal"
+        }
+      ],
+      "moveis": [
+        {
+          "nome": "alavanca",
+          "pivo": [
+            0,
+            0.5,
+            1.95
+          ],
+          "partes": [
+            {
+              "forma": "cilindro",
+              "raio": 0.05,
+              "comp": 0.16,
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "eixo": "X",
+              "mat": "aco"
+            },
+            {
+              "forma": "caixa",
+              "tam": [
+                0.05,
+                0.84,
+                0.05
+              ],
+              "pos": [
+                0,
+                -0.37,
+                -0.17
+              ],
+              "mat": "metal",
+              "giro": [
+                26.8,
+                0,
+                0
+              ]
+            },
+            {
+              "forma": "caixa",
+              "tam": [
+                0.7,
+                0.05,
+                0.05
+              ],
+              "pos": [
+                0,
+                -0.75,
+                -0.38
+              ],
+              "mat": "metal"
+            },
+            {
+              "forma": "cilindro",
+              "raio": 0.018,
+              "comp": 0.16,
+              "pos": [
+                0.32,
+                -0.75,
+                -0.3
+              ],
+              "eixo": "Z",
+              "mat": "anilha"
+            },
+            {
+              "forma": "cilindro",
+              "raio": 0.018,
+              "comp": 0.16,
+              "pos": [
+                -0.32,
+                -0.75,
+                -0.3
+              ],
+              "eixo": "Z",
+              "mat": "anilha"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0.1,
+        -0.4
+      ],
+      "tronco": -6,
+      "pescoco": 4,
+      "pe_l": [
+        0.17,
+        -0.45,
+        0.071
+      ],
+      "pe_r": [
+        -0.17,
+        -0.45,
+        0.071
+      ],
+      "joelho_l": [
+        0.25,
+        -1.0,
+        1.2
+      ],
+      "joelho_r": [
+        -0.25,
+        -1.0,
+        1.2
+      ],
+      "cotovelo_l": [
+        0.9,
+        0.3,
+        0.9
+      ],
+      "cotovelo_r": [
+        -0.9,
+        0.3,
+        0.9
+      ],
+      "alavanca_giro": [
+        0,
+        0,
+        0
+      ],
+      "objeto_l": "alavanca",
+      "objeto_r": "alavanca",
+      "pega_l": 0,
+      "pega_r": 0,
+      "ponto_l": [
+        0.32,
+        -0.75,
+        -0.3
+      ],
+      "ponto_r": [
+        -0.32,
+        -0.75,
+        -0.3
+      ],
+      "eixo_l": [
+        0,
+        0,
+        1
+      ],
+      "eixo_r": [
+        0,
+        0,
+        1
+      ],
+      "sentido_l": 1,
+      "sentido_r": 1,
+      "fechar": 1.0
+    },
+    {
+      "tronco": -12,
+      "alavanca_giro": [
+        32,
+        0,
+        0
+      ]
+    }
+  ]
+}

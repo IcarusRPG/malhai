@@ -1,0 +1,346 @@
+{
+  "id": "cadeira-extensora",
+  "duracao": 3.0,
+  "modo": "ida-e-volta",
+  "principais": [
+    "quadriceps"
+  ],
+  "secundarios": [],
+  "camera": {
+    "pos": [
+      -2.4,
+      -1.4,
+      1.3
+    ],
+    "alvo": [
+      0,
+      -0.2,
+      0.6
+    ],
+    "lente": 38
+  },
+  "equipamento": [
+    {
+      "tipo": "pecas",
+      "fixas": [
+        {
+          "forma": "caixa",
+          "tam": [
+            0.46,
+            0.46,
+            0.08
+          ],
+          "pos": [
+            0,
+            0.12,
+            0.44
+          ],
+          "mat": "estofado",
+          "chanfro": 0.025
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.46,
+            0.08,
+            0.62
+          ],
+          "pos": [
+            0,
+            0.38,
+            0.8
+          ],
+          "mat": "estofado",
+          "chanfro": 0.025,
+          "giro": [
+            -12,
+            0,
+            0
+          ]
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.08,
+            0.08,
+            0.4
+          ],
+          "pos": [
+            0,
+            0.12,
+            0.2
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.06,
+            0.06,
+            0.62
+          ],
+          "pos": [
+            0,
+            0.44,
+            0.62
+          ],
+          "mat": "metal",
+          "giro": [
+            -12,
+            0,
+            0
+          ]
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.7,
+            1.0,
+            0.04
+          ],
+          "pos": [
+            0.1,
+            0.0,
+            0.02
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.1,
+            0.1,
+            1.3
+          ],
+          "pos": [
+            0.6,
+            0.32,
+            0.65
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.26,
+            0.14,
+            0.5
+          ],
+          "pos": [
+            0.6,
+            0.18,
+            0.3
+          ],
+          "mat": "anilha"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.1,
+            0.5,
+            0.06
+          ],
+          "pos": [
+            0.45,
+            -0.05,
+            0.5
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "cilindro",
+          "raio": 0.022,
+          "comp": 0.28,
+          "pos": [
+            0.3,
+            0.08,
+            0.46
+          ],
+          "eixo": "Y",
+          "mat": "anilha"
+        },
+        {
+          "forma": "cilindro",
+          "raio": 0.022,
+          "comp": 0.28,
+          "pos": [
+            -0.3,
+            0.08,
+            0.46
+          ],
+          "eixo": "Y",
+          "mat": "anilha"
+        }
+      ],
+      "moveis": [
+        {
+          "nome": "alavanca",
+          "pivo": [
+            0,
+            -0.38,
+            0.5
+          ],
+          "partes": [
+            {
+              "forma": "caixa",
+              "tam": [
+                0.04,
+                0.04,
+                0.4
+              ],
+              "pos": [
+                0.3,
+                -0.075,
+                -0.17
+              ],
+              "mat": "metal"
+            },
+            {
+              "forma": "cilindro",
+              "raio": 0.045,
+              "comp": 0.08,
+              "pos": [
+                0.3,
+                0,
+                0
+              ],
+              "eixo": "X",
+              "mat": "aco"
+            },
+            {
+              "forma": "cilindro",
+              "raio": 0.06,
+              "comp": 0.5,
+              "pos": [
+                0,
+                -0.15,
+                -0.34
+              ],
+              "eixo": "X",
+              "mat": "estofado",
+              "verts": 24
+            },
+            {
+              "forma": "caixa",
+              "tam": [
+                0.6,
+                0.04,
+                0.04
+              ],
+              "pos": [
+                0.0,
+                -0.15,
+                -0.34
+              ],
+              "mat": "metal"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0.08,
+        -0.38
+      ],
+      "bacia": -10,
+      "tronco": -4,
+      "pescoco": 4,
+      "joelho_l": [
+        0.2,
+        -1.0,
+        1.0
+      ],
+      "joelho_r": [
+        -0.2,
+        -1.0,
+        1.0
+      ],
+      "cotovelo_l": [
+        0.6,
+        0.3,
+        0.6
+      ],
+      "cotovelo_r": [
+        -0.6,
+        0.3,
+        0.6
+      ],
+      "mao_l_livre": [
+        0.3,
+        0.08,
+        0.52
+      ],
+      "mao_r_livre": [
+        -0.3,
+        0.08,
+        0.52
+      ],
+      "mao_l_dedos": [
+        0,
+        -1,
+        0
+      ],
+      "mao_l_palma": [
+        -1,
+        0,
+        -0.3
+      ],
+      "mao_r_dedos": [
+        0,
+        -1,
+        0
+      ],
+      "mao_r_palma": [
+        1,
+        0,
+        -0.3
+      ],
+      "pe_l": [
+        0.12,
+        -0.46,
+        0.12
+      ],
+      "pe_r": [
+        -0.12,
+        -0.46,
+        0.12
+      ],
+      "alavanca_giro": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "pe_l": [
+        0.12,
+        -0.8,
+        0.48
+      ],
+      "pe_r": [
+        -0.12,
+        -0.8,
+        0.48
+      ],
+      "pe_l_giro": [
+        -70,
+        0,
+        0
+      ],
+      "pe_r_giro": [
+        -70,
+        0,
+        0
+      ],
+      "alavanca_giro": [
+        -78,
+        0,
+        0
+      ]
+    }
+  ]
+}

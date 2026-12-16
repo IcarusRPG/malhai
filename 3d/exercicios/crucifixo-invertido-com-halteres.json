@@ -1,0 +1,119 @@
+{
+  "id": "crucifixo-invertido-com-halteres",
+  "duracao": 3.0,
+  "modo": "ida-e-volta",
+  "principais": [
+    "ombros"
+  ],
+  "secundarios": [
+    "trapezio",
+    "dorsais"
+  ],
+  "camera": {
+    "pos": [
+      -1.9,
+      -2.2,
+      1.5
+    ],
+    "alvo": [
+      0,
+      -0.2,
+      0.85
+    ],
+    "lente": 40
+  },
+  "equipamento": [
+    {
+      "tipo": "halteres"
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0.1,
+        -0.07
+      ],
+      "bacia": 42,
+      "tronco": 4,
+      "pescoco": -12,
+      "cabeca": -10,
+      "pe_l": [
+        0.14,
+        0.0,
+        0.071
+      ],
+      "pe_r": [
+        -0.14,
+        0.0,
+        0.071
+      ],
+      "joelho_l": [
+        0.25,
+        -1.0,
+        0.5
+      ],
+      "joelho_r": [
+        -0.25,
+        -1.0,
+        0.5
+      ],
+      "cotovelo_l": [
+        0.5,
+        0.9,
+        1.4
+      ],
+      "cotovelo_r": [
+        -0.5,
+        0.9,
+        1.4
+      ],
+      "pega_l": 0,
+      "pega_r": 0,
+      "sentido_l": 1,
+      "sentido_r": 1,
+      "halter_l_giro": [
+        0,
+        0,
+        90
+      ],
+      "halter_r_giro": [
+        0,
+        0,
+        90
+      ],
+      "halter_l": [
+        0.19,
+        -0.25,
+        0.58
+      ],
+      "halter_r": [
+        -0.19,
+        -0.25,
+        0.58
+      ]
+    },
+    {
+      "halter_l": [
+        0.62,
+        -0.28,
+        0.95
+      ],
+      "halter_r": [
+        -0.62,
+        -0.28,
+        0.95
+      ],
+      "cotovelo_l": [
+        0.9,
+        0.2,
+        1.6
+      ],
+      "cotovelo_r": [
+        -0.9,
+        0.2,
+        1.6
+      ]
+    }
+  ]
+}

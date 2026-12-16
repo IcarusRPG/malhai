@@ -1,0 +1,98 @@
+{
+  "id": "triceps-na-polia-com-barra",
+  "duracao": 2.8,
+  "modo": "ida-e-volta",
+  "principais": [
+    "triceps"
+  ],
+  "secundarios": [
+    "core"
+  ],
+  "camera": {
+    "pos": [
+      -2.5,
+      -0.5,
+      1.4
+    ],
+    "alvo": [
+      0,
+      -0.15,
+      1.05
+    ],
+    "lente": 38
+  },
+  "equipamento": [
+    {
+      "tipo": "polia",
+      "pos": [
+        0,
+        -0.62
+      ],
+      "alta": true,
+      "braco": 0.34,
+      "assento": false
+    },
+    {
+      "tipo": "barra",
+      "comprimento": 0.55,
+      "raio_anilha": 0
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0,
+        0
+      ],
+      "bacia": 6,
+      "tronco": 2,
+      "pe_l": [
+        0.13,
+        0.02,
+        0.071
+      ],
+      "pe_r": [
+        -0.13,
+        0.02,
+        0.071
+      ],
+      "joelho_l": [
+        0.2,
+        -1.0,
+        0.5
+      ],
+      "joelho_r": [
+        -0.2,
+        -1.0,
+        0.5
+      ],
+      "cotovelo_l": [
+        0.3,
+        0.8,
+        0.9
+      ],
+      "cotovelo_r": [
+        -0.3,
+        0.8,
+        0.9
+      ],
+      "barra": [
+        0,
+        -0.3,
+        1.16
+      ],
+      "pega_l": 0.13,
+      "pega_r": -0.13,
+      "sentido_l": 1,
+      "sentido_r": -1
+    },
+    {
+      "barra": [
+        0,
+        -0.2,
+        0.8
+      ]
+    }
+  ]
+}

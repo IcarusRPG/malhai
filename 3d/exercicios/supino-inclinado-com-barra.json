@@ -1,0 +1,175 @@
+{
+  "id": "supino-inclinado-com-barra",
+  "duracao": 3.2,
+  "modo": "ida-e-volta",
+  "principais": [
+    "peitoral"
+  ],
+  "secundarios": [
+    "triceps",
+    "ombros"
+  ],
+  "camera": {
+    "pos": [
+      -2.1,
+      -1.1,
+      1.6
+    ],
+    "alvo": [
+      0,
+      0.25,
+      0.85
+    ],
+    "lente": 38
+  },
+  "equipamento": [
+    {
+      "tipo": "pecas",
+      "fixas": [
+        {
+          "forma": "caixa",
+          "tam": [
+            0.32,
+            0.36,
+            0.08
+          ],
+          "pos": [
+            0,
+            0.0,
+            0.42
+          ],
+          "mat": "estofado",
+          "chanfro": 0.025
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.32,
+            0.82,
+            0.08
+          ],
+          "pos": [
+            0,
+            0.4,
+            0.56
+          ],
+          "mat": "estofado",
+          "chanfro": 0.025,
+          "giro": [
+            35,
+            0,
+            0
+          ]
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.06,
+            0.06,
+            0.4
+          ],
+          "pos": [
+            0,
+            0.0,
+            0.2
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.06,
+            0.06,
+            0.5
+          ],
+          "pos": [
+            0,
+            0.5,
+            0.25
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.5,
+            1.1,
+            0.04
+          ],
+          "pos": [
+            0,
+            0.2,
+            0.02
+          ],
+          "mat": "metal"
+        }
+      ]
+    },
+    {
+      "tipo": "barra",
+      "comprimento": 1.8,
+      "raio_anilha": 0.15
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        -0.66,
+        -0.03
+      ],
+      "raiz_giro": [
+        -55,
+        0,
+        0
+      ],
+      "pescoco": 6,
+      "pe_l": [
+        0.2,
+        -0.5,
+        0.071
+      ],
+      "pe_r": [
+        -0.2,
+        -0.5,
+        0.071
+      ],
+      "joelho_l": [
+        0.5,
+        -1.0,
+        1.0
+      ],
+      "joelho_r": [
+        -0.5,
+        -1.0,
+        1.0
+      ],
+      "cotovelo_l": [
+        0.9,
+        0.8,
+        0.4
+      ],
+      "cotovelo_r": [
+        -0.9,
+        0.8,
+        0.4
+      ],
+      "barra": [
+        0,
+        0.42,
+        1.36
+      ],
+      "pega_l": 0.3,
+      "pega_r": -0.3,
+      "sentido_l": 1,
+      "sentido_r": -1
+    },
+    {
+      "barra": [
+        0,
+        0.47,
+        0.97
+      ]
+    }
+  ]
+}

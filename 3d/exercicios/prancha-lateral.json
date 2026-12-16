@@ -1,0 +1,132 @@
+{
+  "id": "prancha-lateral",
+  "duracao": 4.0,
+  "modo": "ida-e-volta",
+  "principais": [
+    "core"
+  ],
+  "secundarios": [
+    "gluteos",
+    "ombros"
+  ],
+  "camera": {
+    "pos": [
+      0.55,
+      -2.9,
+      1.0
+    ],
+    "alvo": [
+      0.65,
+      0,
+      0.32
+    ],
+    "lente": 38
+  },
+  "equipamento": [
+    {
+      "tipo": "tapete",
+      "pos": [
+        0.7,
+        0
+      ],
+      "comprimento": 0.7,
+      "largura": 2.0
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0,
+        0.1
+      ],
+      "raiz_giro": [
+        0,
+        73,
+        0
+      ],
+      "pe_l": [
+        0.03,
+        0,
+        0.08
+      ],
+      "pe_r": [
+        0.0,
+        0,
+        0.21
+      ],
+      "pe_l_giro": [
+        0,
+        73,
+        0
+      ],
+      "pe_r_giro": [
+        0,
+        73,
+        0
+      ],
+      "joelho_l": [
+        0.5,
+        -1.0,
+        0.3
+      ],
+      "joelho_r": [
+        0.5,
+        -1.0,
+        0.4
+      ],
+      "cotovelo_l": [
+        1.36,
+        0.05,
+        -1.0
+      ],
+      "cotovelo_r": [
+        0.8,
+        0.4,
+        1.5
+      ],
+      "mao_l_livre": [
+        1.36,
+        -0.32,
+        0.04
+      ],
+      "mao_l_dedos": [
+        0,
+        -1,
+        0
+      ],
+      "mao_l_palma": [
+        0,
+        0,
+        -1
+      ],
+      "mao_r_livre": [
+        0.9,
+        -0.06,
+        0.55
+      ]
+    },
+    {
+      "raiz_giro": [
+        0,
+        71,
+        0
+      ],
+      "pe_l_giro": [
+        0,
+        71,
+        0
+      ],
+      "pe_r_giro": [
+        0,
+        71,
+        0
+      ],
+      "raiz": [
+        0,
+        0,
+        0.11
+      ]
+    }
+  ]
+}

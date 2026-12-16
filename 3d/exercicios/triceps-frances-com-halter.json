@@ -1,0 +1,95 @@
+{
+  "id": "triceps-frances-com-halter",
+  "duracao": 3.0,
+  "modo": "ida-e-volta",
+  "principais": [
+    "triceps"
+  ],
+  "secundarios": [
+    "ombros",
+    "core"
+  ],
+  "camera": {
+    "pos": [
+      -2.5,
+      -0.9,
+      1.6
+    ],
+    "alvo": [
+      0,
+      0,
+      1.4
+    ],
+    "lente": 40
+  },
+  "equipamento": [
+    {
+      "tipo": "halteres",
+      "lados": [
+        "r"
+      ],
+      "peso": 1.4
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0,
+        0
+      ],
+      "pe_l": [
+        0.12,
+        0.0,
+        0.071
+      ],
+      "pe_r": [
+        -0.12,
+        0.0,
+        0.071
+      ],
+      "joelho_l": [
+        0.2,
+        -1.0,
+        0.5
+      ],
+      "joelho_r": [
+        -0.2,
+        -1.0,
+        0.5
+      ],
+      "halter_r": [
+        0,
+        0.02,
+        2.0
+      ],
+      "halter_r_giro": [
+        0,
+        90,
+        0
+      ],
+      "objeto_l": "halter_r",
+      "pega_l": -0.03,
+      "pega_r": 0.03,
+      "sentido_l": 1,
+      "sentido_r": -1,
+      "cotovelo_l": [
+        0.3,
+        -0.2,
+        2.5
+      ],
+      "cotovelo_r": [
+        -0.3,
+        -0.2,
+        2.5
+      ]
+    },
+    {
+      "halter_r": [
+        0,
+        0.26,
+        1.5
+      ]
+    }
+  ]
+}

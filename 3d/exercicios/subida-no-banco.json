@@ -1,0 +1,116 @@
+{
+  "id": "subida-no-banco",
+  "duracao": 3.4,
+  "modo": "ida-e-volta",
+  "principais": [
+    "quadriceps",
+    "gluteos"
+  ],
+  "secundarios": [
+    "posterior-coxa",
+    "panturrilha"
+  ],
+  "camera": {
+    "pos": [
+      -2.9,
+      -1.2,
+      1.5
+    ],
+    "alvo": [
+      0,
+      -0.25,
+      1.0
+    ],
+    "lente": 36
+  },
+  "equipamento": [
+    {
+      "tipo": "banco",
+      "pos": [
+        0,
+        -0.42
+      ],
+      "comprimento": 0.42,
+      "largura": 0.6,
+      "altura": 0.44
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0.02,
+        0
+      ],
+      "tronco": 2,
+      "pe_l": [
+        0.12,
+        0.02,
+        0.071
+      ],
+      "pe_r": [
+        -0.12,
+        -0.42,
+        0.511
+      ],
+      "joelho_l": [
+        0.2,
+        -1.0,
+        0.5
+      ],
+      "joelho_r": [
+        -0.2,
+        -1.0,
+        0.9
+      ],
+      "cotovelo_l": [
+        0.4,
+        0.5,
+        0.9
+      ],
+      "cotovelo_r": [
+        -0.4,
+        0.5,
+        0.9
+      ],
+      "mao_l_livre": [
+        0.24,
+        0.0,
+        0.86
+      ],
+      "mao_r_livre": [
+        -0.24,
+        0.0,
+        0.86
+      ]
+    },
+    {
+      "raiz": [
+        0,
+        -0.36,
+        0.43
+      ],
+      "bacia": 4,
+      "pe_l": [
+        0.12,
+        -0.12,
+        0.38
+      ],
+      "pe_l_giro": [
+        -20,
+        0,
+        0
+      ],
+      "mao_l_livre": [
+        0.24,
+        -0.38,
+        1.29
+      ],
+      "mao_r_livre": [
+        -0.24,
+        -0.38,
+        1.29
+      ]
+    }
+  ]
+}

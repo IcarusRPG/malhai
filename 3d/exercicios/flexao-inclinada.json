@@ -1,0 +1,139 @@
+{
+  "id": "flexao-inclinada",
+  "duracao": 3.0,
+  "modo": "ida-e-volta",
+  "principais": [
+    "peitoral",
+    "triceps"
+  ],
+  "secundarios": [
+    "ombros",
+    "core"
+  ],
+  "camera": {
+    "pos": [
+      -2.5,
+      -1.6,
+      1.1
+    ],
+    "alvo": [
+      0,
+      -0.65,
+      0.55
+    ],
+    "lente": 36
+  },
+  "equipamento": [
+    {
+      "tipo": "banco",
+      "pos": [
+        0,
+        -1.16
+      ],
+      "comprimento": 0.36,
+      "largura": 1.0,
+      "altura": 0.44
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0,
+        0.12
+      ],
+      "raiz_giro": [
+        55,
+        0,
+        0
+      ],
+      "pe_l": [
+        0.14,
+        -0.06,
+        0.12
+      ],
+      "pe_r": [
+        -0.14,
+        -0.06,
+        0.12
+      ],
+      "pe_l_giro": [
+        55,
+        0,
+        0
+      ],
+      "pe_r_giro": [
+        55,
+        0,
+        0
+      ],
+      "joelho_l": [
+        0.2,
+        -0.6,
+        -1.0
+      ],
+      "joelho_r": [
+        -0.2,
+        -0.6,
+        -1.0
+      ],
+      "cotovelo_l": [
+        0.75,
+        -0.7,
+        1.2
+      ],
+      "cotovelo_r": [
+        -0.75,
+        -0.7,
+        1.2
+      ],
+      "mao_l_livre": [
+        0.3,
+        -1.14,
+        0.48
+      ],
+      "mao_r_livre": [
+        -0.3,
+        -1.14,
+        0.48
+      ],
+      "mao_l_dedos": [
+        0,
+        -1,
+        0
+      ],
+      "mao_l_palma": [
+        0,
+        0,
+        -1
+      ],
+      "mao_r_dedos": [
+        0,
+        -1,
+        0
+      ],
+      "mao_r_palma": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "raiz_giro": [
+        64,
+        0,
+        0
+      ],
+      "pe_l_giro": [
+        64,
+        0,
+        0
+      ],
+      "pe_r_giro": [
+        64,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "agachamento-isometrico-na-parede",
+  "duracao": 4.0,
+  "modo": "ida-e-volta",
+  "principais": [
+    "quadriceps"
+  ],
+  "secundarios": [
+    "gluteos",
+    "core"
+  ],
+  "camera": {
+    "pos": [
+      -1.7,
+      -2.7,
+      1.05
+    ],
+    "alvo": [
+      0,
+      -0.2,
+      0.6
+    ],
+    "lente": 40
+  },
+  "equipamento": [
+    {
+      "tipo": "parede",
+      "pos": 0.2,
+      "face": -1
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0.05,
+        -0.47
+      ],
+      "bacia": -2,
+      "tronco": -4,
+      "pe_l": [
+        0.14,
+        -0.42,
+        0.071
+      ],
+      "pe_r": [
+        -0.14,
+        -0.42,
+        0.071
+      ],
+      "joelho_l": [
+        0.3,
+        -1.0,
+        0.6
+      ],
+      "joelho_r": [
+        -0.3,
+        -1.0,
+        0.6
+      ],
+      "cotovelo_l": [
+        0.5,
+        0.3,
+        0.4
+      ],
+      "cotovelo_r": [
+        -0.5,
+        0.3,
+        0.4
+      ],
+      "mao_l_livre": [
+        0.2,
+        -0.3,
+        0.52
+      ],
+      "mao_r_livre": [
+        -0.2,
+        -0.3,
+        0.52
+      ],
+      "mao_l_dedos": [
+        0,
+        -1,
+        0
+      ],
+      "mao_l_palma": [
+        0,
+        0,
+        -1
+      ],
+      "mao_r_dedos": [
+        0,
+        -1,
+        0
+      ],
+      "mao_r_palma": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "raiz": [
+        0,
+        0.05,
+        -0.46
+      ],
+      "tronco": -3
+    }
+  ]
+}

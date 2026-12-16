@@ -1,0 +1,288 @@
+{
+  "id": "panturrilha-sentado-na-maquina",
+  "duracao": 2.6,
+  "modo": "ida-e-volta",
+  "principais": [
+    "panturrilha"
+  ],
+  "secundarios": [],
+  "camera": {
+    "pos": [
+      -2.5,
+      -1.4,
+      1.2
+    ],
+    "alvo": [
+      0,
+      -0.25,
+      0.55
+    ],
+    "lente": 38
+  },
+  "equipamento": [
+    {
+      "tipo": "pecas",
+      "fixas": [
+        {
+          "forma": "caixa",
+          "tam": [
+            0.42,
+            0.4,
+            0.08
+          ],
+          "pos": [
+            0,
+            0.14,
+            0.44
+          ],
+          "mat": "estofado",
+          "chanfro": 0.025
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.08,
+            0.08,
+            0.4
+          ],
+          "pos": [
+            0,
+            0.14,
+            0.2
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.6,
+            0.2,
+            0.1
+          ],
+          "pos": [
+            0,
+            -0.5,
+            0.05
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.7,
+            1.1,
+            0.04
+          ],
+          "pos": [
+            0,
+            -0.15,
+            0.02
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.08,
+            0.08,
+            0.75
+          ],
+          "pos": [
+            0.3,
+            -0.35,
+            0.38
+          ],
+          "mat": "metal"
+        }
+      ],
+      "moveis": [
+        {
+          "nome": "apoio",
+          "pivo": [
+            0,
+            -0.3,
+            0.64
+          ],
+          "partes": [
+            {
+              "forma": "caixa",
+              "tam": [
+                0.46,
+                0.16,
+                0.08
+              ],
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "mat": "estofado",
+              "chanfro": 0.03
+            },
+            {
+              "forma": "caixa",
+              "tam": [
+                0.1,
+                0.06,
+                0.06
+              ],
+              "pos": [
+                0.27,
+                0,
+                0
+              ],
+              "mat": "metal"
+            },
+            {
+              "forma": "cilindro",
+              "raio": 0.02,
+              "comp": 0.18,
+              "pos": [
+                0.31,
+                -0.06,
+                0.08
+              ],
+              "eixo": "Z",
+              "mat": "anilha"
+            },
+            {
+              "forma": "cilindro",
+              "raio": 0.02,
+              "comp": 0.18,
+              "pos": [
+                -0.26,
+                -0.06,
+                0.08
+              ],
+              "eixo": "Z",
+              "mat": "anilha"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0.1,
+        -0.38
+      ],
+      "tronco": 4,
+      "pescoco": -4,
+      "joelho_l": [
+        0.2,
+        -1.0,
+        1.0
+      ],
+      "joelho_r": [
+        -0.2,
+        -1.0,
+        1.0
+      ],
+      "cotovelo_l": [
+        0.6,
+        0.3,
+        0.6
+      ],
+      "cotovelo_r": [
+        -0.6,
+        0.3,
+        0.6
+      ],
+      "pe_l": [
+        0.12,
+        -0.48,
+        0.16
+      ],
+      "pe_r": [
+        -0.12,
+        -0.48,
+        0.16
+      ],
+      "pe_l_giro": [
+        -15,
+        0,
+        0
+      ],
+      "pe_r_giro": [
+        -15,
+        0,
+        0
+      ],
+      "apoio": [
+        0,
+        0,
+        0
+      ],
+      "mao_l_livre": [
+        0.31,
+        -0.36,
+        0.74
+      ],
+      "mao_r_livre": [
+        -0.26,
+        -0.36,
+        0.74
+      ],
+      "mao_l_dedos": [
+        0,
+        0,
+        1
+      ],
+      "mao_l_palma": [
+        -1,
+        0,
+        0
+      ],
+      "mao_r_dedos": [
+        0,
+        0,
+        1
+      ],
+      "mao_r_palma": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "pe_l": [
+        0.12,
+        -0.48,
+        0.24
+      ],
+      "pe_r": [
+        -0.12,
+        -0.48,
+        0.24
+      ],
+      "pe_l_giro": [
+        30,
+        0,
+        0
+      ],
+      "pe_r_giro": [
+        30,
+        0,
+        0
+      ],
+      "apoio": [
+        0,
+        0,
+        0.08
+      ],
+      "mao_l_livre": [
+        0.31,
+        -0.36,
+        0.82
+      ],
+      "mao_r_livre": [
+        -0.26,
+        -0.36,
+        0.82
+      ]
+    }
+  ]
+}

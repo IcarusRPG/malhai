@@ -192,6 +192,33 @@ def manopla(eq):
     return centro
 
 
+def corda(eq):
+    """Corda de tríceps: duas pontas que saem da argola, com bolas nas pontas. Eixo Z sai do cabo."""
+    escuro = material_simples('anilha', '#2C2F36', 0.55)
+    aco = material_simples('aco', '#B8BCC4', 0.32, 0.9)
+    centro = bpy.data.objects.new('barra', None)
+    bpy.context.scene.collection.objects.link(centro)
+    cilindro('argola', 0.012, 0.05, aco, eixo='Z', pai=centro, pos=(0, 0, -0.05))
+    for s_ in (1, -1):
+        ponta = cilindro('corda', 0.013, 0.26, escuro, eixo='Z', pai=centro, pos=(s_ * 0.045, 0, 0.1))
+        ponta.rotation_euler = (0, math.radians(s_ * 20), 0)
+        cilindro('corda_bola', 0.022, 0.04, escuro, eixo='Z', pai=centro, pos=(s_ * 0.09, 0, 0.225))
+    return centro
+
+
+def triangulo(eq):
+    """Triângulo da remada: dois pegadores paralelos, perto um do outro, em pé (eixo Y)."""
+    escuro = material_simples('anilha', '#2C2F36', 0.55)
+    aco = material_simples('aco', '#B8BCC4', 0.32, 0.9)
+    centro = bpy.data.objects.new('barra', None)
+    bpy.context.scene.collection.objects.link(centro)
+    cilindro('argola', 0.008, 0.05, aco, eixo='Z', pai=centro, pos=(0, 0, -0.05))
+    for s_ in (1, -1):
+        cilindro('tri_lado', 0.009, 0.17, aco, eixo='Z', pai=centro, pos=(s_ * 0.03, 0, 0.05)).rotation_euler = (0, math.radians(s_ * 22), 0)
+        cilindro('tri_pega', 0.016, 0.12, escuro, eixo='Y', pai=centro, pos=(s_ * 0.06, 0, 0.13))
+    return centro
+
+
 def halteres(eq):
     """Um halter para cada mão: objetos 'halter_l' e 'halter_r', com o cabo no eixo X."""
     aco = material_simples('aco', '#B8BCC4', 0.32, 0.9)
@@ -227,7 +254,8 @@ def parede(eq):
     """Parede lisa: face voltada para +Y, em y = pos."""
     reboco = material_simples('parede', '#2A2D33', 0.9)
     y = eq.get('pos', -1.0)
-    caixa('parede', (2.4, 0.12, 2.4), (0, y - 0.06, 1.2), reboco, chanfro=0.0)
+    # face = 1: a parede olha para +Y (fica na frente da pessoa); -1: olha para -Y (fica atrás).
+    caixa('parede', (2.4, 0.12, 2.4), (0, y - 0.06 * eq.get('face', 1), 1.2), reboco, chanfro=0.0)
     return {}
 
 
@@ -245,11 +273,12 @@ def banco(eq):
     x, y = eq.get('pos', (0, 0))
     comp = eq.get('comprimento', 1.2)
     alt = eq.get('altura', 0.44)
-    caixa('banco_estofado', (0.30, comp, 0.08), (x, y, alt - 0.04), estofado, chanfro=0.025)
+    larg = eq.get('largura', 0.30)  # mais largo para apoiar as duas mãos (flexão inclinada, mergulho)
+    caixa('banco_estofado', (larg, comp, 0.08), (x, y, alt - 0.04), estofado, chanfro=0.025)
     caixa('banco_viga', (0.06, comp * 0.9, 0.05), (x, y, alt - 0.11), metal)
     for s in (1, -1):
         caixa('banco_pe', (0.05, 0.05, alt - 0.12), (x, y + s * comp * 0.38, (alt - 0.12) / 2), metal, chanfro=0.005)
-        caixa('banco_base', (0.42, 0.06, 0.04), (x, y + s * comp * 0.38, 0.02), metal, chanfro=0.005)
+        caixa('banco_base', (max(0.42, larg * 0.9), 0.06, 0.04), (x, y + s * comp * 0.38, 0.02), metal, chanfro=0.005)
     if eq.get('suporte'):
         ys = y + comp / 2 - 0.05
         for s in (1, -1):
@@ -285,6 +314,7 @@ def polia(eq):
         cilindro('polia_baixa', 0.05, 0.03, aco, pos=(x, py, pz), verts=32)
         estofado = material_simples('estofado', '#202228', 0.7)
         ay = eq.get('assento_y', y + 0.82)
+    if eq.get('alta') and eq.get('assento', True):
         caixa('assento', (0.4, 0.36, 0.08), (x, ay, eq.get('assento_z', 0.46)), estofado, chanfro=0.025)
         caixa('assento_coluna', (0.06, 0.06, 0.42), (x, ay, 0.21), metal, chanfro=0.005)
         caixa('assento_viga', (0.06, ay - y, 0.05), (x, (y + ay) / 2, 0.06), metal, chanfro=0.005)
@@ -292,10 +322,11 @@ def polia(eq):
         for s in (1, -1):
             cilindro('rolo', 0.06, 0.2, estofado, pos=(x + s * 0.13, ry, rz), verts=24)
         caixa('rolo_suporte', (0.05, 0.05, rz - 0.06), (x, ry - 0.05, (rz - 0.06) / 2), metal, chanfro=0.005)
+    if eq.get('alta'):
         saida = Vector((x, py, pz - 0.05))
     else:
         # Polia baixa na frente da torre.
-        pz = 0.18
+        pz = eq.get('altura', 0.18)  # mais alta para a puxada para o rosto e a remada sentada
         py = y + 0.24
         caixa('braco_polia', (0.05, 0.24, 0.05), (x, y + 0.12, pz), metal, chanfro=0.005)
         cilindro('polia_baixa', 0.045, 0.03, aco, pos=(x, py, pz), verts=32)
@@ -305,6 +336,59 @@ def polia(eq):
     cabo = cilindro('cabo', 0.004, 1, cabo_m, eixo='Z')
     return {'pilha': pilha, 'cabo': cabo, 'cabo_torre': cabo_torre, 'saida': saida,
             'topo': Vector((x, y, alt - 0.08)), 'pilha_topo0': Vector((x, y, 0.1 + 9 * 0.05 + 0.03))}
+
+
+CORES = {'metal': ('#4A4E57', 0.45, 0.6), 'aco': ('#B8BCC4', 0.32, 0.9), 'estofado': ('#202228', 0.7, 0.0),
+         'anilha': ('#2C2F36', 0.55, 0.0)}
+
+
+def forma(f, pai=None):
+    """Uma peça descrita no JSON: caixa ou cilindro, com material pelo nome."""
+    cor, rug, met = CORES[f.get('mat', 'metal')]
+    mat = material_simples(f.get('mat', 'metal'), cor, rug, met)
+    if f['forma'] == 'caixa':
+        o = caixa('peca', f['tam'], f['pos'], mat, pai=pai, chanfro=f.get('chanfro', 0.01))
+    elif f['forma'] == 'esfera':
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=f['raio'], segments=32, ring_count=16, location=(0, 0, 0))
+        o = bpy.context.active_object
+        o.name = 'peca'
+        o.scale = f.get('escala', (1, 1, 1))
+        bpy.ops.object.transform_apply(scale=True)
+        o.location = f['pos']
+        o.data.materials.append(mat)
+        bpy.ops.object.shade_smooth()
+        if pai:
+            o.parent = pai
+    else:
+        o = cilindro('peca', f['raio'], f['comp'], mat, eixo=f.get('eixo', 'X'), pai=pai, pos=f['pos'], verts=f.get('verts', 32))
+    if 'giro' in f:
+        o.rotation_euler = [math.radians(g) for g in f['giro']]
+    return o
+
+
+CABOS = []
+
+
+def pecas(eq):
+    """Máquina montada no JSON. 'fixas': peças paradas. 'moveis': grupos com um pivô, que giram
+    (pose['<nome>_giro'], graus) ou andam (pose['<nome>'], deslocamento) quadro a quadro."""
+    for f in eq.get('fixas', []):
+        forma(f)
+    objs = {}
+    for m in eq.get('moveis', []):
+        centro = bpy.data.objects.new(m['nome'], None)
+        bpy.context.scene.collection.objects.link(centro)
+        centro.location = m['pivo']
+        centro['pivo'] = list(m['pivo'])
+        for f in m['partes']:
+            forma(f, pai=centro)
+        objs[m['nome']] = centro
+    # Cabos que ligam um ponto fixo (polia no alto) a uma peça móvel (pegador): esticados a cada quadro.
+    cabo_m = material_simples('cabo', '#15161A', 0.5)
+    for c in eq.get('cabos', []):
+        o = cilindro('cabo_peca', 0.004, 1, cabo_m, eixo='Z')
+        CABOS.append((o, Vector(c['de']), c['ate']))
+    return objs
 
 
 def esticar(obj, a, b):
@@ -380,6 +464,10 @@ def aplicar(rig, h, cfg, p, objs, pegadas, quadro):
         b = objs['barra']
         b.location = p['barra']
         b.rotation_euler = [math.radians(a) for a in p.get('barra_giro', (0, 0, 0))]
+    for nome in objs.get('moveis', ()):
+        o = objs[nome]
+        o.location = Vector(o['pivo']) + Vector(p.get(nome, (0, 0, 0)))
+        o.rotation_euler = [math.radians(g) for g in p.get(f'{nome}_giro', (0, 0, 0))]
     for lado in ('l', 'r'):
         if f'halter_{lado}' in objs:
             b = objs[f'halter_{lado}']
@@ -404,8 +492,10 @@ def aplicar(rig, h, cfg, p, objs, pegadas, quadro):
         if f'pega_{lado}' not in p or segura is None:
             continue
         b = segura.matrix_world
-        eixo = (b.to_3x3() @ Vector((1, 0, 0))).normalized()
-        ponto = b @ Vector((p[f'pega_{lado}'], 0, 0))
+        # eixo_<lado>: direção do pegador no espaço do objeto (pegador vertical de máquina: [0, 0, 1]).
+        eixo = (b.to_3x3() @ Vector(p.get(f'eixo_{lado}', (1, 0, 0)))).normalized()
+        # ponto_<lado>: onde a mão segura, no espaço do objeto (pegadores de máquina, fora do pivô).
+        ponto = b @ Vector(p.get(f'ponto_{lado}', (p[f'pega_{lado}'], 0, 0)))
         ombro = rig.matrix_world @ pb[f'upperarm_{lado}'].head
         z = ombro - ponto
         z = (z - eixo * z.dot(eixo)).normalized()
@@ -420,7 +510,7 @@ def aplicar(rig, h, cfg, p, objs, pegadas, quadro):
         e = bpy.data.objects[f'mao_{lado}']
         e.location = M.translation
         e.rotation_quaternion = M.to_quaternion()
-    segurando = 'barra' in objs or 'halter_l' in objs or 'halter_r' in objs
+    segurando = 'barra' in objs or 'halter_l' in objs or 'halter_r' in objs or p.get('fechar') is not None
     humano.fechar_maos(rig, p.get('fechar', 1.0) if segurando else 0.0,
                        tuple(l for l in ('l', 'r') if f'pega_{l}' in p) or ('l', 'r'))
     for lado in ('l', 'r'):
@@ -449,6 +539,13 @@ def aplicar(rig, h, cfg, p, objs, pegadas, quadro):
         sobe = max(0.0, (argola - pol['saida']).length - pol['comprimento0'])
         pol['pilha'].location = (0, 0, sobe)
         esticar(pol['cabo_torre'], pol['pilha_topo0'] + Vector((0, 0, sobe)), pol['topo'])
+    for o, origem, alvo in CABOS:
+        esticar(o, origem, bpy.data.objects[alvo].matrix_world.translation)
+        for k in ('location', 'rotation_quaternion', 'scale'):
+            o.keyframe_insert(k, frame=quadro)
+    if 'cabo_livre' in objs:
+        cabo, origem = objs['cabo_livre']
+        esticar(cabo, origem, objs['barra'].matrix_world.translation)
     # Chaves deste quadro.
     for b in pb:
         b.keyframe_insert('location', frame=quadro)
@@ -458,7 +555,7 @@ def aplicar(rig, h, cfg, p, objs, pegadas, quadro):
         o.keyframe_insert('location', frame=quadro)
         o.keyframe_insert('rotation_quaternion', frame=quadro)
     for o in bpy.data.objects:
-        if o.name in ('barra', 'pilha', 'cabo', 'cabo_torre', 'halter_l', 'halter_r'):
+        if o.name in ('barra', 'pilha', 'cabo', 'cabo_torre', 'halter_l', 'halter_r') or o.name in objs.get('moveis', ()):
             o.keyframe_insert('location', frame=quadro)
             if o.rotation_mode == 'QUATERNION':
                 o.keyframe_insert('rotation_quaternion', frame=quadro)
@@ -469,6 +566,7 @@ def aplicar(rig, h, cfg, p, objs, pegadas, quadro):
 
 def montar(cfg, previa=False):
     limpar()
+    CABOS.clear()
     h, rig = humano.criar_humano(cfg.get('corpo', 'masculino'))
     humano.destacar(h, cfg['principais'], cfg['secundarios'])
     pegadas = {lado: medir_pegada(h, rig, lado) for lado in ('l', 'r')}
@@ -484,8 +582,15 @@ def montar(cfg, previa=False):
         t = eq['tipo']
         if t == 'barra':
             objs['barra'] = barra(eq)
+            if 'cabo_ate' in eq:
+                # Cabo do remo: sai do volante e vai até o meio da barra.
+                objs['cabo_livre'] = (cilindro('cabo', 0.004, 1, material_simples('cabo', '#15161A', 0.5), eixo='Z'), Vector(eq['cabo_ate']))
         elif t == 'manopla':
             objs['barra'] = manopla(eq)
+        elif t == 'corda':
+            objs['barra'] = corda(eq)
+        elif t == 'triangulo':
+            objs['barra'] = triangulo(eq)
         elif t == 'banco':
             banco(eq)
         elif t == 'parede':
@@ -498,6 +603,10 @@ def montar(cfg, previa=False):
             objs['esteira'] = esteira(eq)
         elif t == 'polia':
             objs['polia'] = polia(eq)
+        elif t == 'pecas':
+            m = pecas(eq)
+            objs.update(m)
+            objs['moveis'] = tuple(objs.get('moveis', ())) + tuple(m)
     # Cada pose herda o que não mudou da anterior.
     poses = []
     for q in cfg['poses']:

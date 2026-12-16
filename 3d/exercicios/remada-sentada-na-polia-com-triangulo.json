@@ -1,0 +1,222 @@
+{
+  "id": "remada-sentada-na-polia-com-triangulo",
+  "duracao": 3.2,
+  "modo": "ida-e-volta",
+  "principais": [
+    "dorsais",
+    "trapezio"
+  ],
+  "secundarios": [
+    "biceps",
+    "lombar"
+  ],
+  "camera": {
+    "pos": [
+      -2.6,
+      0.0,
+      1.3
+    ],
+    "alvo": [
+      0,
+      -0.35,
+      0.75
+    ],
+    "lente": 36
+  },
+  "equipamento": [
+    {
+      "tipo": "polia",
+      "pos": [
+        0,
+        -1.3
+      ],
+      "altura": 0.48
+    },
+    {
+      "tipo": "triangulo"
+    },
+    {
+      "tipo": "pecas",
+      "fixas": [
+        {
+          "forma": "caixa",
+          "tam": [
+            0.32,
+            1.0,
+            0.07
+          ],
+          "pos": [
+            0,
+            0.15,
+            0.4
+          ],
+          "mat": "estofado",
+          "chanfro": 0.025
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.08,
+            0.8,
+            0.08
+          ],
+          "pos": [
+            0,
+            0.1,
+            0.2
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.06,
+            0.06,
+            0.2
+          ],
+          "pos": [
+            0,
+            0.5,
+            0.1
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.06,
+            0.06,
+            0.2
+          ],
+          "pos": [
+            0,
+            -0.3,
+            0.1
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.5,
+            0.06,
+            0.25
+          ],
+          "pos": [
+            0,
+            -0.78,
+            0.14
+          ],
+          "mat": "metal",
+          "giro": [
+            -25,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0.18,
+        -0.49
+      ],
+      "bacia": 14,
+      "tronco": 8,
+      "pescoco": -8,
+      "pe_l": [
+        0.14,
+        -0.68,
+        0.2
+      ],
+      "pe_r": [
+        -0.14,
+        -0.68,
+        0.2
+      ],
+      "pe_l_giro": [
+        -25,
+        0,
+        0
+      ],
+      "pe_r_giro": [
+        -25,
+        0,
+        0
+      ],
+      "joelho_l": [
+        0.25,
+        -0.5,
+        2.0
+      ],
+      "joelho_r": [
+        -0.25,
+        -0.5,
+        2.0
+      ],
+      "cotovelo_l": [
+        0.35,
+        0.4,
+        0.5
+      ],
+      "cotovelo_r": [
+        -0.35,
+        0.4,
+        0.5
+      ],
+      "barra": [
+        0,
+        -0.52,
+        0.72
+      ],
+      "pega_l": 0,
+      "pega_r": 0,
+      "ponto_l": [
+        0.06,
+        0,
+        0.13
+      ],
+      "ponto_r": [
+        -0.06,
+        0,
+        0.13
+      ],
+      "eixo_l": [
+        0,
+        1,
+        0
+      ],
+      "eixo_r": [
+        0,
+        1,
+        0
+      ],
+      "sentido_l": 1,
+      "sentido_r": 1,
+      "fechar": 1.0
+    },
+    {
+      "bacia": -2,
+      "tronco": -6,
+      "pescoco": 2,
+      "barra": [
+        0,
+        -0.04,
+        0.8
+      ],
+      "cotovelo_l": [
+        0.35,
+        0.9,
+        0.7
+      ],
+      "cotovelo_r": [
+        -0.35,
+        0.9,
+        0.7
+      ]
+    }
+  ]
+}

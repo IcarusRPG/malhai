@@ -1,0 +1,112 @@
+{
+  "id": "elevacao-pelvica-com-barra",
+  "duracao": 3.2,
+  "modo": "ida-e-volta",
+  "principais": [
+    "gluteos"
+  ],
+  "secundarios": [
+    "posterior-coxa",
+    "quadriceps"
+  ],
+  "camera": {
+    "pos": [
+      -2.6,
+      0.3,
+      1.1
+    ],
+    "alvo": [
+      0,
+      0.95,
+      0.45
+    ],
+    "lente": 38
+  },
+  "equipamento": [
+    {
+      "tipo": "banco",
+      "pos": [
+        0,
+        1.66
+      ],
+      "comprimento": 0.4,
+      "largura": 1.0,
+      "altura": 0.42
+    },
+    {
+      "tipo": "barra",
+      "comprimento": 1.8,
+      "raio_anilha": 0.2
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0.34,
+        -0.38
+      ],
+      "raiz_giro": [
+        -50,
+        0,
+        0
+      ],
+      "pe_l": [
+        0.16,
+        0.52,
+        0.071
+      ],
+      "pe_r": [
+        -0.16,
+        0.52,
+        0.071
+      ],
+      "joelho_l": [
+        0.3,
+        0.4,
+        2.0
+      ],
+      "joelho_r": [
+        -0.3,
+        0.4,
+        2.0
+      ],
+      "cotovelo_l": [
+        0.6,
+        1.0,
+        0.3
+      ],
+      "cotovelo_r": [
+        -0.6,
+        1.0,
+        0.3
+      ],
+      "barra": [
+        0,
+        0.97,
+        0.38
+      ],
+      "pega_l": 0.32,
+      "pega_r": -0.32,
+      "sentido_l": 1,
+      "sentido_r": -1
+    },
+    {
+      "raiz": [
+        0,
+        0.02,
+        0.53
+      ],
+      "raiz_giro": [
+        -91,
+        0,
+        0
+      ],
+      "barra": [
+        0,
+        0.95,
+        0.7
+      ]
+    }
+  ]
+}

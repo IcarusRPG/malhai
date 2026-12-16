@@ -1,0 +1,178 @@
+{
+  "id": "barra-fixa",
+  "duracao": 3.2,
+  "modo": "ida-e-volta",
+  "principais": [
+    "dorsais"
+  ],
+  "secundarios": [
+    "biceps",
+    "antebraco",
+    "core"
+  ],
+  "camera": {
+    "pos": [
+      -2.4,
+      -2.2,
+      1.6
+    ],
+    "alvo": [
+      0,
+      0,
+      1.35
+    ],
+    "lente": 34
+  },
+  "equipamento": [
+    {
+      "tipo": "pecas",
+      "fixas": [
+        {
+          "forma": "cilindro",
+          "raio": 0.035,
+          "comp": 2.5,
+          "pos": [
+            0.75,
+            0,
+            1.25
+          ],
+          "eixo": "Z",
+          "mat": "metal"
+        },
+        {
+          "forma": "cilindro",
+          "raio": 0.035,
+          "comp": 2.5,
+          "pos": [
+            -0.75,
+            0,
+            1.25
+          ],
+          "eixo": "Z",
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.3,
+            0.5,
+            0.04
+          ],
+          "pos": [
+            0.75,
+            0,
+            0.02
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.3,
+            0.5,
+            0.04
+          ],
+          "pos": [
+            -0.75,
+            0,
+            0.02
+          ],
+          "mat": "metal"
+        }
+      ]
+    },
+    {
+      "tipo": "barra",
+      "comprimento": 1.5,
+      "raio_anilha": 0
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0,
+        0.3
+      ],
+      "tronco": -4,
+      "pe_l": [
+        0.1,
+        0.1,
+        0.4
+      ],
+      "pe_r": [
+        -0.1,
+        0.12,
+        0.42
+      ],
+      "pe_l_giro": [
+        20,
+        0,
+        0
+      ],
+      "pe_r_giro": [
+        20,
+        0,
+        0
+      ],
+      "joelho_l": [
+        0.2,
+        -1.0,
+        0.7
+      ],
+      "joelho_r": [
+        -0.2,
+        -1.0,
+        0.7
+      ],
+      "cotovelo_l": [
+        1.0,
+        0.1,
+        1.9
+      ],
+      "cotovelo_r": [
+        -1.0,
+        0.1,
+        1.9
+      ],
+      "barra": [
+        0,
+        0,
+        2.42
+      ],
+      "pega_l": 0.36,
+      "pega_r": -0.36,
+      "sentido_l": 1,
+      "sentido_r": -1
+    },
+    {
+      "raiz": [
+        0,
+        0.04,
+        0.74
+      ],
+      "tronco": -10,
+      "pescoco": -10,
+      "pe_l": [
+        0.1,
+        0.18,
+        0.84
+      ],
+      "pe_r": [
+        -0.1,
+        0.2,
+        0.86
+      ],
+      "cotovelo_l": [
+        1.0,
+        0.3,
+        1.5
+      ],
+      "cotovelo_r": [
+        -1.0,
+        0.3,
+        1.5
+      ]
+    }
+  ]
+}

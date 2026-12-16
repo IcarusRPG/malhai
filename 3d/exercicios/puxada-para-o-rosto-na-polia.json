@@ -1,0 +1,115 @@
+{
+  "id": "puxada-para-o-rosto-na-polia",
+  "duracao": 3.0,
+  "modo": "ida-e-volta",
+  "principais": [
+    "ombros"
+  ],
+  "secundarios": [
+    "trapezio",
+    "dorsais"
+  ],
+  "camera": {
+    "pos": [
+      -2.4,
+      0.4,
+      1.7
+    ],
+    "alvo": [
+      0,
+      -0.45,
+      1.35
+    ],
+    "lente": 36
+  },
+  "equipamento": [
+    {
+      "tipo": "polia",
+      "pos": [
+        0,
+        -1.25
+      ],
+      "altura": 1.62
+    },
+    {
+      "tipo": "corda"
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0,
+        0
+      ],
+      "tronco": -2,
+      "pe_l": [
+        0.14,
+        0.05,
+        0.071
+      ],
+      "pe_r": [
+        -0.14,
+        -0.12,
+        0.071
+      ],
+      "joelho_l": [
+        0.2,
+        -1.0,
+        0.5
+      ],
+      "joelho_r": [
+        -0.2,
+        -1.0,
+        0.5
+      ],
+      "cotovelo_l": [
+        0.9,
+        0.1,
+        1.8
+      ],
+      "cotovelo_r": [
+        -0.9,
+        0.1,
+        1.8
+      ],
+      "barra": [
+        0,
+        -0.68,
+        1.5
+      ],
+      "pega_l": 0,
+      "pega_r": 0,
+      "ponto_l": [
+        0.08,
+        0,
+        0.17
+      ],
+      "ponto_r": [
+        -0.08,
+        0,
+        0.17
+      ],
+      "eixo_l": [
+        0,
+        1,
+        0
+      ],
+      "eixo_r": [
+        0,
+        1,
+        0
+      ],
+      "sentido_l": 1,
+      "sentido_r": 1,
+      "fechar": 1.0
+    },
+    {
+      "barra": [
+        0,
+        -0.3,
+        1.6
+      ]
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "id": "remo-ergometrico",
+  "duracao": 2.6,
+  "modo": "ida-e-volta",
+  "principais": [
+    "dorsais",
+    "quadriceps"
+  ],
+  "secundarios": [
+    "gluteos",
+    "biceps",
+    "core",
+    "posterior-coxa"
+  ],
+  "camera": {
+    "pos": [
+      -2.7,
+      0.0,
+      1.3
+    ],
+    "alvo": [
+      0,
+      -0.35,
+      0.55
+    ],
+    "lente": 34
+  },
+  "equipamento": [
+    {
+      "tipo": "pecas",
+      "fixas": [
+        {
+          "forma": "caixa",
+          "tam": [
+            0.16,
+            2.2,
+            0.06
+          ],
+          "pos": [
+            0,
+            0.05,
+            0.27
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.08,
+            0.08,
+            0.24
+          ],
+          "pos": [
+            0,
+            1.05,
+            0.12
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.5,
+            0.06,
+            0.04
+          ],
+          "pos": [
+            0,
+            1.05,
+            0.02
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "cilindro",
+          "raio": 0.24,
+          "comp": 0.12,
+          "pos": [
+            0,
+            -1.08,
+            0.45
+          ],
+          "eixo": "X",
+          "mat": "metal",
+          "verts": 48
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.6,
+            0.5,
+            0.06
+          ],
+          "pos": [
+            0,
+            -1.0,
+            0.03
+          ],
+          "mat": "metal"
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.2,
+            0.12,
+            0.24
+          ],
+          "pos": [
+            0.14,
+            -0.82,
+            0.22
+          ],
+          "mat": "metal",
+          "giro": [
+            -40,
+            0,
+            0
+          ]
+        },
+        {
+          "forma": "caixa",
+          "tam": [
+            0.2,
+            0.12,
+            0.24
+          ],
+          "pos": [
+            -0.14,
+            -0.82,
+            0.22
+          ],
+          "mat": "metal",
+          "giro": [
+            -40,
+            0,
+            0
+          ]
+        }
+      ],
+      "moveis": [
+        {
+          "nome": "carrinho",
+          "pivo": [
+            0,
+            0.2,
+            0.33
+          ],
+          "partes": [
+            {
+              "forma": "caixa",
+              "tam": [
+                0.34,
+                0.3,
+                0.06
+              ],
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "mat": "estofado",
+              "chanfro": 0.02
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "barra",
+      "comprimento": 0.55,
+      "raio_anilha": 0,
+      "cabo_ate": [
+        0,
+        -1.0,
+        0.55
+      ]
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        -0.3,
+        -0.55
+      ],
+      "bacia": 32,
+      "tronco": 6,
+      "pescoco": -10,
+      "carrinho": [
+        0,
+        -0.5,
+        0
+      ],
+      "pe_l": [
+        0.13,
+        -0.8,
+        0.3
+      ],
+      "pe_r": [
+        -0.13,
+        -0.8,
+        0.3
+      ],
+      "pe_l_giro": [
+        -45,
+        0,
+        0
+      ],
+      "pe_r_giro": [
+        -45,
+        0,
+        0
+      ],
+      "joelho_l": [
+        0.25,
+        -0.5,
+        2.0
+      ],
+      "joelho_r": [
+        -0.25,
+        -0.5,
+        2.0
+      ],
+      "cotovelo_l": [
+        0.5,
+        0.4,
+        0.3
+      ],
+      "cotovelo_r": [
+        -0.5,
+        0.4,
+        0.3
+      ],
+      "barra": [
+        0,
+        -0.86,
+        0.58
+      ],
+      "pega_l": 0.16,
+      "pega_r": -0.16,
+      "sentido_l": 1,
+      "sentido_r": -1
+    },
+    {
+      "raiz": [
+        0,
+        0.2,
+        -0.55
+      ],
+      "bacia": 12,
+      "tronco": 0,
+      "pescoco": -4,
+      "carrinho": [
+        0,
+        0,
+        0
+      ],
+      "barra": [
+        0,
+        -0.4,
+        0.68
+      ]
+    },
+    {
+      "bacia": -12,
+      "tronco": -6,
+      "pescoco": 4,
+      "barra": [
+        0,
+        -0.02,
+        0.86
+      ],
+      "cotovelo_l": [
+        0.5,
+        1.0,
+        0.6
+      ],
+      "cotovelo_r": [
+        -0.5,
+        1.0,
+        0.6
+      ]
+    }
+  ]
+}

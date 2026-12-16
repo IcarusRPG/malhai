@@ -1,0 +1,137 @@
+{
+  "id": "gluteo-em-quatro-apoios",
+  "duracao": 3.0,
+  "modo": "ida-e-volta",
+  "principais": [
+    "gluteos"
+  ],
+  "secundarios": [
+    "posterior-coxa",
+    "core"
+  ],
+  "camera": {
+    "pos": [
+      -2.5,
+      -1.1,
+      1.2
+    ],
+    "alvo": [
+      0,
+      -0.8,
+      0.5
+    ],
+    "lente": 36
+  },
+  "equipamento": [
+    {
+      "tipo": "tapete",
+      "pos": [
+        0,
+        -0.9
+      ],
+      "comprimento": 2.0
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0,
+        0.56
+      ],
+      "raiz_giro": [
+        90,
+        0,
+        0
+      ],
+      "pescoco": -4,
+      "pe_l": [
+        0.13,
+        -0.48,
+        0.08
+      ],
+      "pe_r": [
+        -0.13,
+        -0.48,
+        0.08
+      ],
+      "pe_l_giro": [
+        170,
+        0,
+        0
+      ],
+      "pe_r_giro": [
+        170,
+        0,
+        0
+      ],
+      "joelho_l": [
+        0.2,
+        -1.0,
+        -1.0
+      ],
+      "joelho_r": [
+        -0.2,
+        -1.0,
+        -1.0
+      ],
+      "cotovelo_l": [
+        0.5,
+        -1.0,
+        1.0
+      ],
+      "cotovelo_r": [
+        -0.5,
+        -1.0,
+        1.0
+      ],
+      "mao_l_livre": [
+        0.2,
+        -1.47,
+        0.04
+      ],
+      "mao_r_livre": [
+        -0.2,
+        -1.47,
+        0.04
+      ],
+      "mao_l_dedos": [
+        0,
+        -1,
+        0
+      ],
+      "mao_l_palma": [
+        0,
+        0,
+        -1
+      ],
+      "mao_r_dedos": [
+        0,
+        -1,
+        0
+      ],
+      "mao_r_palma": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "pe_l": [
+        0.13,
+        -0.42,
+        1.02
+      ],
+      "pe_l_giro": [
+        180,
+        0,
+        0
+      ],
+      "joelho_l": [
+        0.2,
+        1.0,
+        0.5
+      ]
+    }
+  ]
+}
