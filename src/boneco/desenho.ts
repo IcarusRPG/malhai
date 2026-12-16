@@ -1,0 +1,360 @@
+// Transforma um quadro (posição das juntas) em formas SVG: corpo com volume, destaque de músculos
+// e equipamentos. Serve para a animação, para as imagens paradas e para as imagens de conferência.
+import { AREA, PE_PLANO, esc, local, soma, sub } from './esqueleto'
+import type { Exercicio, Junta, Lado, Musculo, Quadro, Vec, Vista } from './tipos'
+
+export const CORES = {
+  fundo: '#0E0F12',
+  corpo: '#FFFFFF',
+  corpoTras: '#8F929B',
+  destaque: '#FF9A1F',
+  linha: '#3D4048',
+}
+
+export interface Forma {
+  d: string
+  cor: string
+  /** Largura de traço da própria forma (arredonda cantos de polígonos). */
+  traco?: number
+  opacidade?: number
+}
+export interface Camada {
+  formas: Forma[]
+  destaques: Forma[]
+  contorno: boolean
+}
+export interface Cena {
+  camadas: Camada[]
+}
+
+const f1 = (n: number) => Math.round(n * 10) / 10
+const pt = (v: Vec) => `${f1(v[0])} ${f1(v[1])}`
+
+/** Cápsula afunilada: dois círculos unidos pelas tangentes externas. */
+export function capsula(a: Vec, b: Vec, r1: number, r2: number): string {
+  const d = Math.hypot(b[0] - a[0], b[1] - a[1])
+  if (d < Math.abs(r1 - r2) + 0.01) {
+    const [c, r] = r1 >= r2 ? [a, r1] : [b, r2]
+    return circulo(c, r)
+  }
+  const th = Math.atan2(b[1] - a[1], b[0] - a[0])
+  const beta = Math.acos((r1 - r2) / d)
+  const n1: Vec = [Math.cos(th + beta), Math.sin(th + beta)]
+  const n2: Vec = [Math.cos(th - beta), Math.sin(th - beta)]
+  const grandeB = beta > Math.PI / 2 ? 1 : 0
+  const grandeA = beta < Math.PI / 2 ? 1 : 0
+  return [
+    `M${pt(soma(a, esc(n1, r1)))}`,
+    `L${pt(soma(b, esc(n1, r2)))}`,
+    `A${f1(r2)} ${f1(r2)} 0 ${grandeB} 0 ${pt(soma(b, esc(n2, r2)))}`,
+    `L${pt(soma(a, esc(n2, r1)))}`,
+    `A${f1(r1)} ${f1(r1)} 0 ${grandeA} 0 ${pt(soma(a, esc(n1, r1)))}Z`,
+  ].join('')
+}
+
+export function circulo(c: Vec, r: number): string {
+  return `M${f1(c[0] - r)} ${f1(c[1])}a${f1(r)} ${f1(r)} 0 1 0 ${f1(2 * r)} 0a${f1(r)} ${f1(r)} 0 1 0 ${f1(-2 * r)} 0Z`
+}
+
+const poligono = (pts: Vec[]) => `M${pts.map(pt).join('L')}Z`
+
+/** Espessura (raio) de cada parte do corpo nas duas pontas. */
+const RAIOS = {
+  braco: [7.5, 6],
+  antebraco: [6, 4.6],
+  mao: [4.6, 4],
+  coxa: [12, 8.5],
+  canela: [8.5, 5.5],
+  pescoco: 6,
+  cabeca: 12.5,
+} as const
+
+/** Contorno do tronco: [posição ao longo (0 = quadril, 1 = pescoço), frente, trás]. */
+const TRONCO: Record<Vista, [number, number, number][]> = {
+  lateral: [
+    [0, 11, 14],
+    [0.25, 11, 11],
+    [0.5, 11, 9.5],
+    [0.78, 14, 11],
+    [0.94, 11.5, 10],
+    [1.04, 5, 6],
+  ],
+  frontal: [
+    [0, 18, 18],
+    [0.3, 14, 14],
+    [0.55, 13, 13],
+    [0.85, 18.5, 18.5],
+    [0.97, 18, 18],
+    [1.04, 8, 8],
+  ],
+}
+const TRACO_TRONCO = 6
+
+type Parte = 'tronco' | 'braco' | 'antebraco' | 'coxa' | 'canela'
+type LadoDestaque = 'ant' | 'post' | 'centro' | 'externo'
+interface Regiao { parte: Parte; de: number; ate: number; lado: LadoDestaque }
+const R = (parte: Parte, de: number, ate: number, lado: LadoDestaque): Regiao => ({ parte, de, ate, lado })
+
+/** Onde cada músculo aparece em cada vista. */
+export const MUSCULOS: Record<Musculo, { nome: string; lateral: Regiao[]; frontal: Regiao[] }> = {
+  quadriceps: { nome: 'Quadríceps', lateral: [R('coxa', 0.12, 0.88, 'ant')], frontal: [R('coxa', 0.12, 0.88, 'centro')] },
+  'posterior-coxa': { nome: 'Posterior de coxa', lateral: [R('coxa', 0.15, 0.85, 'post')], frontal: [] },
+  gluteos: { nome: 'Glúteos', lateral: [R('tronco', 0, 0.16, 'post'), R('coxa', 0, 0.22, 'post')], frontal: [R('tronco', 0, 0.12, 'externo')] },
+  panturrilha: { nome: 'Panturrilha', lateral: [R('canela', 0.08, 0.55, 'post')], frontal: [R('canela', 0.08, 0.5, 'externo')] },
+  core: { nome: 'Abdômen e core', lateral: [R('tronco', 0.06, 0.6, 'ant')], frontal: [R('tronco', 0.06, 0.6, 'centro')] },
+  lombar: { nome: 'Lombar', lateral: [R('tronco', 0.12, 0.45, 'post')], frontal: [] },
+  peitoral: { nome: 'Peitoral', lateral: [R('tronco', 0.66, 0.92, 'ant')], frontal: [R('tronco', 0.68, 0.92, 'centro')] },
+  dorsais: { nome: 'Dorsais', lateral: [R('tronco', 0.45, 0.85, 'post')], frontal: [R('tronco', 0.5, 0.82, 'externo')] },
+  trapezio: { nome: 'Trapézio', lateral: [R('tronco', 0.86, 1.02, 'post')], frontal: [R('tronco', 0.94, 1.03, 'centro')] },
+  ombros: { nome: 'Ombros', lateral: [R('braco', -0.05, 0.32, 'centro')], frontal: [R('braco', -0.05, 0.32, 'centro')] },
+  biceps: { nome: 'Bíceps', lateral: [R('braco', 0.25, 0.88, 'ant')], frontal: [R('braco', 0.3, 0.88, 'centro')] },
+  triceps: { nome: 'Tríceps', lateral: [R('braco', 0.25, 0.88, 'post')], frontal: [] },
+  antebraco: { nome: 'Antebraço', lateral: [R('antebraco', 0.08, 0.7, 'centro')], frontal: [R('antebraco', 0.08, 0.7, 'centro')] },
+}
+
+/** Ponto e normal do tronco na posição s. A normal aponta para a frente (lateral) ou para a esquerda da pessoa (frontal). */
+function eixoTronco(q: Quadro, s: number): { p: Vec; n: Vec } {
+  const { quadril, coluna, pescoco } = q.posicoes
+  const [a, b, t] = s <= 0.5 ? [quadril, coluna, s / 0.5] : [coluna, pescoco, (s - 0.5) / 0.5]
+  const u = sub(b, a)
+  const len = Math.hypot(u[0], u[1])
+  const un: Vec = [u[0] / len, u[1] / len]
+  return { p: soma(a, esc(u, t)), n: [-un[1], un[0]] }
+}
+
+function larguraTronco(vista: Vista, s: number): [number, number] {
+  const tab = TRONCO[vista]
+  if (s <= tab[0][0]) return [tab[0][1], tab[0][2]]
+  for (let i = 1; i < tab.length; i++) {
+    if (s <= tab[i][0]) {
+      const k = (s - tab[i - 1][0]) / (tab[i][0] - tab[i - 1][0])
+      return [tab[i - 1][1] + k * (tab[i][1] - tab[i - 1][1]), tab[i - 1][2] + k * (tab[i][2] - tab[i - 1][2])]
+    }
+  }
+  const u = tab[tab.length - 1]
+  return [u[1], u[2]]
+}
+
+function amostras(de: number, ate: number, n = 8) {
+  return Array.from({ length: n + 1 }, (_, i) => de + ((ate - de) * i) / n)
+}
+
+function troncoForma(q: Quadro, vista: Vista): string {
+  const ss = TRONCO[vista].map((x) => x[0])
+  const frente = ss.map((s) => { const { p, n } = eixoTronco(q, s); return soma(p, esc(n, larguraTronco(vista, s)[0])) })
+  const tras = ss.map((s) => { const { p, n } = eixoTronco(q, s); return sub(p, esc(n, larguraTronco(vista, s)[1])) })
+  return poligono([...frente, ...tras.reverse()])
+}
+
+/** Bacia arredondada, para o tronco não terminar em quina. */
+function bacia(q: Quadro, vista: Vista): string {
+  const [fr, tr] = larguraTronco(vista, 0.06)
+  const { p, n } = eixoTronco(q, 0.06)
+  return circulo(soma(p, esc(n, (fr - tr) / 2)), (fr + tr) / 2 + 1)
+}
+
+function destaqueTronco(q: Quadro, vista: Vista, r: Regiao): string[] {
+  const ss = amostras(r.de, r.ate)
+  const faixa = (de: number, ate: number) => {
+    // de/ate: fração da largura, positiva para a frente, negativa para trás
+    const lado = (k: number) => ss.map((s) => {
+      const { p, n } = eixoTronco(q, s)
+      const [fr, tr] = larguraTronco(vista, s)
+      return soma(p, esc(n, k >= 0 ? k * fr : k * tr))
+    })
+    return poligono([...lado(ate), ...lado(de).reverse()])
+  }
+  switch (r.lado) {
+    case 'ant': return [faixa(0.2, 1.05)]
+    case 'post': return [faixa(-1.05, -0.2)]
+    case 'centro': return [faixa(-0.6, 0.6)]
+    case 'externo': return [faixa(0.55, 1.05), faixa(-1.05, -0.55)]
+  }
+}
+
+/** Faixa de músculo dentro de um osso, sem sair do contorno. */
+function destaqueMembro(a: Vec, b: Vec, r1: number, r2: number, r: Regiao, vista: Vista, centroX: number): string | null {
+  const u = sub(b, a)
+  const len = Math.hypot(u[0], u[1])
+  const un: Vec = [u[0] / len, u[1] / len]
+  // Nos membros, a frente fica a -90° da direção do osso (vista lateral, pessoa olhando para a direita).
+  let n: Vec = [un[1], -un[0]]
+  let lado = r.lado
+  if (vista === 'frontal') {
+    if (lado === 'post') return null
+    if (lado === 'ant') lado = 'centro'
+    if (lado === 'externo') {
+      // Lado de fora: a normal que se afasta do meio do corpo.
+      const meio = soma(a, esc(u, 0.5))
+      const perp: Vec = [-un[1], un[0]]
+      n = perp[0] * (meio[0] - centroX) >= 0 ? perp : [un[1], -un[0]]
+      lado = 'ant'
+    }
+  }
+  const [k0, k1] = lado === 'centro' ? [-0.55, 0.55] : lado === 'post' ? [-0.95, -0.15] : [0.15, 0.95]
+  const ss = amostras(Math.max(0, r.de), Math.min(1, r.ate), 6)
+  const borda = (k: number) => ss.map((s) => {
+    const raio = r1 + (r2 - r1) * s
+    return soma(soma(a, esc(u, s)), esc(n, k * raio))
+  })
+  return poligono([...borda(k1), ...borda(k0).reverse()])
+}
+
+interface Opcoes {
+  destacar: boolean
+}
+
+export function montarCena(ex: Exercicio, q: Quadro, opcoes: Opcoes): Cena {
+  const vista = ex.vista
+  const p = q.posicoes
+  const camadas: Camada[] = []
+  const centroX = p.quadril[0]
+  const principais = new Set(ex.musculosPrincipais)
+  const secundarios = new Set(ex.musculosSecundarios)
+  const nivel = (m: Musculo) => (principais.has(m) ? 1 : secundarios.has(m) ? 0.4 : 0)
+
+  const destaquesDe = (parte: Parte, a: Vec, b: Vec, r1: number, r2: number): Forma[] => {
+    if (!opcoes.destacar) return []
+    const out: Forma[] = []
+    for (const m of Object.keys(MUSCULOS) as Musculo[]) {
+      const op = nivel(m)
+      if (!op) continue
+      for (const reg of MUSCULOS[m][vista]) {
+        if (reg.parte !== parte) continue
+        const d = destaqueMembro(a, b, r1, r2, reg, vista, centroX)
+        if (d) out.push({ d, cor: CORES.destaque, opacidade: op })
+      }
+    }
+    return out
+  }
+
+  const perna = (l: Lado, cor: string): Camada => {
+    const [q0, j, t, pp] = [p[`quadril${l}`], p[`joelho${l}`], p[`tornozelo${l}`], p[`pontaPe${l}`]]
+    const formas: Forma[] = [
+      { d: capsula(q0, j, RAIOS.coxa[0], RAIOS.coxa[1]), cor },
+      { d: capsula(j, t, RAIOS.canela[0], RAIOS.canela[1]), cor },
+    ]
+    if (vista === 'lateral') {
+      const calcanhar = soma(t, local(q.angulos[`pe${l}`] - PE_PLANO, -4, 0))
+      const calc = soma(calcanhar, local(q.angulos[`pe${l}`] - PE_PLANO + 90, 4.5, 0))
+      formas.push({ d: capsula(t, pp, 5.5, 4.5), cor }, { d: capsula(calc, pp, 5.5, 4.5), cor })
+    } else {
+      formas.push({ d: capsula(t, pp, 5.5, 6), cor })
+    }
+    return {
+      contorno: true,
+      formas,
+      destaques: [
+        ...destaquesDe('coxa', q0, j, RAIOS.coxa[0], RAIOS.coxa[1]),
+        ...destaquesDe('canela', j, t, RAIOS.canela[0], RAIOS.canela[1]),
+      ],
+    }
+  }
+
+  const braco = (l: Lado, cor: string): Camada => {
+    const [o, c, pu, m] = [p[`ombro${l}`], p[`cotovelo${l}`], p[`punho${l}`], p[`mao${l}`]]
+    return {
+      contorno: true,
+      formas: [
+        { d: capsula(o, c, RAIOS.braco[0], RAIOS.braco[1]), cor },
+        { d: capsula(c, pu, RAIOS.antebraco[0], RAIOS.antebraco[1]), cor },
+        { d: capsula(pu, m, RAIOS.mao[0], RAIOS.mao[1]), cor },
+      ],
+      destaques: [
+        ...destaquesDe('braco', o, c, RAIOS.braco[0], RAIOS.braco[1]),
+        ...destaquesDe('antebraco', c, pu, RAIOS.antebraco[0], RAIOS.antebraco[1]),
+      ],
+    }
+  }
+
+  const tronco = (): Camada => {
+    const destaques: Forma[] = []
+    if (opcoes.destacar) {
+      for (const m of Object.keys(MUSCULOS) as Musculo[]) {
+        const op = nivel(m)
+        if (!op) continue
+        for (const reg of MUSCULOS[m][vista]) {
+          if (reg.parte !== 'tronco') continue
+          for (const d of destaqueTronco(q, vista, reg)) destaques.push({ d, cor: CORES.destaque, opacidade: op })
+        }
+      }
+    }
+    return {
+      contorno: true,
+      formas: [
+        { d: troncoForma(q, vista), cor: CORES.corpo, traco: TRACO_TRONCO },
+        { d: bacia(q, vista), cor: CORES.corpo },
+        { d: capsula(p.pescoco, p.cabeca, RAIOS.pescoco, RAIOS.pescoco), cor: CORES.corpo },
+        { d: circulo(p.cabeca, RAIOS.cabeca), cor: CORES.corpo },
+      ],
+      destaques,
+    }
+  }
+
+  const equipamentos = (): Camada => {
+    const formas: Forma[] = []
+    for (const eq of q.equipamentos) {
+      if (eq.tipo === 'barra') {
+        if (vista === 'lateral') {
+          formas.push({ d: circulo(eq.pos, 20), cor: CORES.destaque })
+          formas.push({ d: circulo(eq.pos, 12), cor: '#E0841A' })
+          formas.push({ d: circulo(eq.pos, 4), cor: CORES.fundo })
+        } else {
+          const ang = q.angulos.torax + 90
+          const [e, d] = [soma(eq.pos, local(ang, 75, 0)), soma(eq.pos, local(ang, -75, 0))]
+          formas.push({ d: capsula(e, d, 2.5, 2.5), cor: CORES.destaque })
+          for (const ponta of [e, d]) formas.push({ d: capsula(sub(ponta, local(ang, 0, 18)), soma(ponta, local(ang, 0, 18)), 5, 5), cor: CORES.destaque })
+        }
+      }
+    }
+    return { contorno: true, formas, destaques: [] }
+  }
+
+  // Pernas da frente e tronco formam uma silhueta só, sem linha no quadril.
+  const juntar = (...cs: Camada[]): Camada => ({
+    contorno: true,
+    formas: cs.flatMap((c) => c.formas),
+    destaques: cs.flatMap((c) => c.destaques),
+  })
+  if (vista === 'lateral') {
+    // A pessoa olha para a direita: o lado direito fica perto de quem vê, o esquerdo atrás, em cinza.
+    camadas.push(braco('E', CORES.corpoTras), perna('E', CORES.corpoTras), juntar(perna('D', CORES.corpo), tronco()))
+    if (q.equipamentos.length) camadas.push(equipamentos())
+    camadas.push(braco('D', CORES.corpo))
+  } else {
+    if (q.equipamentos.length) camadas.push(equipamentos())
+    camadas.push(juntar(perna('E', CORES.corpo), perna('D', CORES.corpo), tronco()), braco('E', CORES.corpo), braco('D', CORES.corpo))
+  }
+  return { camadas }
+}
+
+/** Raio desenhado em volta de cada junta (para conferir se algo sai da área ou atravessa o chão). */
+export const RAIO_JUNTA: Record<Junta, number> = {
+  quadril: 13, coluna: 11, pescoco: 6, cabeca: RAIOS.cabeca,
+  ombroE: 7.5, ombroD: 7.5, cotoveloE: 6, cotoveloD: 6, punhoE: 4.6, punhoD: 4.6, maoE: 4, maoD: 4,
+  quadrilE: 12, quadrilD: 12, joelhoE: 8.5, joelhoD: 8.5, tornozeloE: 5.5, tornozeloD: 5.5,
+  pontaPeE: 4.5, pontaPeD: 4.5,
+}
+
+export const CONTORNO = 2.5
+
+/** Cena em texto SVG (imagens paradas e conferência). */
+export function cenaParaSvg(cena: Cena, opcoes: { chao?: boolean; tamanho?: number; fundo?: boolean } = {}): string {
+  const { chao = true, tamanho = 300, fundo = true } = opcoes
+  const partes: string[] = []
+  if (fundo) partes.push(`<rect width="${AREA.largura}" height="${AREA.altura}" fill="${CORES.fundo}"/>`)
+  if (chao) partes.push(`<line x1="12" y1="${AREA.chao}" x2="${AREA.largura - 12}" y2="${AREA.chao}" stroke="${CORES.linha}" stroke-width="2" stroke-linecap="round"/>`)
+  for (const c of cena.camadas) {
+    if (c.contorno) {
+      for (const f of c.formas) partes.push(`<path d="${f.d}" fill="${CORES.fundo}" stroke="${CORES.fundo}" stroke-width="${(f.traco ?? 0) + CONTORNO * 2}" stroke-linejoin="round"/>`)
+    }
+    for (const f of c.formas) {
+      partes.push(f.traco
+        ? `<path d="${f.d}" fill="${f.cor}" stroke="${f.cor}" stroke-width="${f.traco}" stroke-linejoin="round"/>`
+        : `<path d="${f.d}" fill="${f.cor}"/>`)
+    }
+    for (const f of c.destaques) partes.push(`<path d="${f.d}" fill="${f.cor}" fill-opacity="${f.opacidade ?? 1}" stroke="${f.cor}" stroke-opacity="${f.opacidade ?? 1}" stroke-width="2" stroke-linejoin="round"/>`)
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${AREA.largura} ${AREA.altura}" width="${tamanho}" height="${tamanho}">${partes.join('')}</svg>`
+}
+

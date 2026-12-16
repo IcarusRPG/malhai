@@ -1,0 +1,39 @@
+{
+  "id": "agachamento-barra",
+  "nome": "Agachamento com barra",
+  "modalidade": "musculacao",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": ["barra"],
+  "musculosPrincipais": ["quadriceps", "gluteos"],
+  "musculosSecundarios": ["posterior-coxa", "core", "lombar"],
+  "medida": "repeticoes",
+  "passos": [
+    "Apoie a barra no alto das costas, logo abaixo da nuca, e segure firme com as duas mãos.",
+    "Afaste os pés na largura dos ombros, com as pontas levemente para fora.",
+    "Puxe o ar, firme o abdômen e leve o quadril para trás e para baixo.",
+    "Desça com os joelhos seguindo a direção das pontas dos pés e os pés inteiros no chão.",
+    "Suba empurrando o chão, mantendo o peito aberto e as costas retas."
+  ],
+  "errosComuns": [
+    "Tirar os calcanhares do chão.",
+    "Deixar os joelhos caírem para dentro.",
+    "Arredondar as costas na descida.",
+    "Jogar o peso para a ponta dos pés."
+  ],
+  "alternativas": ["afundo"],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": ["pe-esquerdo", "pe-direito"],
+    "apoios": { "pe-esquerdo": [140, 275], "pe-direito": [140, 275] },
+    "equipamentos": [{ "tipo": "barra", "presoEm": "costas", "maosNoEquipamento": true }],
+    "dobra": { "cotoveloE": "tras-baixo", "cotoveloD": "tras-baixo" },
+    "poses": [
+      { "raiz": [146.7, 183.6], "angulos": { "tronco": -78, "torax": -80, "cabeca": -84, "mao": -60 } },
+      { "raiz": [131.1, 214], "angulos": { "tronco": -61, "torax": -63, "cabeca": -70 } },
+      { "raiz": [116.2, 241], "angulos": { "tronco": -43, "torax": -45, "cabeca": -55 } }
+    ],
+    "tempos": { "pausaInicial": 0.3, "descida": 2.0, "pausa": 0.3, "subida": 1.2 }
+  }
+}
