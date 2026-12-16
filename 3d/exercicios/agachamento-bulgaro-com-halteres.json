@@ -1,0 +1,131 @@
+{
+  "id": "agachamento-bulgaro-com-halteres",
+  "duracao": 3.2,
+  "modo": "ida-e-volta",
+  "principais": [
+    "quadriceps",
+    "gluteos"
+  ],
+  "secundarios": [
+    "posterior-coxa",
+    "adutores",
+    "core"
+  ],
+  "camera": {
+    "pos": [
+      -2.6,
+      -0.4,
+      1.25
+    ],
+    "alvo": [
+      0,
+      0.15,
+      0.7
+    ],
+    "lente": 38
+  },
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0.08,
+        -0.03
+      ],
+      "pe_l": [
+        0.12,
+        -0.3,
+        0.071
+      ],
+      "pe_r": [
+        -0.12,
+        0.72,
+        0.5
+      ],
+      "pe_r_giro": [
+        70,
+        0,
+        0
+      ],
+      "joelho_l": [
+        0.2,
+        -1.0,
+        0.5
+      ],
+      "joelho_r": [
+        -0.2,
+        -0.3,
+        -1.0
+      ],
+      "cotovelo_l": [
+        0.5,
+        0.6,
+        1.0
+      ],
+      "cotovelo_r": [
+        -0.5,
+        0.6,
+        1.0
+      ],
+      "halter_l_giro": [
+        0,
+        0,
+        90
+      ],
+      "halter_r_giro": [
+        0,
+        0,
+        90
+      ],
+      "pega_l": 0,
+      "pega_r": 0,
+      "sentido_l": 1,
+      "sentido_r": 1,
+      "halter_l": [
+        0.25,
+        0.0,
+        0.79
+      ],
+      "halter_r": [
+        -0.25,
+        0.0,
+        0.79
+      ]
+    },
+    {
+      "raiz": [
+        0,
+        0.1,
+        -0.36
+      ],
+      "pe_r_giro": [
+        80,
+        0,
+        0
+      ],
+      "halter_l": [
+        0.25,
+        0.0,
+        0.4
+      ],
+      "halter_r": [
+        -0.25,
+        0.0,
+        0.4
+      ]
+    }
+  ],
+  "equipamento": [
+    {
+      "tipo": "banco",
+      "pos": [
+        -0.12,
+        0.95
+      ],
+      "comprimento": 0.6,
+      "altura": 0.44
+    },
+    {
+      "tipo": "halteres"
+    }
+  ]
+}

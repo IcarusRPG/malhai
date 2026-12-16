@@ -1,0 +1,122 @@
+{
+  "id": "afundo-com-halteres",
+  "duracao": 3.2,
+  "modo": "ida-e-volta",
+  "principais": [
+    "quadriceps",
+    "gluteos"
+  ],
+  "secundarios": [
+    "posterior-coxa",
+    "panturrilha",
+    "core"
+  ],
+  "camera": {
+    "pos": [
+      -2.5,
+      -0.7,
+      1.2
+    ],
+    "alvo": [
+      0,
+      0,
+      0.75
+    ],
+    "lente": 40
+  },
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0.02,
+        -0.03
+      ],
+      "pe_l": [
+        0.12,
+        -0.42,
+        0.071
+      ],
+      "pe_r": [
+        -0.12,
+        0.45,
+        0.13
+      ],
+      "pe_r_giro": [
+        35,
+        0,
+        0
+      ],
+      "joelho_l": [
+        0.2,
+        -1.0,
+        0.5
+      ],
+      "joelho_r": [
+        -0.2,
+        -0.3,
+        -1.0
+      ],
+      "cotovelo_l": [
+        0.5,
+        0.6,
+        1.0
+      ],
+      "cotovelo_r": [
+        -0.5,
+        0.6,
+        1.0
+      ],
+      "halter_l_giro": [
+        0,
+        0,
+        90
+      ],
+      "halter_r_giro": [
+        0,
+        0,
+        90
+      ],
+      "pega_l": 0,
+      "pega_r": 0,
+      "sentido_l": 1,
+      "sentido_r": 1,
+      "halter_l": [
+        0.25,
+        0.0,
+        0.79
+      ],
+      "halter_r": [
+        -0.25,
+        0.0,
+        0.79
+      ]
+    },
+    {
+      "raiz": [
+        0,
+        0.02,
+        -0.42
+      ],
+      "pe_r_giro": [
+        55,
+        0,
+        0
+      ],
+      "halter_l": [
+        0.25,
+        0.0,
+        0.4
+      ],
+      "halter_r": [
+        -0.25,
+        0.0,
+        0.4
+      ]
+    }
+  ],
+  "equipamento": [
+    {
+      "tipo": "halteres"
+    }
+  ]
+}

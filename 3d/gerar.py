@@ -323,6 +323,8 @@ def facil(t):
 
 
 def mistura(a, b, t):
+    if isinstance(a, str):
+        return a  # nomes (ex.: objeto que a mão segura) não se misturam
     if isinstance(a, (int, float)):
         return a + (b - a) * t
     return [x + (y - x) * t for x, y in zip(a, b)]
@@ -397,7 +399,8 @@ def aplicar(rig, h, cfg, p, objs, pegadas, quadro):
     bpy.context.view_layer.update()
     # Mãos: cada uma no seu ponto do cabo, com o punho virado para o ombro.
     for lado in ('l', 'r'):
-        segura = objs.get(f'halter_{lado}') or objs.get('barra')
+        # Um objeto para as duas mãos (ex.: um halter no goblet): objeto_l = 'halter_r'.
+        segura = objs.get(p.get(f'objeto_{lado}', '')) or objs.get(f'halter_{lado}') or objs.get('barra')
         if f'pega_{lado}' not in p or segura is None:
             continue
         b = segura.matrix_world

@@ -1,0 +1,110 @@
+{
+  "id": "remada-curvada-com-halteres",
+  "duracao": 3.0,
+  "modo": "ida-e-volta",
+  "principais": [
+    "dorsais"
+  ],
+  "secundarios": [
+    "biceps",
+    "trapezio",
+    "lombar"
+  ],
+  "camera": {
+    "pos": [
+      -2.3,
+      -1.5,
+      1.45
+    ],
+    "alvo": [
+      0,
+      -0.1,
+      0.8
+    ],
+    "lente": 40
+  },
+  "equipamento": [
+    {
+      "tipo": "halteres"
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0.1,
+        -0.07
+      ],
+      "bacia": 42,
+      "tronco": 4,
+      "pescoco": -12,
+      "cabeca": -10,
+      "pe_l": [
+        0.14,
+        0.0,
+        0.071
+      ],
+      "pe_r": [
+        -0.14,
+        0.0,
+        0.071
+      ],
+      "joelho_l": [
+        0.25,
+        -1.0,
+        0.5
+      ],
+      "joelho_r": [
+        -0.25,
+        -1.0,
+        0.5
+      ],
+      "cotovelo_l": [
+        0.5,
+        0.9,
+        1.4
+      ],
+      "cotovelo_r": [
+        -0.5,
+        0.9,
+        1.4
+      ],
+      "pega_l": 0,
+      "pega_r": 0,
+      "sentido_l": 1,
+      "sentido_r": 1,
+      "halter_l_giro": [
+        0,
+        0,
+        90
+      ],
+      "halter_r_giro": [
+        0,
+        0,
+        90
+      ],
+      "halter_l": [
+        0.19,
+        -0.25,
+        0.58
+      ],
+      "halter_r": [
+        -0.19,
+        -0.25,
+        0.58
+      ]
+    },
+    {
+      "halter_l": [
+        0.21,
+        -0.12,
+        0.9
+      ],
+      "halter_r": [
+        -0.21,
+        -0.12,
+        0.9
+      ]
+    }
+  ]
+}

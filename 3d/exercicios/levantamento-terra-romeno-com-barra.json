@@ -1,0 +1,99 @@
+{
+  "id": "levantamento-terra-romeno-com-barra",
+  "duracao": 3.6,
+  "modo": "ida-e-volta",
+  "principais": [
+    "posterior-coxa",
+    "gluteos"
+  ],
+  "secundarios": [
+    "lombar",
+    "antebraco"
+  ],
+  "camera": {
+    "pos": [
+      -2.4,
+      -0.9,
+      1.25
+    ],
+    "alvo": [
+      0,
+      -0.05,
+      0.8
+    ],
+    "lente": 42
+  },
+  "equipamento": [
+    {
+      "tipo": "barra",
+      "comprimento": 1.5,
+      "raio_anilha": 0.15
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0,
+        0
+      ],
+      "bacia": 0,
+      "tronco": 0,
+      "pe_l": [
+        0.12,
+        0.0,
+        0.071
+      ],
+      "pe_r": [
+        -0.12,
+        0.0,
+        0.071
+      ],
+      "joelho_l": [
+        0.15,
+        -1.0,
+        0.5
+      ],
+      "joelho_r": [
+        -0.15,
+        -1.0,
+        0.5
+      ],
+      "cotovelo_l": [
+        0.4,
+        0.6,
+        1.0
+      ],
+      "cotovelo_r": [
+        -0.4,
+        0.6,
+        1.0
+      ],
+      "pega_l": 0.2,
+      "pega_r": -0.2,
+      "sentido_l": 1,
+      "sentido_r": -1,
+      "barra": [
+        0,
+        -0.1,
+        0.8
+      ]
+    },
+    {
+      "raiz": [
+        0,
+        0.12,
+        -0.04
+      ],
+      "bacia": 58,
+      "tronco": 4,
+      "pescoco": -10,
+      "cabeca": -12,
+      "barra": [
+        0,
+        -0.27,
+        0.58
+      ]
+    }
+  ]
+}
