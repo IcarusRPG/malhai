@@ -6,12 +6,21 @@ export type Local = 'academia' | 'casa' | 'ar-livre'
 export type EquipamentoDisponivel = 'barra' | 'banco' | 'halteres' | 'esteira' | 'polia'
 export type LocalCardio = 'esteira' | 'parque' | 'bicicleta' | 'natacao' | 'corda'
 
+/** Respostas da triagem de saúde. Só existem enquanto o formulário está aberto: nunca são salvas. */
 export interface Saude {
   dorPeito: boolean
   cardiaco: boolean
   lesao: boolean
   gravidez: boolean
   outroMotivo: boolean
+}
+
+/** O que fica salvo da triagem de saúde: o resultado, a data e a versão das perguntas. */
+export interface Triagem {
+  liberado: boolean
+  /** AAAA-MM-DD */
+  data: string
+  versao: number
 }
 
 export interface Perfil {
@@ -29,7 +38,7 @@ export interface Perfil {
   minutosPorTreino: number
   cardioMinutosSemana: number
   cardioOnde: LocalCardio[]
-  saude: Saude
+  triagem: Triagem
 }
 
 export interface ItemTreino {
@@ -95,7 +104,10 @@ export interface SerieFeita {
   serie: number
   repeticoes?: number
   segundos?: number
+  /** Carga em kg. Halteres: o peso de um halter. Um lado de cada vez: a carga do lado direito. */
   cargaKg?: number
+  /** Um lado de cada vez: a carga do lado esquerdo. */
+  cargaKgEsquerda?: number
 }
 
 /** Treino em andamento, salvo a cada passo para continuar depois de recarregar. */
@@ -138,4 +150,12 @@ export interface Progressao {
 export interface Preferencias {
   som: boolean
   vibracao: boolean
+}
+
+/** Revisão de um profissional: parecer por exercício e comentários sobre os limites. */
+export interface Revisao {
+  nome: string
+  cref: string
+  exercicios: Record<string, { parecer?: 'aprovado' | 'ajuste'; comentario: string }>
+  limites: Record<string, string>
 }

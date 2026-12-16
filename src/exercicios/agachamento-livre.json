@@ -1,0 +1,108 @@
+{
+  "id": "agachamento-livre",
+  "nome": "Agachamento sem peso",
+  "modalidade": "calistenia",
+  "grupo": "inferior",
+  "progressao": {
+    "familia": "agachamento",
+    "ordem": 1
+  },
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [],
+  "musculosPrincipais": [
+    "quadriceps",
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posterior-coxa",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Fique em pé com os pés na largura dos ombros, pontas um pouco para fora.",
+    "Estique os braços à frente, na altura dos ombros, com as palmas viradas para baixo.",
+    "Firme o abdômen e mantenha o peito aberto.",
+    "Puxe o ar e desça levando o quadril para trás e dobrando os joelhos, com os calcanhares no chão.",
+    "Desça até onde conseguir sem arredondar as costas.",
+    "Solte o ar e suba empurrando o chão, até ficar em pé."
+  ],
+  "errosComuns": [
+    "Tirar os calcanhares do chão.",
+    "Deixar os joelhos caírem para dentro.",
+    "Inclinar demais o tronco para a frente."
+  ],
+  "dica": "Se for difícil manter o equilíbrio, coloque uma cadeira atrás de você e desça até tocar de leve no assento.",
+  "alternativas": [
+    "afundo",
+    "agachamento-barra"
+  ],
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        140,
+        275
+      ],
+      "pe-direito": [
+        140,
+        275
+      ]
+    },
+    "poses": [
+      {
+        "raiz": [
+          146.7,
+          183.6
+        ],
+        "angulos": {
+          "tronco": -86,
+          "torax": -86,
+          "cabeca": -88,
+          "braco": 80,
+          "antebraco": 78,
+          "mao": 80
+        }
+      },
+      {
+        "raiz": [
+          131,
+          214
+        ],
+        "angulos": {
+          "tronco": -70,
+          "torax": -72,
+          "cabeca": -80,
+          "braco": 20,
+          "antebraco": 10,
+          "mao": 10
+        }
+      },
+      {
+        "raiz": [
+          118,
+          240
+        ],
+        "angulos": {
+          "tronco": -55,
+          "torax": -57,
+          "cabeca": -70,
+          "braco": -2,
+          "antebraco": -4,
+          "mao": -4
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 2.0,
+      "pausa": 0.3,
+      "subida": 1.4
+    }
+  },
+  "revisado": false
+}

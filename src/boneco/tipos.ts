@@ -47,7 +47,7 @@ export type PontoFixo =
   | 'ponta-pe-esquerdo' | 'ponta-pe-direito'
   | 'mao-esquerda' | 'mao-direita'
 
-export type TipoEquipamento = 'barra' | 'halteres' | 'banco' | 'esteira'
+export type TipoEquipamento = 'barra' | 'halteres' | 'banco' | 'esteira' | 'polia' | 'parede'
 
 export interface Equipamento {
   tipo: TipoEquipamento
@@ -59,6 +59,11 @@ export interface Equipamento {
   pos?: Vec
   /** Raio do anilho na vista lateral. */
   raio?: number
+  /** Halter em uma mão só (exercícios de um lado). */
+  lado?: Lado
+  /** Polia: topo do assento e do apoio dos joelhos (máquina sentada). */
+  assento?: Vec
+  apoioJoelhos?: Vec
 }
 
 /**
@@ -130,6 +135,8 @@ export interface Exercicio extends ExercicioBase {
   vista: Vista
   passos: string[]
   errosComuns: string[]
+  /** Uma frase útil, no bloco "Dica". */
+  dica: string
   revisado: boolean
   animacao: Animacao
 }
@@ -143,6 +150,11 @@ export interface EquipamentoNoQuadro {
   raio?: number
   /** Parado no chão (desenhado atrás do corpo) ou preso ao corpo. */
   parado: boolean
+  /** Polia: onde a mão segura a pegada, quanto a pilha de pesos subiu e o assento. */
+  pegada?: Vec
+  curso?: number
+  assento?: Vec
+  apoioJoelhos?: Vec
 }
 
 export interface Quadro {

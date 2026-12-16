@@ -1,0 +1,98 @@
+{
+  "id": "terra-romeno-halteres",
+  "nome": "Levantamento terra romeno com halteres",
+  "modalidade": "musculacao",
+  "grupo": "inferior",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "halteres"
+  ],
+  "musculosPrincipais": [
+    "posterior-coxa",
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "lombar",
+    "antebraco"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Escolha dois halteres leves para começar.",
+    "Fique em pé com os pés na largura do quadril, segurando um halter em cada mão à frente das coxas, com as palmas viradas para você.",
+    "Dobre um pouco os joelhos e firme o abdômen, com as costas retas.",
+    "Puxe o ar e incline o tronco à frente levando o quadril para trás. Os halteres descem perto das pernas.",
+    "Desça até sentir a parte de trás da coxa esticar, sem arredondar as costas.",
+    "Solte o ar e suba empurrando o quadril para a frente, até ficar em pé."
+  ],
+  "errosComuns": [
+    "Arredondar as costas.",
+    "Dobrar muito os joelhos, como num agachamento.",
+    "Afastar os halteres do corpo."
+  ],
+  "dica": "Pense em fechar uma gaveta com o quadril, não em descer o tronco.",
+  "alternativas": [
+    "elevacao-quadril"
+  ],
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        150,
+        275
+      ],
+      "pe-direito": [
+        150,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "halteres",
+        "presoEm": "maos",
+        "raio": 9
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          149,
+          184
+        ],
+        "angulos": {
+          "tronco": -88,
+          "torax": -88,
+          "cabeca": -88,
+          "braco": 92,
+          "antebraco": 92,
+          "mao": 92
+        }
+      },
+      {
+        "raiz": [
+          118,
+          191
+        ],
+        "angulos": {
+          "tronco": -24,
+          "torax": -24,
+          "cabeca": -14,
+          "braco": 90,
+          "antebraco": 90,
+          "mao": 90
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 2.0,
+      "pausa": 0.3,
+      "subida": 1.6
+    }
+  },
+  "revisado": false
+}

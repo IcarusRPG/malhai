@@ -1,7 +1,7 @@
 // Motor único de animação: transforma os dados de um exercício em um quadro (posição de cada junta)
 // para qualquer instante. Nenhum exercício tem código próprio aqui.
 import {
-  PE_PLANO, cinematicaDireta, dir, esc, folgaDobra, ik2, local, ossos, soma, sub,
+  PE_PLANO, cinematicaDireta, dir, dist, esc, folgaDobra, ik2, local, ossos, soma, sub,
 } from './esqueleto'
 import type {
   Animacao, Equipamento, Exercicio, Junta, Lado, PontoFixo, Pose, Posicoes, Quadro, RegraDobra, Vec, Vista,
@@ -140,6 +140,8 @@ export interface AnimacaoPreparada {
   total: number
   referencia: Posicoes
   dobra: (art: 'joelho' | 'cotovelo', lado: Lado) => RegraDobra
+  /** Polia: distância da roldana até a pegada no começo do movimento (pilha parada embaixo). */
+  cabo0?: number
 }
 
 export function preparar(ex: Exercicio): AnimacaoPreparada {
@@ -159,7 +161,7 @@ export function preparar(ex: Exercicio): AnimacaoPreparada {
       referencia[`mao${lado}`] = soma(pos, esc(dir(poses[0].a[`mao${lado}`]), comp(`mao${lado}`)))
     }
   }
-  return {
+  const prep: AnimacaoPreparada = {
     ex,
     vista: ex.vista,
     raiz,
@@ -169,6 +171,17 @@ export function preparar(ex: Exercicio): AnimacaoPreparada {
     referencia,
     dobra: (art, lado) => an.dobra?.[`${art}${lado}`] ?? 'natural',
   }
+  const polia = an.equipamentos?.find((e) => e.tipo === 'polia')
+  if (polia?.pos) {
+    // A pilha fica embaixo no ponto do movimento em que a pegada está mais perto da roldana.
+    let menor = Infinity
+    for (let i = 0; i <= 40; i++) {
+      const q = quadroNaFracao(prep, i / 40)
+      menor = Math.min(menor, dist(polia.pos, q.equipamentos.find((e) => e.tipo === 'polia')!.pegada!))
+    }
+    prep.cabo0 = menor
+  }
+  return prep
 }
 
 /** Monta o quadro em uma fração do caminho entre as poses. */
@@ -182,6 +195,7 @@ export function quadroNaFracao(prep: AnimacaoPreparada, u: number): Quadro {
   const equipamentos: Quadro['equipamentos'] = []
   const meioDaMao = (l: Lado) => soma(p[`punho${l}`], esc(dir(a[`mao${l}`]), comp(`mao${l}`) * 0.5))
   const resolverEquip = (eq: Equipamento): Vec[] => {
+    if (eq.tipo === 'halteres' && eq.lado) return [meioDaMao(eq.lado)]
     if (eq.presoEm === 'chao') return [eq.pos ?? [150, 285]]
     if (eq.presoEm === 'costas') return [posicaoNasCostas(vista, p, a.torax)]
     if (eq.tipo === 'halteres') return vista === 'lateral' ? [meioDaMao('E'), meioDaMao('D')] : [meioDaMao('D'), meioDaMao('E')]
@@ -235,7 +249,18 @@ export function quadroNaFracao(prep: AnimacaoPreparada, u: number): Quadro {
   }
 
   for (const eq of ex.animacao.equipamentos ?? []) {
-    for (const pos of resolverEquip(eq)) equipamentos.push({ tipo: eq.tipo, pos, raio: eq.raio, parado: eq.presoEm === 'chao' })
+    for (const pos of resolverEquip(eq)) {
+      const item: Quadro['equipamentos'][number] = { tipo: eq.tipo, pos, raio: eq.raio, parado: eq.presoEm === 'chao' }
+      if (eq.tipo === 'polia') {
+        // O cabo tem comprimento fixo: o quanto a pegada se afasta da roldana é o quanto a pilha sobe.
+        const pegada = meioDaMao('D')
+        item.pegada = pegada
+        item.curso = Math.max(0, dist(pos, pegada) - (prep.cabo0 ?? dist(pos, pegada)))
+        item.assento = eq.assento
+        item.apoioJoelhos = eq.apoioJoelhos
+      }
+      equipamentos.push(item)
+    }
   }
   return { posicoes: p, angulos: a, equipamentos, fase: u }
 }

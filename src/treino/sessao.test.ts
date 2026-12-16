@@ -9,7 +9,7 @@ const perfil: Perfil = {
   nome: 'Teste', nascimento: '1990-01-01', alturaCm: 175, pesoKg: 80, objetivo: 'ganhar-massa', nivel: 'intermediario',
   local: 'academia', equipamentos: ['barra', 'banco', 'halteres', 'esteira', 'polia'], diasPorSemana: 3, minutosPorTreino: 45,
   cardioMinutosSemana: 0, cardioOnde: [],
-  saude: { dorPeito: false, cardiaco: false, lesao: false, gravidez: false, outroMotivo: false },
+  triagem: { liberado: true, data: '2026-12-01', versao: 1 },
 }
 const plano = montarPlano(perfil, EXERCICIOS, new Date(2026, 11, 16))
 

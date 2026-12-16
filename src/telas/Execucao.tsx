@@ -13,7 +13,8 @@ import { alternativasPara, ORIENTACAO_CARGA, ORIENTACAO_PESO_DO_CORPO } from '..
 import { concluirSerie, sessaoTerminou, trocarExercicio } from '../treino/sessao'
 import type { Perfil, Plano, Sessao } from '../treino/tipos'
 import { Botao, Confirmar, Contador, Folha, formatarTempo, Pagina, Redirecionar } from '../ui/componentes'
-import { IconeAlerta, IconeLista, IconeTrocar } from '../ui/Icones'
+import { IconeLista, IconeTrocar } from '../ui/Icones'
+import { Instrucoes } from '../ui/Instrucoes'
 import { descreverHiit } from '../ui/ItemExercicio'
 
 export function Execucao() {
@@ -31,6 +32,8 @@ function ExecucaoAtiva({ sessao, plano, perfil }: { sessao: Sessao; plano: Plano
   const terminou = sessaoTerminou(sessao)
   const salvar = (s: Sessao) => gravar('sessao', s)
   const [encerrar, setEncerrar] = useState(false)
+  // Instruções por cima do treino: o relógio continua e a série não muda.
+  const [comoFazer, setComoFazer] = useState(false)
 
   // Fim do descanso e da série por tempo, conferidos pelo relógio do aparelho.
   useEffect(() => {
@@ -124,15 +127,19 @@ function ExecucaoAtiva({ sessao, plano, perfil }: { sessao: Sessao; plano: Plano
         <BonecoAnimado key={ex.id} exercicio={ex} destacar={false} />
         <p className="texto-2 progresso-exercicio">Exercício {sessao.itemAtual + 1} de {sessao.itens.length}</p>
         {emDescanso
-          ? <Descanso sessao={sessao} agora={agora} salvar={salvar} />
-          : <Serie key={`${ex.id}-${sessao.serieAtual}`} sessao={sessao} agora={agora} salvar={salvar} perfil={perfil} />}
+          ? <Descanso sessao={sessao} agora={agora} salvar={salvar} abrirComoFazer={() => setComoFazer(true)} />
+          : <Serie key={`${ex.id}-${sessao.serieAtual}`} sessao={sessao} agora={agora} salvar={salvar} perfil={perfil}
+              abrirComoFazer={() => setComoFazer(true)} />}
       </div>
+      <Folha aberta={comoFazer} titulo="Instruções" aoFechar={() => setComoFazer(false)}>
+        <Instrucoes ex={ex} soTexto />
+      </Folha>
       {confirmarEncerrar}
     </Pagina>
   )
 }
 
-function Descanso({ sessao, agora, salvar }: { sessao: Sessao; agora: number; salvar: (s: Sessao) => void }) {
+function Descanso({ sessao, agora, salvar, abrirComoFazer }: { sessao: Sessao; agora: number; salvar: (s: Sessao) => void; abrirComoFazer: () => void }) {
   const restante = (sessao.descansoAte! - agora) / 1000
   const item = sessao.itens[sessao.itemAtual]
   const ex = porId(item.exercicioId)!
@@ -145,18 +152,25 @@ function Descanso({ sessao, agora, salvar }: { sessao: Sessao; agora: number; sa
         <Botao variante="secundario" className="botao-execucao" onClick={() => salvar({ ...sessao, descansoAte: sessao.descansoAte! + 15000 })}>+15 s</Botao>
         <Botao className="botao-execucao" onClick={() => salvar({ ...sessao, descansoAte: undefined })}>Pular</Botao>
       </div>
+      <Botao variante="texto" onClick={abrirComoFazer}><IconeLista /> Como fazer</Botao>
     </section>
   )
 }
 
-function Serie({ sessao, agora, salvar, perfil }: { sessao: Sessao; agora: number; salvar: (s: Sessao) => void; perfil: Perfil }) {
+function Serie({ sessao, agora, salvar, perfil, abrirComoFazer }: {
+  sessao: Sessao; agora: number; salvar: (s: Sessao) => void; perfil: Perfil; abrirComoFazer: () => void
+}) {
   const item = sessao.itens[sessao.itemAtual]
   const ex = porId(item.exercicioId)!
   const usaCarga = ex.equipamento.some((e) => e === 'barra' || e === 'halteres' || e === 'polia')
   const anterior = ultimaCarga(ex.id)
   const [reps, setReps] = useState(item.repeticoes?.[1] ?? 0)
   const carga = sessao.cargas[ex.id] ?? anterior ?? 0
-  const [folha, setFolha] = useState<'passos' | 'erros' | 'trocar' | null>(null)
+  const chaveEsq = `${ex.id}:esquerda`
+  const cargaEsq = sessao.cargas[chaveEsq] ?? ultimaCarga(ex.id, true) ?? carga
+  const doisLados = !!ex.unilateral
+  const halter = ex.equipamento.includes('halteres')
+  const [folha, setFolha] = useState<'trocar' | null>(null)
   const correndo = sessao.cronometroAte !== undefined
 
   const concluir = () => {
@@ -164,7 +178,8 @@ function Serie({ sessao, agora, salvar, perfil }: { sessao: Sessao; agora: numbe
     const dados = item.segundos
       ? { segundos: correndo ? Math.round(item.segundos - (sessao.cronometroAte! - agora) / 1000) : item.segundos }
       : { repeticoes: reps }
-    salvar(concluirSerie(sessao, usaCarga ? { ...dados, cargaKg: carga } : dados, Date.now()))
+    const cargas = usaCarga ? { cargaKg: carga, ...(doisLados ? { cargaKgEsquerda: cargaEsq } : {}) } : {}
+    salvar(concluirSerie(sessao, { ...dados, ...cargas }, Date.now()))
   }
 
   const alternativas = alternativasPara(ex.id, perfil, EXERCICIOS, sessao.itens.map((i) => i.exercicioId))
@@ -190,9 +205,15 @@ function Serie({ sessao, agora, salvar, perfil }: { sessao: Sessao; agora: numbe
         )}
         {usaCarga && (
           <>
-            <Contador rotulo="Carga" unidade="kg" valor={carga} passo={1} min={0} max={500} grande
+            <Contador rotulo={doisLados ? 'Carga do lado direito' : halter ? 'Peso de um halter' : 'Carga'} unidade="kg" valor={carga} passo={1} min={0} max={500} grande
               aoMudar={(v) => salvar({ ...sessao, cargas: { ...sessao.cargas, [ex.id]: v } })} />
+            {doisLados && (
+              <Contador rotulo="Carga do lado esquerdo" unidade="kg" valor={cargaEsq} passo={1} min={0} max={500} grande
+                aoMudar={(v) => salvar({ ...sessao, cargas: { ...sessao.cargas, [chaveEsq]: v } })} />
+            )}
             <p className="texto-2 pequeno">
+              {halter && 'Informe o peso de um halter. '}
+              {doisLados && 'Faça todas as repetições de um lado e depois do outro. '}
               {anterior !== undefined ? `Na última vez: ${anterior} kg. ` : 'Primeira vez com este exercício. '}
               {ORIENTACAO_CARGA}
             </p>
@@ -208,19 +229,12 @@ function Serie({ sessao, agora, salvar, perfil }: { sessao: Sessao; agora: numbe
         <Botao grande className="botao-execucao" onClick={concluir}>Concluir série</Botao>
       )}
 
-      <div className="linha-botoes tres">
-        <Botao variante="secundario" onClick={() => setFolha('passos')}><IconeLista /> Como fazer</Botao>
-        <Botao variante="secundario" onClick={() => setFolha('erros')}><IconeAlerta /> Erros</Botao>
+      <div className="linha-botoes">
+        <Botao variante="secundario" onClick={abrirComoFazer}><IconeLista /> Como fazer</Botao>
         <Botao variante="secundario" onClick={() => setFolha('trocar')}><IconeTrocar /> Trocar</Botao>
       </div>
       <p className="texto-2 pequeno centro">Se sentir dor, pare o exercício.</p>
 
-      <Folha aberta={folha === 'passos'} titulo="Como fazer" aoFechar={() => setFolha(null)}>
-        <ol className="passos">{ex.passos.map((p) => <li key={p}>{p}</li>)}</ol>
-      </Folha>
-      <Folha aberta={folha === 'erros'} titulo="Erros comuns" aoFechar={() => setFolha(null)}>
-        <ul className="erros">{ex.errosComuns.map((p) => <li key={p}>{p}</li>)}</ul>
-      </Folha>
       <Folha aberta={folha === 'trocar'} titulo="Trocar exercício" aoFechar={() => setFolha(null)}>
         {alternativas.length === 0 ? (
           <p className="texto-2">Ainda não há outro exercício compatível com o seu local e equipamento. A biblioteca vai crescer.</p>

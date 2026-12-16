@@ -18,21 +18,25 @@
     "core"
   ],
   "medida": "segundos",
-  "impacto": "alto",
   "passos": [
-    "Comece caminhando para aquecer por alguns minutos.",
-    "Aumente a velocidade aos poucos até um ritmo de corrida confortável.",
-    "Mantenha o tronco levemente inclinado à frente e os ombros soltos.",
-    "Pise com o pé abaixo do corpo, sem dar passadas longas demais.",
-    "Balance os braços junto com as pernas, com os cotovelos dobrados."
+    "Suba na esteira parada, com um pé de cada lado da lona.",
+    "Prenda a chave de segurança na roupa.",
+    "Ligue em velocidade baixa e comece a caminhar no meio da lona.",
+    "Firme o abdômen e olhe para a frente, com os braços dobrados.",
+    "Aumente a velocidade aos poucos até um ritmo em que ainda consiga falar frases curtas.",
+    "Respire no seu ritmo, sem prender o ar.",
+    "Para terminar, reduza a velocidade e caminhe alguns minutos antes de parar."
   ],
   "errosComuns": [
-    "Segurar no apoio da esteira enquanto corre.",
-    "Correr muito perto da frente da esteira.",
-    "Começar rápido demais, sem aquecer."
+    "Segurar no painel o tempo todo.",
+    "Olhar para os pés.",
+    "Subir ou descer com a esteira andando."
   ],
+  "dica": "Comece caminhando. Correr pode vir depois, quando ficar fácil.",
+  "impacto": "alto",
   "alternativas": [
-    "polichinelo"
+    "marcha-joelhos-altos",
+    "polichinelo-sem-salto"
   ],
   "revisado": false,
   "animacao": {

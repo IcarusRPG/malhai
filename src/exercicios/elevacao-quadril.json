@@ -1,0 +1,90 @@
+{
+  "id": "elevacao-quadril",
+  "nome": "Elevação de quadril",
+  "modalidade": "calistenia",
+  "grupo": "inferior",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [],
+  "musculosPrincipais": [
+    "gluteos",
+    "posterior-coxa"
+  ],
+  "musculosSecundarios": [
+    "core",
+    "lombar"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Deite de barriga para cima, com os joelhos dobrados e os pés apoiados no chão, na largura do quadril.",
+    "Deixe os braços ao lado do corpo, com as palmas viradas para baixo.",
+    "Firme o abdômen e aperte o glúteo.",
+    "Solte o ar e suba o quadril até o corpo formar uma linha dos ombros aos joelhos.",
+    "Segure um instante no alto, sem arquear a lombar.",
+    "Puxe o ar e desça devagar, até o quadril quase tocar o chão."
+  ],
+  "errosComuns": [
+    "Arquear a lombar no alto.",
+    "Empurrar com os ombros ou o pescoço.",
+    "Afastar os joelhos para os lados."
+  ],
+  "dica": "Empurre o chão com os calcanhares: assim o glúteo trabalha mais.",
+  "alternativas": [
+    "terra-romeno-halteres",
+    "agachamento-livre"
+  ],
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        205,
+        275
+      ],
+      "pe-direito": [
+        205,
+        275
+      ]
+    },
+    "poses": [
+      {
+        "raiz": [
+          150,
+          268
+        ],
+        "angulos": {
+          "tronco": 180,
+          "torax": 180,
+          "cabeca": 180,
+          "braco": 8,
+          "antebraco": 8,
+          "mao": 8
+        }
+      },
+      {
+        "raiz": [
+          146,
+          234
+        ],
+        "angulos": {
+          "tronco": 148,
+          "torax": 150,
+          "cabeca": 170,
+          "braco": 14,
+          "antebraco": 10,
+          "mao": 8
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.6,
+      "subida": 1.6
+    }
+  },
+  "revisado": false
+}

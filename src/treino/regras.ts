@@ -3,10 +3,10 @@
 import type { ExercicioBase, GrupoTreino } from '../boneco/tipos'
 import {
   AJUSTE_INICIANTE, DESCANSO_MAX_POR_TEMPO, DIA_LEVE, DIAS_DA_SEMANA, FORCA, HIIT, IDADE_MINIMA, NOMES_DIAS, PRESCRICAO,
-  REPETICOES_PESO_DO_CORPO, SEGUNDOS_POR_NIVEL, TEMPO, VERSAO_REGRAS,
+  REPETICOES_PESO_DO_CORPO, SEGUNDOS_POR_NIVEL, TEMPO, VERSAO_REGRAS, VERSAO_TRIAGEM,
 } from './config'
 import type {
-  BlocoHiit, DiaTreino, FocoDia, ItemTreino, Nivel, Objetivo, Perfil, Plano, Sensacao,
+  BlocoHiit, DiaTreino, FocoDia, ItemTreino, Nivel, Objetivo, Perfil, Plano, Saude, Sensacao, Triagem,
 } from './tipos'
 
 export { IDADE_MINIMA, ORIENTACAO_CARGA, ORIENTACAO_PESO_DO_CORPO } from './config'
@@ -20,10 +20,17 @@ export function idadeEm(nascimento: string, hoje: Date): number {
 
 export type Avaliacao = { liberado: true } | { liberado: false; motivo: 'menor' | 'saude' }
 
-/** Decide se o treino pode ser montado. Qualquer resposta de risco bloqueia. */
-export function avaliar(perfil: Pick<Perfil, 'nascimento' | 'saude'>, hoje: Date): Avaliacao {
+const isoDe = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+
+/** Resultado da triagem de saúde: qualquer resposta "sim" bloqueia. Só o resultado é guardado, não as respostas. */
+export function triar(respostas: Saude, hoje: Date): Triagem {
+  return { liberado: !Object.values(respostas).some(Boolean), data: isoDe(hoje), versao: VERSAO_TRIAGEM }
+}
+
+/** Decide se o treino pode ser montado. */
+export function avaliar(perfil: Pick<Perfil, 'nascimento' | 'triagem'>, hoje: Date): Avaliacao {
   if (idadeEm(perfil.nascimento, hoje) < IDADE_MINIMA) return { liberado: false, motivo: 'menor' }
-  if (Object.values(perfil.saude).some(Boolean)) return { liberado: false, motivo: 'saude' }
+  if (!perfil.triagem?.liberado) return { liberado: false, motivo: 'saude' }
   return { liberado: true }
 }
 

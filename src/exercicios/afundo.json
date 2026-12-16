@@ -17,18 +17,22 @@
   ],
   "medida": "repeticoes",
   "passos": [
-    "Fique em pé, com os pés na largura do quadril.",
-    "Dê um passo largo à frente.",
-    "Desça o quadril até o joelho de trás chegar perto do chão.",
-    "Mantenha o tronco ereto e o joelho da frente alinhado com o pé.",
-    "Empurre o chão com o pé da frente e volte à posição inicial."
+    "Fique em pé com os pés na largura do quadril e as mãos na cintura.",
+    "Firme o abdômen e mantenha o tronco reto.",
+    "Dê um passo largo à frente com uma perna.",
+    "Puxe o ar e desça dobrando os dois joelhos, até o joelho de trás chegar perto do chão.",
+    "O joelho da frente fica alinhado com o pé, sem passar muito da ponta.",
+    "Solte o ar e empurre o chão com o pé da frente para voltar à posição inicial.",
+    "Faça o mesmo com a outra perna."
   ],
   "errosComuns": [
-    "Inclinar o tronco à frente.",
+    "Dar um passo curto demais.",
     "Deixar o joelho da frente cair para dentro.",
-    "Dar um passo curto demais."
+    "Inclinar o tronco para a frente."
   ],
+  "dica": "Para ter mais equilíbrio, faça perto de uma parede e apoie a mão nela.",
   "alternativas": [
+    "agachamento-livre",
     "agachamento-barra"
   ],
   "revisado": false,

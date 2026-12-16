@@ -4,13 +4,13 @@ import { EXERCICIOS } from '../exercicios'
 import { VERSAO_REGRAS } from '../treino/config'
 import { montarPlano } from '../treino/regras'
 import type { Perfil, Plano } from '../treino/tipos'
-import { migrarPlano } from './migracao'
+import { migrarPlano, migrarTriagem } from './migracao'
 
 const perfil: Perfil = {
   nome: 'Teste', nascimento: '1990-01-01', alturaCm: 175, pesoKg: 80, objetivo: 'perder-gordura', nivel: 'iniciante',
   local: 'academia', equipamentos: ['barra', 'banco', 'halteres', 'esteira'], diasPorSemana: 6, minutosPorTreino: 60,
   cardioMinutosSemana: 0, cardioOnde: [],
-  saude: { dorPeito: false, cardiaco: false, lesao: false, gravidez: false, outroMotivo: false },
+  triagem: { liberado: true, data: '2026-12-01', versao: 1 },
 }
 // Plano salvo pela versão anterior: sem versão, sem dias da semana, 6 dias de força com HIIT em todos.
 const antigo = {
@@ -52,5 +52,21 @@ describe('planos salvos na versão antiga', () => {
     gravar('plano', antigo)
     expect(migrarPlano()).toBe(true)
     expect(ler('plano')).toBeNull()
+  })
+})
+
+describe('perfis antigos com as respostas de saúde', () => {
+  beforeEach(() => apagarTudo())
+
+  test('guardam só o resultado, a data e a versão', () => {
+    const { triagem: _, ...semTriagem } = perfil
+    gravar('perfil', { ...semTriagem, saude: { dorPeito: false, cardiaco: true, lesao: false, gravidez: false, outroMotivo: false } } as unknown as Perfil)
+    gravar('rascunho', { nome: 'X', saude: { dorPeito: true } } as unknown as Partial<Perfil>)
+    expect(migrarTriagem(new Date(2026, 11, 16))).toBe(true)
+    const p = ler('perfil') as Perfil & { saude?: unknown }
+    expect(p.saude).toBeUndefined()
+    expect(p.triagem).toEqual({ liberado: false, data: '2026-12-16', versao: 1 })
+    expect((ler('rascunho') as { saude?: unknown }).saude).toBeUndefined()
+    expect(migrarTriagem()).toBe(false)
   })
 })

@@ -16,18 +16,22 @@
   ],
   "medida": "segundos",
   "passos": [
-    "Apoie os antebraços no chão, com os cotovelos abaixo dos ombros.",
-    "Estique as pernas e apoie as pontas dos pés.",
-    "Firme o abdômen e os glúteos para o corpo ficar em linha reta.",
-    "Olhe para o chão e respire devagar.",
-    "Mantenha a posição pelo tempo indicado."
+    "Apoie os antebraços no chão, com os cotovelos embaixo dos ombros e as palmas para baixo.",
+    "Estique as pernas para trás e apoie as pontas dos pés.",
+    "Firme o abdômen e aperte o glúteo.",
+    "Deixe o corpo reto da cabeça aos calcanhares.",
+    "Respire devagar, sem prender o ar.",
+    "Segure o tempo combinado e apoie os joelhos para descansar."
   ],
   "errosComuns": [
     "Deixar o quadril cair.",
     "Subir demais o quadril.",
     "Prender a respiração."
   ],
-  "alternativas": [],
+  "dica": "Se o tempo for longo demais, apoie os joelhos e mantenha o corpo reto até eles.",
+  "alternativas": [
+    "abdominal-curto"
+  ],
   "revisado": false,
   "animacao": {
     "modo": "ida-e-volta",

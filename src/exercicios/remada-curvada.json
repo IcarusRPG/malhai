@@ -18,18 +18,24 @@
   ],
   "medida": "repeticoes",
   "passos": [
-    "Segure a barra com as mãos na largura dos ombros e os pés na largura do quadril.",
-    "Dobre levemente os joelhos e incline o tronco à frente, levando o quadril para trás.",
-    "Mantenha as costas retas e o abdômen firme, com a barra pendurada abaixo dos ombros.",
-    "Puxe a barra até a barriga, levando os cotovelos para trás.",
-    "Desça a barra com controle, sem mexer o tronco."
+    "Coloque um peso leve na barra.",
+    "Segure a barra com as palmas viradas para você, na largura dos ombros.",
+    "Dobre um pouco os joelhos e incline o tronco à frente, com as costas retas.",
+    "Firme o abdômen e deixe os braços esticados abaixo dos ombros.",
+    "Solte o ar e puxe a barra em direção à barriga, levando os cotovelos para trás.",
+    "Aproxime as escápulas no alto, por um instante.",
+    "Puxe o ar e desça a barra devagar até esticar os braços."
   ],
   "errosComuns": [
     "Arredondar as costas.",
-    "Levantar o tronco para ajudar a puxar.",
-    "Puxar só com os braços, sem levar os cotovelos para trás."
+    "Levantar o tronco para puxar.",
+    "Puxar com os braços e não com as costas."
   ],
-  "alternativas": [],
+  "dica": "Pense em levar os cotovelos para trás, não em subir a barra com as mãos.",
+  "alternativas": [
+    "remada-unilateral-halter",
+    "puxada-polia"
+  ],
   "revisado": false,
   "animacao": {
     "modo": "ida-e-volta",
@@ -102,6 +108,7 @@
       "descida": 1.0,
       "pausa": 0.4,
       "subida": 1.6
-    }
+    },
+    "bracoAtras": true
   }
 }

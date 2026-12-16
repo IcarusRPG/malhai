@@ -1,0 +1,98 @@
+{
+  "id": "flexao-parede",
+  "nome": "Flexão na parede",
+  "modalidade": "calistenia",
+  "grupo": "empurrar",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [],
+  "musculosPrincipais": [
+    "peitoral",
+    "triceps"
+  ],
+  "musculosSecundarios": [
+    "ombros",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Fique de frente para uma parede, a um passo e meio de distância.",
+    "Apoie as mãos na parede na altura dos ombros, um pouco mais afastadas que eles, com as palmas viradas para a parede.",
+    "Firme o abdômen e deixe o corpo reto, da cabeça aos calcanhares.",
+    "Puxe o ar e dobre os cotovelos, levando o peito em direção à parede.",
+    "Solte o ar e empurre a parede até esticar os braços.",
+    "Mantenha o corpo reto durante todo o movimento."
+  ],
+  "errosComuns": [
+    "Dobrar o quadril.",
+    "Deixar a cabeça cair para a frente.",
+    "Ficar perto demais da parede."
+  ],
+  "dica": "Quanto mais longe da parede você ficar, mais difícil fica.",
+  "progressao": {
+    "familia": "flexao",
+    "ordem": 1
+  },
+  "alternativas": [
+    "flexao-joelhos"
+  ],
+  "animacao": {
+    "modo": "ida-e-volta",
+    "raiz": "pontaPeD",
+    "fixos": [
+      "mao-esquerda",
+      "mao-direita",
+      "ponta-pe-esquerdo",
+      "ponta-pe-direito"
+    ],
+    "equipamentos": [
+      {
+        "tipo": "parede",
+        "presoEm": "chao",
+        "pos": [
+          201,
+          285
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          100,
+          280.5
+        ],
+        "angulos": {
+          "tronco": -70,
+          "torax": -70,
+          "cabeca": -72,
+          "coxa": 110,
+          "canela": 110,
+          "pe": 17.79,
+          "braco": 0,
+          "antebraco": 0,
+          "mao": -90
+        }
+      },
+      {
+        "raiz": [
+          100,
+          280.5
+        ],
+        "angulos": {
+          "tronco": -61,
+          "torax": -61,
+          "cabeca": -64,
+          "coxa": 119,
+          "canela": 119
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.4,
+      "pausa": 0.2,
+      "subida": 1.2
+    }
+  },
+  "revisado": false
+}

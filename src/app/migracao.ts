@@ -2,7 +2,8 @@
 import { gravar, ler, remover } from '../dados/armazenamento'
 import { EXERCICIOS } from '../exercicios'
 import { VERSAO_REGRAS } from '../treino/config'
-import { montarPlano } from '../treino/regras'
+import { montarPlano, triar } from '../treino/regras'
+import type { Perfil, Saude } from '../treino/tipos'
 
 /** Devolve true se o plano foi refeito. */
 export function migrarPlano(hoje = new Date()): boolean {
@@ -21,4 +22,25 @@ export function migrarPlano(hoje = new Date()): boolean {
     remover('plano')
   }
   return true
+}
+
+/**
+ * Perfis antigos guardavam cada resposta de saúde. Agora fica só o resultado, a data e a versão das perguntas.
+ * Devolve true se algo foi convertido.
+ */
+export function migrarTriagem(hoje = new Date()): boolean {
+  let mudou = false
+  const perfil = ler('perfil') as (Perfil & { saude?: Saude }) | null
+  if (perfil?.saude) {
+    const { saude, ...resto } = perfil
+    gravar('perfil', { ...resto, triagem: resto.triagem ?? triar(saude, hoje) })
+    mudou = true
+  }
+  const rascunho = ler('rascunho') as (Partial<Perfil> & { etapa?: number; saude?: Saude }) | null
+  if (rascunho?.saude) {
+    delete rascunho.saude
+    gravar('rascunho', rascunho)
+    mudou = true
+  }
+  return mudou
 }

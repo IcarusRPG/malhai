@@ -14,6 +14,7 @@ import { PerfilTela } from './telas/PerfilTela'
 import { PlanoTela } from './telas/PlanoTela'
 import { Resumo } from './telas/Resumo'
 import { Semana } from './telas/Semana'
+import { Revisao } from './telas/Revisao'
 import { TesteBoneco } from './telas/TesteBoneco'
 import { VERSAO_REGRAS } from './treino/config'
 import { Redirecionar } from './ui/componentes'
@@ -45,6 +46,7 @@ export default function App() {
     case 'resumo': return <Resumo />
     case 'perfil': return <PerfilTela />
     case 'boneco': return <TesteBoneco />
+    case 'revisao': return <Revisao />
     default: return <Redirecionar para="" />
   }
 }

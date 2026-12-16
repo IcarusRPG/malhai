@@ -8,7 +8,10 @@ export const CORES = {
   corpo: '#FFFFFF',
   corpoTras: '#8F929B',
   destaque: '#FF9A1F',
+  /** Músculo secundário: o laranja a 40% sobre o corpo branco, já misturado (a legenda usa a mesma cor). */
+  secundario: '#FFD7A5',
   linha: '#3D4048',
+  linhaClara: '#C9C5BF',
 }
 
 export interface Forma {
@@ -20,6 +23,8 @@ export interface Forma {
 }
 export interface Camada {
   formas: Forma[]
+  /** Sombra de volume, sem contorno, entre o corpo e os músculos. */
+  sombras?: Forma[]
   destaques: Forma[]
   contorno: boolean
 }
@@ -154,6 +159,21 @@ function amostras(de: number, ate: number, n = 8) {
   return Array.from({ length: n + 1 }, (_, i) => de + ((ate - de) * i) / n)
 }
 
+/** Sombra do tronco: faixa nas costas (lateral) ou no lado direito da tela (frontal). */
+function sombraTronco(q: Quadro, vista: Vista): string {
+  const ss = amostras(0.02, 1, 12)
+  const lado = (k: (i: number) => number) => ss.map((s, i) => {
+    const { p, n } = eixoTronco(q, s)
+    const [fr, tr] = larguraTronco(vista, s)
+    const kk = k(i)
+    return vista === 'frontal' ? soma(p, esc(n, kk * fr)) : sub(p, esc(n, kk * tr))
+  })
+  const sinal = vista === 'frontal' ? -1 : 1
+  const fora = lado(() => 0.98 * sinal)
+  const dentro = lado((i) => (0.98 - 0.45 * fuso(i / (ss.length - 1))) * sinal)
+  return curvaFechada([...fora, ...dentro.slice(1, -1).reverse()])
+}
+
 function troncoForma(q: Quadro, vista: Vista): string {
   const ss = TRONCO[vista].map((x) => x[0])
   const frente = ss.map((s) => { const { p, n } = eixoTronco(q, s); return soma(p, esc(n, larguraTronco(vista, s)[0])) })
@@ -232,6 +252,27 @@ function destaqueMembro(a: Vec, b: Vec, r1: number, r2: number, r: Regiao, vista
   return curvaFechada([...borda(1), ...borda(-1).slice(1, -1).reverse()])
 }
 
+/**
+ * Sombra de volume ao longo de um osso: uma faixa no lado oposto à luz, que vem do alto e da frente.
+ * Na vista lateral fica atrás do membro; na frontal, no lado direito da tela.
+ */
+function sombraMembro(a: Vec, b: Vec, r1: number, r2: number, vista: Vista): string {
+  const u = sub(b, a)
+  const len = Math.hypot(u[0], u[1]) || 1
+  const un: Vec = [u[0] / len, u[1] / len]
+  let n: Vec = [-un[1], un[0]]
+  if (vista === 'frontal' && n[0] < 0) n = esc(n, -1)
+  if (vista === 'lateral' && n[1] < 0 && Math.abs(n[1]) > Math.abs(n[0])) n = esc(n, -1)
+  const ss = amostras(0.04, 0.96, 10)
+  const borda = (k: (i: number) => number) => ss.map((s, i) => soma(soma(a, esc(u, s)), esc(n, k(i) * (r1 + (r2 - r1) * s))))
+  const fora = borda(() => 0.96)
+  const dentro = borda((i) => 0.96 - 0.5 * fuso(i / (ss.length - 1)))
+  return curvaFechada([...fora, ...dentro.slice(1, -1).reverse()])
+}
+
+const SOMBRA = '#0E0F12'
+const OPACIDADE_SOMBRA = 0.14
+
 interface Opcoes {
   destacar: boolean
 }
@@ -244,6 +285,7 @@ export function montarCena(ex: Exercicio, q: Quadro, opcoes: Opcoes): Cena {
   const principais = new Set(ex.musculosPrincipais)
   const secundarios = new Set(ex.musculosSecundarios)
   const nivel = (m: Musculo) => (principais.has(m) ? 1 : secundarios.has(m) ? 0.4 : 0)
+  const corDe = (op: number) => (op === 1 ? CORES.destaque : CORES.secundario)
 
   const destaquesDe = (parte: Parte, a: Vec, b: Vec, r1: number, r2: number): Forma[] => {
     if (!opcoes.destacar) return []
@@ -254,7 +296,7 @@ export function montarCena(ex: Exercicio, q: Quadro, opcoes: Opcoes): Cena {
       for (const reg of MUSCULOS[m][vista]) {
         if (reg.parte !== parte) continue
         const d = destaqueMembro(a, b, r1, r2, reg, vista, centroX)
-        if (d) out.push({ d, cor: CORES.destaque, opacidade: op })
+        if (d) out.push({ d, cor: corDe(op) })
       }
     }
     return out
@@ -276,6 +318,10 @@ export function montarCena(ex: Exercicio, q: Quadro, opcoes: Opcoes): Cena {
     return {
       contorno: true,
       formas,
+      sombras: [
+        { d: sombraMembro(q0, j, RAIOS.coxa[0], RAIOS.coxa[1], vista), cor: SOMBRA, opacidade: OPACIDADE_SOMBRA },
+        { d: sombraMembro(j, t, RAIOS.canela[0], RAIOS.canela[1], vista), cor: SOMBRA, opacidade: OPACIDADE_SOMBRA },
+      ],
       destaques: [
         ...destaquesDe('coxa', q0, j, RAIOS.coxa[0], RAIOS.coxa[1]),
         ...destaquesDe('canela', j, t, RAIOS.canela[0], RAIOS.canela[1]),
@@ -292,6 +338,10 @@ export function montarCena(ex: Exercicio, q: Quadro, opcoes: Opcoes): Cena {
         { d: capsula(c, pu, RAIOS.antebraco[0], RAIOS.antebraco[1]), cor },
         { d: capsula(pu, m, RAIOS.mao[0], RAIOS.mao[1]), cor },
       ],
+      sombras: [
+        { d: sombraMembro(o, c, RAIOS.braco[0], RAIOS.braco[1], vista), cor: SOMBRA, opacidade: OPACIDADE_SOMBRA },
+        { d: sombraMembro(c, pu, RAIOS.antebraco[0], RAIOS.antebraco[1], vista), cor: SOMBRA, opacidade: OPACIDADE_SOMBRA },
+      ],
       destaques: [
         ...destaquesDe('braco', o, c, RAIOS.braco[0], RAIOS.braco[1]),
         ...destaquesDe('antebraco', c, pu, RAIOS.antebraco[0], RAIOS.antebraco[1]),
@@ -306,9 +356,9 @@ export function montarCena(ex: Exercicio, q: Quadro, opcoes: Opcoes): Cena {
         const op = nivel(m)
         if (!op) continue
         for (const reg of MUSCULOS[m][vista]) {
-          if (reg.parte === 'bacia') destaques.push({ d: destaqueGluteo(q), cor: CORES.destaque, opacidade: op })
+          if (reg.parte === 'bacia') destaques.push({ d: destaqueGluteo(q), cor: corDe(op) })
           if (reg.parte !== 'tronco') continue
-          for (const d of destaqueTronco(q, vista, reg)) destaques.push({ d, cor: CORES.destaque, opacidade: op })
+          for (const d of destaqueTronco(q, vista, reg)) destaques.push({ d, cor: corDe(op) })
         }
       }
     }
@@ -320,6 +370,7 @@ export function montarCena(ex: Exercicio, q: Quadro, opcoes: Opcoes): Cena {
         { d: capsula(p.pescoco, p.cabeca, RAIOS.pescoco, RAIOS.pescoco), cor: CORES.corpo },
         { d: circulo(p.cabeca, RAIOS.cabeca), cor: CORES.corpo },
       ],
+      sombras: [{ d: sombraTronco(q, vista), cor: SOMBRA, opacidade: OPACIDADE_SOMBRA }],
       destaques,
     }
   }
@@ -357,6 +408,40 @@ export function montarCena(ex: Exercicio, q: Quadro, opcoes: Opcoes): Cena {
           formas.push({ d: capsula([px, y + 8], [px, AREA.chao - 3], 3, 3), cor: LARANJA_ESCURO })
           formas.push({ d: capsula([px - 9, AREA.chao - 2.5], [px + 9, AREA.chao - 2.5], 2.5, 2.5), cor: LARANJA_ESCURO })
         }
+      } else if (eq.tipo === 'parede') {
+        // pos = face da parede, no chão. A parede sobe até perto do topo.
+        formas.push({ d: capsula([x + 5, y - 2], [x + 5, 30], 5, 5), cor: LARANJA_ESCURO })
+      } else if (eq.tipo === 'polia') {
+        // pos = centro da roldana de cima. A torre fica à frente da pessoa, com a pilha de pesos.
+        const torre = x + 72
+        const topo = y - 8
+        formas.push({ d: capsula([torre, AREA.chao - 2], [torre, topo], 4, 4), cor: LARANJA_ESCURO })
+        formas.push({ d: capsula([torre, topo], [x, topo], 3.5, 3.5), cor: LARANJA_ESCURO })
+        formas.push({ d: capsula([torre + 18, AREA.chao - 2], [torre + 18, topo + 6], 2.5, 2.5), cor: LARANJA_ESCURO })
+        // Pilha de pesos: sobe pelo trilho conforme a pessoa puxa.
+        const subida = eq.curso ?? 0
+        for (let k = 0; k < 5; k++) {
+          const py = AREA.chao - 8 - k * 9 - subida
+          formas.push({ d: capsula([torre + 4, py], [torre + 14, py], 3.5, 3.5), cor: k === 4 ? CORES.destaque : LARANJA_ESCURO })
+        }
+        // Cabo: da pegada até a roldana, e da roldana até o topo da pilha.
+        if (eq.pegada) formas.push({ d: capsula(eq.pegada, [x, y], 0.9, 0.9), cor: CORES.linhaClara })
+        formas.push({ d: capsula([torre + 9, topo + 4], [torre + 9, AREA.chao - 8 - 4 * 9 - subida], 0.9, 0.9), cor: CORES.linhaClara })
+        formas.push({ d: circulo([x, y], 6), cor: CORES.destaque })
+        formas.push({ d: circulo([x, y], 2), cor: CORES.fundo })
+        // Pegada: barra vista de lado, na mão.
+        if (eq.pegada) formas.push({ d: circulo(eq.pegada, 3.5), cor: CORES.destaque })
+        if (eq.assento) {
+          const [ax, ay] = eq.assento
+          formas.push({ d: capsula([ax - 20, ay + 4], [ax + 20, ay + 4], 4.5, 4.5), cor: CORES.destaque })
+          formas.push({ d: capsula([ax, ay + 8], [ax, AREA.chao - 3], 3, 3), cor: LARANJA_ESCURO })
+          formas.push({ d: capsula([ax - 14, AREA.chao - 2.5], [ax + 14, AREA.chao - 2.5], 2.5, 2.5), cor: LARANJA_ESCURO })
+        }
+        if (eq.apoioJoelhos) {
+          const [jx, jy] = eq.apoioJoelhos
+          formas.push({ d: capsula([jx - 6, jy], [jx + 6, jy], 4.5, 4.5), cor: CORES.destaque })
+          formas.push({ d: capsula([jx + 6, jy], [torre, jy - 4], 2, 2), cor: LARANJA_ESCURO })
+        }
       } else if (eq.tipo === 'esteira') {
         // pos = começo da lona, na altura onde os pés pisam. A pessoa corre para a direita.
         const [x0, x1] = [x - 100, x + 78]
@@ -381,6 +466,7 @@ export function montarCena(ex: Exercicio, q: Quadro, opcoes: Opcoes): Cena {
   const juntar = (...cs: Camada[]): Camada => ({
     contorno: true,
     formas: cs.flatMap((c) => c.formas),
+    sombras: cs.flatMap((c) => c.sombras ?? []),
     destaques: cs.flatMap((c) => c.destaques),
   })
   const parados = q.equipamentos.filter((e) => e.parado)
@@ -389,7 +475,8 @@ export function montarCena(ex: Exercicio, q: Quadro, opcoes: Opcoes): Cena {
   if (vista === 'lateral') {
     // A pessoa olha para a direita: o lado direito fica perto de quem vê, o esquerdo atrás, em cinza.
     // Halteres: o primeiro é o da mão de trás, desenhado antes do braço de trás.
-    const halterTras = presos.filter((e) => e.tipo === 'halteres').slice(0, 1)
+    const halteres = presos.filter((e) => e.tipo === 'halteres')
+    const halterTras = halteres.length > 1 ? halteres.slice(0, 1) : []
     const frente = presos.filter((e) => !halterTras.includes(e))
     const atras = !!ex.animacao.bracoAtras
     camadas.push(
@@ -439,7 +526,7 @@ export function cenaParaSvg(cena: Cena, opcoes: { chao?: boolean; tamanho?: numb
         ? `<path d="${f.d}" fill="${f.cor}" stroke="${f.cor}" stroke-width="${f.traco}" stroke-linejoin="round"/>`
         : `<path d="${f.d}" fill="${f.cor}"/>`)
     }
-    for (const f of c.destaques) partes.push(`<path d="${f.d}" fill="${f.cor}" fill-opacity="${f.opacidade ?? 1}"/>`)
+    for (const f of [...(c.sombras ?? []), ...c.destaques]) partes.push(`<path d="${f.d}" fill="${f.cor}" fill-opacity="${f.opacidade ?? 1}"/>`)
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${AREA.largura} ${AREA.altura}" width="${tamanho}" height="${tamanho}">${partes.join('')}</svg>`
 }

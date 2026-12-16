@@ -1,0 +1,129 @@
+{
+  "id": "marcha-joelhos-altos",
+  "nome": "Marcha no lugar com joelhos altos",
+  "modalidade": "cardio",
+  "grupo": "cardio",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [],
+  "musculosPrincipais": [
+    "quadriceps",
+    "core"
+  ],
+  "musculosSecundarios": [
+    "panturrilha",
+    "gluteos"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Fique em pé com os pés na largura do quadril.",
+    "Firme o abdômen e mantenha o tronco reto.",
+    "Suba um joelho até perto da altura do quadril.",
+    "Ao mesmo tempo, leve o braço do lado oposto à frente.",
+    "Desça o pé com calma e suba o outro joelho.",
+    "Respire no ritmo do movimento."
+  ],
+  "errosComuns": [
+    "Inclinar o tronco para trás.",
+    "Bater o pé no chão.",
+    "Subir pouco o joelho."
+  ],
+  "dica": "Comece devagar e acelere aos poucos. Um pé está sempre no chão.",
+  "impacto": "baixo",
+  "alternativas": [
+    "polichinelo-sem-salto"
+  ],
+  "animacao": {
+    "modo": "ciclo",
+    "fixos": [],
+    "poses": [
+      {
+        "raiz": [
+          146,
+          182.6
+        ],
+        "angulos": {
+          "tronco": -88,
+          "torax": -88,
+          "cabeca": -88,
+          "coxaD": -2,
+          "canelaD": 92,
+          "peD": 40,
+          "coxaE": 87,
+          "canelaE": 96,
+          "peE": 17.79,
+          "bracoE": 50,
+          "antebracoE": -40,
+          "maoE": -40,
+          "bracoD": 115,
+          "antebracoD": 70,
+          "maoD": 70
+        }
+      },
+      {
+        "raiz": [
+          146,
+          182.6
+        ],
+        "angulos": {
+          "coxaD": 87,
+          "canelaD": 96,
+          "peD": 17.79,
+          "coxaE": 87,
+          "canelaE": 96,
+          "peE": 17.79,
+          "bracoE": 85,
+          "antebracoE": 40,
+          "maoE": 40,
+          "bracoD": 95,
+          "antebracoD": 50,
+          "maoD": 50
+        }
+      },
+      {
+        "raiz": [
+          146,
+          182.6
+        ],
+        "angulos": {
+          "coxaE": -2,
+          "canelaE": 92,
+          "peE": 40,
+          "coxaD": 87,
+          "canelaD": 96,
+          "peD": 17.79,
+          "bracoD": 50,
+          "antebracoD": -40,
+          "maoD": -40,
+          "bracoE": 115,
+          "antebracoE": 70,
+          "maoE": 70
+        }
+      },
+      {
+        "raiz": [
+          146,
+          182.6
+        ],
+        "angulos": {
+          "coxaE": 87,
+          "canelaE": 96,
+          "peE": 17.79,
+          "coxaD": 87,
+          "canelaD": 96,
+          "peD": 17.79,
+          "bracoD": 85,
+          "antebracoD": 40,
+          "maoD": 40,
+          "bracoE": 95,
+          "antebracoE": 50,
+          "maoE": 50
+        }
+      }
+    ],
+    "tempos": {
+      "ciclo": 1.4
+    }
+  },
+  "revisado": false
+}

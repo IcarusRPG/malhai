@@ -20,6 +20,7 @@ const EQUIPAMENTOS = [
   { valor: 'barra', rotulo: 'Barra' },
   { valor: 'banco', rotulo: 'Banco' },
   { valor: 'halteres', rotulo: 'Halteres' },
+  { valor: 'polia', rotulo: 'Polia' },
   { valor: 'esteira', rotulo: 'Esteira' },
 ]
 
@@ -91,7 +92,6 @@ export function Biblioteca() {
           ))}
         </ul>
       )}
-      <p className="texto-2 pequeno centro">A biblioteca ainda tem 10 exercícios e vai crescer.</p>
     </Pagina>
   )
 }

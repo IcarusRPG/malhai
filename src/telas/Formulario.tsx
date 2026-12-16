@@ -3,7 +3,7 @@ import { useState, type ReactNode } from 'react'
 import { navegar } from '../app/rota'
 import { gravar, ler, remover } from '../dados/armazenamento'
 import { EXERCICIOS } from '../exercicios'
-import { avaliar, idadeEm, IDADE_MINIMA, montarPlano } from '../treino/regras'
+import { avaliar, idadeEm, IDADE_MINIMA, montarPlano, triar } from '../treino/regras'
 import type { EquipamentoDisponivel, Local, LocalCardio, Nivel, Objetivo, Perfil, Saude } from '../treino/tipos'
 import { Botao, Opcoes } from '../ui/componentes'
 import { IconeVoltar } from '../ui/Icones'
@@ -24,13 +24,19 @@ function hojeIso() {
 }
 
 function iniciarRascunho(): Rascunho {
-  return ler('rascunho') ?? ler('perfil') ?? {}
+  const r = { ...(ler('rascunho') ?? ler('perfil') ?? {}) } as Rascunho & { saude?: unknown }
+  // A triagem é sempre respondida de novo; respostas antigas nunca voltam a ser salvas.
+  delete r.saude
+  delete r.triagem
+  return r
 }
 
 export function Formulario({ etapa }: { etapa: number }) {
   const passo = Math.min(TOTAL, Math.max(1, etapa || 1))
   const [r, setR] = useState<Rascunho>(iniciarRascunho)
   const [erro, setErro] = useState('')
+  // Respostas de saúde: só na memória desta tela. Ao concluir, vira só o resultado.
+  const [saude, setSaude] = useState<Partial<Saude>>({})
   const mudar = (parcial: Rascunho) => { setR((v) => ({ ...v, ...parcial })); setErro('') }
 
   const validar = (): string => {
@@ -50,8 +56,7 @@ export function Formulario({ etapa }: { etapa: number }) {
       if (r.cardioMinutosSemana === undefined) return 'Escolha os minutos de cardio por semana.'
     }
     if (passo === 6) {
-      const s: Partial<Saude> = r.saude ?? {}
-      if (PERGUNTAS_SAUDE.some((p) => s[p.chave] === undefined)) return 'Responda todas as perguntas de saúde.'
+      if (PERGUNTAS_SAUDE.some((p) => saude[p.chave] === undefined)) return 'Responda todas as perguntas de saúde.'
     }
     return ''
   }
@@ -66,7 +71,7 @@ export function Formulario({ etapa }: { etapa: number }) {
       return navegar('bloqueio')
     }
     if (passo < TOTAL) return navegar(`formulario/${passo + 1}`)
-    concluir(r as Perfil)
+    concluir({ ...r, triagem: triar(saude as Saude, new Date()) } as Perfil)
   }
 
   const voltar = () => {
@@ -91,7 +96,7 @@ export function Formulario({ etapa }: { etapa: number }) {
           {passo === 3 && <PassoExperiencia r={r} mudar={mudar} />}
           {passo === 4 && <PassoLocal r={r} mudar={mudar} />}
           {passo === 5 && <PassoRotina r={r} mudar={mudar} />}
-          {passo === 6 && <PassoSaude r={r} mudar={mudar} />}
+          {passo === 6 && <PassoSaude respostas={saude} mudar={(p) => { setSaude((v) => ({ ...v, ...p })); setErro('') }} />}
           {erro && <p className="erro" role="alert">{erro}</p>}
           <Botao type="submit" grande className="botao-continuar">{passo === TOTAL ? 'Montar meu treino' : 'Continuar'}</Botao>
         </form>
@@ -284,12 +289,11 @@ const PERGUNTAS_SAUDE: { chave: keyof Saude; texto: string }[] = [
   { chave: 'outroMotivo', texto: 'Existe outro motivo para você não fazer exercícios agora?' },
 ]
 
-function PassoSaude({ r, mudar }: PassoProps) {
-  const s = (r.saude ?? {}) as Partial<Saude>
+function PassoSaude({ respostas: s, mudar }: { respostas: Partial<Saude>; mudar: (p: Partial<Saude>) => void }) {
   return (
     <>
       <h1>Sua saúde</h1>
-      <p className="texto-2">Essas respostas servem para cuidar de você. Elas ficam só neste aparelho.</p>
+      <p className="texto-2">Essas respostas servem para cuidar de você. O app não guarda as respostas: guarda só se o treino foi liberado e a data.</p>
       {PERGUNTAS_SAUDE.map((p) => (
         <Opcoes<string>
           key={p.chave}
@@ -297,7 +301,7 @@ function PassoSaude({ r, mudar }: PassoProps) {
           colunas={2}
           opcoes={[{ valor: 'nao', rotulo: 'Não' }, { valor: 'sim', rotulo: 'Sim' }]}
           valor={s[p.chave] === undefined ? undefined : s[p.chave] ? 'sim' : 'nao'}
-          aoMudar={(v) => mudar({ saude: { ...s, [p.chave]: v === 'sim' } as Saude })}
+          aoMudar={(v) => mudar({ [p.chave]: v === 'sim' })}
         />
       ))}
     </>

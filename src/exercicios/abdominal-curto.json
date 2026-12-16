@@ -1,0 +1,85 @@
+{
+  "id": "abdominal-curto",
+  "nome": "Abdominal curto",
+  "modalidade": "calistenia",
+  "grupo": "core",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [],
+  "musculosPrincipais": [
+    "core"
+  ],
+  "musculosSecundarios": [],
+  "medida": "repeticoes",
+  "passos": [
+    "Deite de barriga para cima, com os joelhos dobrados e os pés no chão.",
+    "Estique os braços em direção aos joelhos, com as palmas para baixo.",
+    "Firme o abdômen e encoste a lombar no chão.",
+    "Solte o ar e tire os ombros do chão, enrolando o alto das costas.",
+    "Suba só até as escápulas saírem do chão.",
+    "Puxe o ar e desça devagar."
+  ],
+  "errosComuns": [
+    "Puxar o pescoço.",
+    "Subir com impulso.",
+    "Tirar a lombar do chão."
+  ],
+  "dica": "Olhe para os joelhos: assim o pescoço fica relaxado.",
+  "alternativas": [
+    "prancha"
+  ],
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        205,
+        275
+      ],
+      "pe-direito": [
+        205,
+        275
+      ]
+    },
+    "poses": [
+      {
+        "raiz": [
+          150,
+          268
+        ],
+        "angulos": {
+          "tronco": 180,
+          "torax": 180,
+          "cabeca": 180,
+          "braco": -4,
+          "antebraco": -4,
+          "mao": -4
+        }
+      },
+      {
+        "raiz": [
+          150,
+          268
+        ],
+        "angulos": {
+          "tronco": 182,
+          "torax": 212,
+          "cabeca": 218,
+          "braco": -22,
+          "antebraco": -22,
+          "mao": -22
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.0,
+      "pausa": 0.4,
+      "subida": 1.4
+    }
+  },
+  "revisado": false
+}

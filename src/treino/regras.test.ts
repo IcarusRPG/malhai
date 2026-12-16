@@ -1,9 +1,12 @@
 import { describe, expect, test } from 'vitest'
 import type { ExercicioBase } from '../boneco/tipos'
-import { CATALOGO_REGRAS, EXERCICIOS } from '../exercicios'
-import { DIA_LEVE, DIAS_DA_SEMANA, FORCA, HIIT, TEMPO } from './config'
+import { CATALOGO_REGRAS, EXERCICIOS as TODOS, PRIMEIROS_DEZ } from '../exercicios'
+
+/** Catálogo menor (os 10 primeiros), para conferir que as regras também funcionam com pouca variedade. */
+const EXERCICIOS = TODOS.filter((e) => PRIMEIROS_DEZ.includes(e.id))
+import { DIA_LEVE, DIAS_DA_SEMANA, FORCA, HIIT, TEMPO, VERSAO_TRIAGEM } from './config'
 import {
-  alternativasPara, avaliar, duracaoDia, exerciciosPermitidos, FALTA_GRUPO, GRUPOS_DO_FOCO, GRUPOS_OBRIGATORIOS, idadeEm,
+  alternativasPara, avaliar, triar, duracaoDia, exerciciosPermitidos, FALTA_GRUPO, GRUPOS_DO_FOCO, GRUPOS_OBRIGATORIOS, idadeEm,
   montarPlano, poolDoPerfil, prescricao, sugerirVersao, vizinhos,
 } from './regras'
 import type { EquipamentoDisponivel, Local, Nivel, Objetivo, Perfil, Plano } from './tipos'
@@ -17,7 +20,7 @@ function perfil(extra: Partial<Perfil> = {}): Perfil {
     objetivo: 'ganhar-massa', nivel: 'intermediario', local: 'academia',
     equipamentos: ['barra', 'banco', 'halteres', 'esteira', 'polia'],
     diasPorSemana: 3, minutosPorTreino: 45, cardioMinutosSemana: 0, cardioOnde: [],
-    saude: SEM_RISCO, ...extra,
+    triagem: triar(SEM_RISCO, HOJE), ...extra,
   }
 }
 
@@ -32,7 +35,8 @@ describe('idade e saúde', () => {
     expect(() => montarPlano(p, EXERCICIOS, HOJE)).toThrow()
   })
   test.each(Object.keys(SEM_RISCO))('resposta de risco "%s" bloqueia o treino', (chave) => {
-    const p = perfil({ saude: { ...SEM_RISCO, [chave]: true } })
+    const p = perfil({ triagem: triar({ ...SEM_RISCO, [chave]: true }, HOJE) })
+    expect(p.triagem).toEqual({ liberado: false, data: '2026-12-16', versao: VERSAO_TRIAGEM })
     expect(avaliar(p, HOJE)).toEqual({ liberado: false, motivo: 'saude' })
     expect(() => montarPlano(p, EXERCICIOS, HOJE)).toThrow()
   })
@@ -164,12 +168,12 @@ function todasAsCombinacoes(catalogo: ExercicioBase[]) {
 }
 
 describe('todas as combinações de objetivo, nível, local, equipamento, dias e minutos', () => {
-  test('com os 20 exercícios (10 atuais e 10 planejados)', () => {
+  test('com os 20 exercícios', () => {
     const { falhas, total } = todasAsCombinacoes(CATALOGO_REGRAS)
     expect(total).toBe(6 * 3 * 3 * 32 * 5 * 5)
     expect(falhas).toEqual([])
   }, 120_000)
-  test('com os 10 exercícios que já estão no app', () => {
+  test('só com os 10 primeiros exercícios', () => {
     const { falhas } = todasAsCombinacoes(EXERCICIOS)
     expect(falhas).toEqual([])
   }, 120_000)

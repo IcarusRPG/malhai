@@ -18,20 +18,24 @@
   ],
   "medida": "repeticoes",
   "passos": [
-    "Deite no banco com os olhos logo abaixo da barra e os pés firmes no chão.",
-    "Segure a barra um pouco mais aberto que os ombros.",
-    "Tire a barra do suporte e posicione acima dos ombros, com os braços esticados.",
-    "Desça a barra devagar até encostar de leve na parte de baixo do peito.",
-    "Empurre a barra para cima até esticar os braços, sem tirar o quadril do banco."
+    "Coloque um peso leve na barra e ajuste o suporte para alcançá-la com os braços quase esticados.",
+    "Deite no banco com os olhos embaixo da barra e os pés firmes no chão.",
+    "Segure a barra com as palmas viradas para os pés, um pouco além da largura dos ombros.",
+    "Firme o abdômen e aproxime as escápulas, com o peito aberto.",
+    "Tire a barra do suporte e leve-a acima do peito, com os braços esticados.",
+    "Puxe o ar e desça a barra devagar até perto do meio do peito.",
+    "Solte o ar e empurre a barra para cima até esticar os braços.",
+    "No fim da série, leve a barra de volta ao suporte."
   ],
   "errosComuns": [
-    "Tirar o quadril do banco para empurrar.",
-    "Deixar a barra cair rápido no peito.",
-    "Abrir demais os cotovelos, na linha dos ombros.",
-    "Treinar pesado sem alguém para ajudar."
+    "Bater a barra no peito.",
+    "Tirar o quadril do banco.",
+    "Abrir demais os cotovelos."
   ],
+  "dica": "Treine com alguém por perto para ajudar a devolver a barra se precisar.",
   "alternativas": [
-    "flexao"
+    "flexao",
+    "flexao-joelhos"
   ],
   "revisado": false,
   "animacao": {
@@ -97,6 +101,7 @@
       "descida": 1.8,
       "pausa": 0.3,
       "subida": 1.2
-    }
+    },
+    "bracoAtras": true
   }
 }

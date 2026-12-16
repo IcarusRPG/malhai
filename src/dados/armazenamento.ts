@@ -1,11 +1,11 @@
 // Único módulo que guarda dados. Hoje usa o localStorage do navegador; para trocar por
 // PocketBase, basta reimplementar estas funções mantendo a mesma interface.
-import type { Perfil, Plano, Preferencias, Progressao, RegistroTreino, Sessao } from '../treino/tipos'
+import type { Perfil, Plano, Preferencias, Progressao, RegistroTreino, Revisao, Sessao } from '../treino/tipos'
 
 const PREFIXO = 'malhai:v1:'
 
 export interface Dados {
-  /** Respostas do formulário enquanto ele é preenchido. */
+  /** Respostas do formulário enquanto ele é preenchido. As de saúde não entram aqui. */
   rascunho: Partial<Perfil> & { etapa?: number }
   perfil: Perfil
   plano: Plano
@@ -18,6 +18,8 @@ export interface Dados {
   progressao: Progressao
   /** As regras mudaram e o plano foi refeito: mostra o aviso até a pessoa fechar. */
   avisoNovoPlano: true
+  /** Revisão do profissional em andamento. Fica só neste aparelho até o download. */
+  revisao: Revisao
 }
 type Chave = keyof Dados
 
@@ -63,7 +65,7 @@ export function remover(chave: Chave) {
   avisar()
 }
 
-const CHAVES: Chave[] = ['rascunho', 'perfil', 'plano', 'bloqueio', 'sessao', 'historico', 'preferencias', 'progressao', 'avisoNovoPlano']
+const CHAVES: Chave[] = ['rascunho', 'perfil', 'plano', 'bloqueio', 'sessao', 'historico', 'preferencias', 'progressao', 'avisoNovoPlano', 'revisao']
 
 export function apagarTudo() {
   for (const c of CHAVES) armazem().removeItem(PREFIXO + c)
@@ -76,12 +78,13 @@ export function registrarTreino(r: RegistroTreino) {
   gravar('historico', [...(ler('historico') ?? []), r])
 }
 
-/** Última carga registrada para um exercício, para mostrar na execução. */
-export function ultimaCarga(exercicioId: string): number | undefined {
+/** Última carga registrada para um exercício, para mostrar na execução. esquerda: o outro lado, nos de um lado só. */
+export function ultimaCarga(exercicioId: string, esquerda = false): number | undefined {
   const hist = ler('historico') ?? []
+  const campo = esquerda ? 'cargaKgEsquerda' : 'cargaKg'
   for (let i = hist.length - 1; i >= 0; i--) {
-    const series = hist[i].feitas.filter((f) => f.exercicioId === exercicioId && f.cargaKg !== undefined)
-    if (series.length) return series[series.length - 1].cargaKg
+    const series = hist[i].feitas.filter((f) => f.exercicioId === exercicioId && f[campo] !== undefined)
+    if (series.length) return series[series.length - 1][campo]
   }
   return undefined
 }

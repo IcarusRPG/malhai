@@ -5,6 +5,9 @@ import type { Nivel, Objetivo } from './tipos'
 /** Sobe quando as regras mudam: planos salvos com outra versão são refeitos com aviso. */
 export const VERSAO_REGRAS = 2
 
+/** Versão das perguntas de saúde. Suba quando mudar uma pergunta: a triagem antiga continua válida, mas fica registrada. */
+export const VERSAO_TRIAGEM = 1
+
 export const IDADE_MINIMA = 18
 
 /** Dias de força por semana e como eles se distribuem. */

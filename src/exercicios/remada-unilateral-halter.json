@@ -1,0 +1,114 @@
+{
+  "id": "remada-unilateral-halter",
+  "nome": "Remada unilateral com halter",
+  "modalidade": "musculacao",
+  "grupo": "puxar",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "halteres"
+  ],
+  "musculosPrincipais": [
+    "dorsais"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "trapezio"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Escolha um halter leve para começar.",
+    "Dê um passo à frente e apoie a mão livre na coxa da frente.",
+    "Incline o tronco à frente, com as costas retas, e deixe o halter pendurado abaixo do ombro, com a palma virada para você.",
+    "Firme o abdômen e não gire o tronco.",
+    "Solte o ar e puxe o halter em direção ao quadril, levando o cotovelo para trás.",
+    "Puxe o ar e desça devagar até esticar o braço.",
+    "Termine as repetições e faça o mesmo com o outro braço."
+  ],
+  "errosComuns": [
+    "Girar o tronco para subir o halter.",
+    "Arredondar as costas.",
+    "Puxar em direção ao ombro."
+  ],
+  "dica": "Se tiver um banco, apoie nele a mão e o joelho do lado livre: fica mais firme.",
+  "unilateral": true,
+  "alternativas": [
+    "remada-curvada",
+    "puxada-polia"
+  ],
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        86,
+        275
+      ],
+      "pe-direito": [
+        170,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "halteres",
+        "presoEm": "maos",
+        "raio": 9,
+        "lado": "D"
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          128,
+          200
+        ],
+        "angulos": {
+          "tronco": -28,
+          "torax": -28,
+          "cabeca": -20,
+          "mao": 90
+        },
+        "alvos": {
+          "punhoE": [
+            160,
+            226
+          ],
+          "punhoD": [
+            178,
+            234
+          ]
+        }
+      },
+      {
+        "raiz": [
+          128,
+          200
+        ],
+        "angulos": {
+          "mao": 95
+        },
+        "alvos": {
+          "punhoE": [
+            160,
+            226
+          ],
+          "punhoD": [
+            152,
+            204
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.0,
+      "pausa": 0.4,
+      "subida": 1.6
+    }
+  },
+  "revisado": false
+}

@@ -16,21 +16,24 @@
     "core"
   ],
   "medida": "repeticoes",
-  "impacto": "alto",
   "passos": [
-    "Fique em pé, com os pés juntos e os braços ao lado do corpo.",
-    "Dê um pequeno salto abrindo as pernas e levando os braços para cima da cabeça.",
-    "Aterrisse com os joelhos levemente dobrados, na ponta dos pés.",
+    "Fique em pé com os pés juntos e os braços ao lado do corpo.",
+    "Firme o abdômen.",
+    "Salte abrindo as pernas e levando os braços acima da cabeça.",
     "Salte de novo fechando as pernas e descendo os braços.",
-    "Mantenha um ritmo que permita respirar e conversar com algum esforço."
+    "Aterrisse com a ponta dos pés e os joelhos um pouco dobrados.",
+    "Respire no ritmo do movimento."
   ],
   "errosComuns": [
-    "Aterrissar com os joelhos travados.",
-    "Deixar os joelhos irem para dentro ao abrir as pernas.",
-    "Apoiar o pé inteiro com força, batendo o calcanhar."
+    "Aterrissar com as pernas esticadas.",
+    "Dobrar os braços no alto.",
+    "Perder o ritmo e prender o ar."
   ],
+  "dica": "Se o salto incomodar, faça o polichinelo sem salto.",
+  "impacto": "alto",
   "alternativas": [
-    "corrida-esteira"
+    "polichinelo-sem-salto",
+    "marcha-joelhos-altos"
   ],
   "revisado": false,
   "animacao": {

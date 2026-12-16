@@ -1,0 +1,116 @@
+{
+  "id": "puxada-polia",
+  "nome": "Puxada na polia",
+  "modalidade": "musculacao",
+  "grupo": "puxar",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "polia"
+  ],
+  "musculosPrincipais": [
+    "dorsais"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "ombros"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Ajuste o apoio das coxas para elas ficarem presas embaixo dele, e escolha um peso leve.",
+    "Segure a barra com as palmas viradas para a frente, um pouco além da largura dos ombros.",
+    "Sente-se com os pés no chão e os braços esticados para cima.",
+    "Firme o abdômen e incline o tronco um pouco para trás.",
+    "Solte o ar e puxe a barra até perto do alto do peito, levando os cotovelos para baixo.",
+    "Aproxime as escápulas por um instante.",
+    "Puxe o ar e suba a barra devagar até esticar os braços."
+  ],
+  "errosComuns": [
+    "Puxar a barra atrás da nuca.",
+    "Balançar o tronco para puxar.",
+    "Soltar a barra de uma vez na volta."
+  ],
+  "dica": "Imagine colocar os cotovelos nos bolsos de trás da calça.",
+  "alternativas": [
+    "remada-unilateral-halter",
+    "remada-curvada"
+  ],
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [],
+    "equipamentos": [
+      {
+        "tipo": "polia",
+        "presoEm": "chao",
+        "pos": [
+          146,
+          40
+        ],
+        "assento": [
+          128,
+          243
+        ],
+        "apoioJoelhos": [
+          172,
+          212
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          130,
+          229
+        ],
+        "angulos": {
+          "tronco": -98,
+          "torax": -98,
+          "cabeca": -92,
+          "coxa": 0,
+          "canela": 90,
+          "pe": 17.79,
+          "mao": -90
+        },
+        "alvos": {
+          "punhoE": [
+            144,
+            124
+          ],
+          "punhoD": [
+            144,
+            124
+          ]
+        }
+      },
+      {
+        "raiz": [
+          130,
+          229
+        ],
+        "angulos": {
+          "tronco": -104,
+          "torax": -104,
+          "cabeca": -96,
+          "mao": -80
+        },
+        "alvos": {
+          "punhoE": [
+            148,
+            166
+          ],
+          "punhoD": [
+            148,
+            166
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.4,
+      "pausa": 0.3,
+      "subida": 1.8
+    }
+  },
+  "revisado": false
+}

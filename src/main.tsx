@@ -5,8 +5,9 @@ import '@fontsource/rubik/latin-600.css'
 import '@fontsource/rubik/latin-700.css'
 import './index.css'
 import App from './App.tsx'
-import { migrarPlano } from './app/migracao'
+import { migrarPlano, migrarTriagem } from './app/migracao'
 
+migrarTriagem()
 migrarPlano()
 
 createRoot(document.getElementById('root')!).render(

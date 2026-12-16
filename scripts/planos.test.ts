@@ -7,7 +7,7 @@ import { NOMES_DIAS } from '../src/treino/config'
 import { montarPlano } from '../src/treino/regras'
 import type { Perfil } from '../src/treino/tipos'
 
-const base = { nome: 'Exemplo', nascimento: '1990-01-01', alturaCm: 170, pesoKg: 70, cardioMinutosSemana: 0, cardioOnde: [], saude: { dorPeito: false, cardiaco: false, lesao: false, gravidez: false, outroMotivo: false } }
+const base = { nome: 'Exemplo', nascimento: '1990-01-01', alturaCm: 170, pesoKg: 70, cardioMinutosSemana: 0, cardioOnde: [], triagem: { liberado: true, data: '2026-12-16', versao: 1 } }
 const ACADEMIA = ['barra', 'banco', 'halteres', 'esteira', 'polia'] as Perfil['equipamentos']
 const CASOS: [string, Perfil][] = [
   ['1. Iniciante, perder gordura, academia, 6 dias, 60 minutos', { ...base, nivel: 'iniciante', objetivo: 'perder-gordura', local: 'academia', equipamentos: ACADEMIA, diasPorSemana: 6, minutosPorTreino: 60 }],

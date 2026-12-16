@@ -3,6 +3,10 @@
   "nome": "Agachamento com barra",
   "modalidade": "musculacao",
   "grupo": "inferior",
+  "progressao": {
+    "familia": "agachamento",
+    "ordem": 2
+  },
   "nivel": "intermediario",
   "vista": "lateral",
   "equipamento": [
@@ -19,19 +23,23 @@
   ],
   "medida": "repeticoes",
   "passos": [
-    "Apoie a barra no alto das costas, logo abaixo da nuca, e segure firme com as duas mãos.",
-    "Afaste os pés na largura dos ombros, com as pontas levemente para fora.",
-    "Puxe o ar, firme o abdômen e leve o quadril para trás e para baixo.",
-    "Desça com os joelhos seguindo a direção das pontas dos pés e os pés inteiros no chão.",
-    "Suba empurrando o chão, mantendo o peito aberto e as costas retas."
+    "Ajuste o suporte para a barra ficar na altura do meio do peito e coloque um peso leve para começar.",
+    "Entre embaixo da barra e apoie-a no alto das costas, logo abaixo da nuca. Segure com as palmas viradas para a frente, um pouco além da largura dos ombros.",
+    "Tire a barra do suporte, dê dois passos para trás e afaste os pés na largura dos ombros, com as pontas um pouco para fora.",
+    "Firme o abdômen e olhe para a frente, com o peito aberto.",
+    "Puxe o ar e desça levando o quadril para trás e dobrando os joelhos, como se fosse sentar. Os calcanhares ficam no chão.",
+    "Desça até as coxas ficarem perto da linha do joelho, ou até onde conseguir sem arredondar as costas.",
+    "Solte o ar e suba empurrando o chão, até esticar as pernas sem travar os joelhos.",
+    "No fim da série, caminhe até o suporte e encaixe a barra nos dois lados."
   ],
   "errosComuns": [
     "Tirar os calcanhares do chão.",
     "Deixar os joelhos caírem para dentro.",
-    "Arredondar as costas na descida.",
-    "Jogar o peso para a ponta dos pés."
+    "Arredondar as costas na descida."
   ],
+  "dica": "Se o calcanhar sair do chão, afaste um pouco mais os pés e desça menos até ganhar mobilidade.",
   "alternativas": [
+    "agachamento-livre",
     "afundo"
   ],
   "revisado": false,

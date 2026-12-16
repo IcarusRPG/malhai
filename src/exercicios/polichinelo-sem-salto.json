@@ -1,0 +1,145 @@
+{
+  "id": "polichinelo-sem-salto",
+  "nome": "Polichinelo sem salto",
+  "modalidade": "cardio",
+  "grupo": "cardio",
+  "nivel": "iniciante",
+  "vista": "frontal",
+  "equipamento": [],
+  "musculosPrincipais": [
+    "ombros",
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "panturrilha",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Fique em pé com os pés juntos e os braços ao lado do corpo.",
+    "Firme o abdômen.",
+    "Dê um passo para o lado com uma perna e suba os braços ao mesmo tempo.",
+    "Volte a perna e desça os braços.",
+    "Repita com a outra perna.",
+    "Respire no ritmo do movimento, sempre com um pé no chão."
+  ],
+  "errosComuns": [
+    "Bater o pé no chão com força.",
+    "Dobrar o tronco para o lado.",
+    "Prender a respiração."
+  ],
+  "dica": "Para ficar mais intenso, acelere o ritmo sem saltar.",
+  "impacto": "baixo",
+  "alternativas": [
+    "polichinelo",
+    "marcha-joelhos-altos"
+  ],
+  "animacao": {
+    "modo": "ciclo",
+    "fixos": [],
+    "poses": [
+      {
+        "raiz": [
+          150,
+          181
+        ],
+        "angulos": {
+          "peE": 78,
+          "peD": 102,
+          "bracoE": 85,
+          "bracoD": 95,
+          "antebracoE": 83,
+          "antebracoD": 97,
+          "maoE": 81,
+          "maoD": 99
+        },
+        "alvos": {
+          "tornozeloD": [
+            139,
+            270.2
+          ],
+          "tornozeloE": [
+            161,
+            270.2
+          ]
+        }
+      },
+      {
+        "raiz": [
+          150,
+          181
+        ],
+        "angulos": {
+          "bracoE": -35,
+          "bracoD": 215,
+          "antebracoE": -45,
+          "antebracoD": 225,
+          "maoE": -50,
+          "maoD": 230
+        },
+        "alvos": {
+          "tornozeloD": [
+            119,
+            270.2
+          ],
+          "tornozeloE": [
+            161,
+            270.2
+          ]
+        }
+      },
+      {
+        "raiz": [
+          150,
+          181
+        ],
+        "angulos": {
+          "bracoE": 85,
+          "bracoD": 95,
+          "antebracoE": 83,
+          "antebracoD": 97,
+          "maoE": 81,
+          "maoD": 99
+        },
+        "alvos": {
+          "tornozeloD": [
+            139,
+            270.2
+          ],
+          "tornozeloE": [
+            161,
+            270.2
+          ]
+        }
+      },
+      {
+        "raiz": [
+          150,
+          181
+        ],
+        "angulos": {
+          "bracoE": -35,
+          "bracoD": 215,
+          "antebracoE": -45,
+          "antebracoD": 225,
+          "maoE": -50,
+          "maoD": 230
+        },
+        "alvos": {
+          "tornozeloD": [
+            139,
+            270.2
+          ],
+          "tornozeloE": [
+            181,
+            270.2
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "ciclo": 2.4
+    }
+  },
+  "revisado": false
+}

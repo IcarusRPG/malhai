@@ -15,24 +15,27 @@
     "core"
   ],
   "medida": "repeticoes",
+  "passos": [
+    "Apoie as mãos no chão um pouco além da largura dos ombros, com as palmas para baixo e os dedos para a frente.",
+    "Estique as pernas para trás e apoie as pontas dos pés.",
+    "Firme o abdômen e deixe o corpo reto da cabeça aos calcanhares.",
+    "Puxe o ar e dobre os cotovelos, descendo o peito em direção ao chão.",
+    "Desça até o peito ficar perto do chão.",
+    "Solte o ar e empurre o chão até esticar os braços."
+  ],
+  "errosComuns": [
+    "Deixar o quadril cair.",
+    "Abrir demais os cotovelos.",
+    "Fazer o movimento só pela metade."
+  ],
+  "dica": "Se não completar as repetições, termine a série com os joelhos apoiados.",
   "progressao": {
     "familia": "flexao",
     "ordem": 3
   },
-  "passos": [
-    "Apoie as mãos no chão, um pouco mais abertas que os ombros.",
-    "Estique as pernas e apoie as pontas dos pés.",
-    "Firme o abdômen e os glúteos para o corpo ficar reto da cabeça aos pés.",
-    "Dobre os cotovelos e desça o peito até perto do chão.",
-    "Empurre o chão e volte até esticar os braços."
-  ],
-  "errosComuns": [
-    "Deixar o quadril cair ou subir demais.",
-    "Abrir os cotovelos para os lados, longe do corpo.",
-    "Descer só a cabeça, sem levar o peito.",
-    "Prender a respiração."
-  ],
   "alternativas": [
+    "flexao-joelhos",
+    "flexao-parede",
     "supino-reto"
   ],
   "revisado": false,

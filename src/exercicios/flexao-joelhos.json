@@ -1,0 +1,96 @@
+{
+  "id": "flexao-joelhos",
+  "nome": "Flexão com joelhos apoiados",
+  "modalidade": "calistenia",
+  "grupo": "empurrar",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [],
+  "musculosPrincipais": [
+    "peitoral",
+    "triceps"
+  ],
+  "musculosSecundarios": [
+    "ombros",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Ajoelhe no chão, de preferência sobre um tapete.",
+    "Apoie as mãos no chão um pouco além da largura dos ombros, com as palmas para baixo e os dedos para a frente.",
+    "Leve o corpo à frente até ficar reto dos joelhos à cabeça.",
+    "Firme o abdômen e não deixe o quadril subir ou cair.",
+    "Puxe o ar e dobre os cotovelos, descendo o peito em direção ao chão.",
+    "Solte o ar e empurre o chão até esticar os braços."
+  ],
+  "errosComuns": [
+    "Deixar o quadril para trás.",
+    "Abrir demais os cotovelos.",
+    "Descer só a cabeça."
+  ],
+  "dica": "Se ainda estiver difícil, volte para a flexão na parede sem pressa.",
+  "progressao": {
+    "familia": "flexao",
+    "ordem": 2
+  },
+  "alternativas": [
+    "flexao-parede",
+    "flexao"
+  ],
+  "animacao": {
+    "modo": "ida-e-volta",
+    "raiz": "joelhoD",
+    "fixos": [
+      "mao-esquerda",
+      "mao-direita"
+    ],
+    "poses": [
+      {
+        "raiz": [
+          96,
+          276.5
+        ],
+        "angulos": {
+          "tronco": -36,
+          "torax": -36,
+          "cabeca": -30,
+          "coxa": 144,
+          "canela": 180,
+          "pe": 180,
+          "braco": 90,
+          "antebraco": 90,
+          "mao": 0
+        }
+      },
+      {
+        "raiz": [
+          96,
+          276.5
+        ],
+        "angulos": {
+          "tronco": -12,
+          "torax": -12,
+          "cabeca": -6,
+          "coxa": 168
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.2,
+      "subida": 1.0
+    },
+    "apoios": {
+      "mao-esquerda": [
+        176,
+        279
+      ],
+      "mao-direita": [
+        176,
+        279
+      ]
+    }
+  },
+  "revisado": false
+}
