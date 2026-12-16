@@ -1,0 +1,120 @@
+{
+  "id": "afundo",
+  "nome": "Afundo",
+  "modalidade": "musculacao",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [],
+  "musculosPrincipais": [
+    "quadriceps",
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posterior-coxa",
+    "panturrilha",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Fique em pé, com os pés na largura do quadril.",
+    "Dê um passo largo à frente.",
+    "Desça o quadril até o joelho de trás chegar perto do chão.",
+    "Mantenha o tronco ereto e o joelho da frente alinhado com o pé.",
+    "Empurre o chão com o pé da frente e volte à posição inicial."
+  ],
+  "errosComuns": [
+    "Inclinar o tronco à frente.",
+    "Deixar o joelho da frente cair para dentro.",
+    "Dar um passo curto demais."
+  ],
+  "alternativas": [
+    "agachamento-barra"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "ponta-pe-esquerdo"
+    ],
+    "apoios": {
+      "ponta-pe-esquerdo": [
+        80,
+        280.5
+      ]
+    },
+    "poses": [
+      {
+        "raiz": [
+          64.5,
+          183.6
+        ],
+        "angulos": {
+          "tronco": -90,
+          "torax": -90,
+          "cabeca": -88
+        },
+        "alvos": {
+          "tornozeloD": [
+            62.9,
+            275
+          ]
+        }
+      },
+      {
+        "raiz": [
+          90,
+          186
+        ],
+        "angulos": {
+          "peE": 25,
+          "peD": 8
+        },
+        "alvos": {
+          "tornozeloD": [
+            126,
+            258
+          ]
+        }
+      },
+      {
+        "raiz": [
+          134,
+          212
+        ],
+        "angulos": {
+          "peE": 50,
+          "peD": 17.79,
+          "tronco": -89
+        },
+        "alvos": {
+          "tornozeloD": [
+            190,
+            275
+          ]
+        }
+      },
+      {
+        "raiz": [
+          144,
+          229
+        ],
+        "angulos": {
+          "peE": 70,
+          "tronco": -88
+        },
+        "alvos": {
+          "tornozeloD": [
+            190,
+            275
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 2.2,
+      "pausa": 0.3,
+      "subida": 1.8
+    }
+  }
+}

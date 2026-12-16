@@ -65,8 +65,11 @@ describe.each(EXERCICIOS.map((e) => e.id))('%s', (id) => {
         expect(x + r, j).toBeLessThanOrEqual(AREA.largura)
         expect(y - r, j).toBeGreaterThanOrEqual(0)
         expect(y + r, `${j} no chão`).toBeLessThanOrEqual(AREA.chao + 0.5)
+        if (j.startsWith('pontaPe') || j.startsWith('tornozelo')) {
+          expect(y + r, `${j} na superfície`).toBeLessThanOrEqual((ex.animacao.superficie ?? AREA.chao) + 0.5)
+        }
       }
-      for (const eq of q.equipamentos) {
+      for (const eq of q.equipamentos.filter((e) => !e.parado)) {
         expect(eq.pos[0]).toBeGreaterThan(20)
         expect(eq.pos[0]).toBeLessThan(AREA.largura - 20)
         expect(eq.pos[1]).toBeGreaterThan(20)

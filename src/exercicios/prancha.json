@@ -1,0 +1,84 @@
+{
+  "id": "prancha",
+  "nome": "Prancha",
+  "modalidade": "calistenia",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [],
+  "musculosPrincipais": [
+    "core"
+  ],
+  "musculosSecundarios": [
+    "ombros",
+    "gluteos",
+    "quadriceps"
+  ],
+  "medida": "segundos",
+  "passos": [
+    "Apoie os antebraços no chão, com os cotovelos abaixo dos ombros.",
+    "Estique as pernas e apoie as pontas dos pés.",
+    "Firme o abdômen e os glúteos para o corpo ficar em linha reta.",
+    "Olhe para o chão e respire devagar.",
+    "Mantenha a posição pelo tempo indicado."
+  ],
+  "errosComuns": [
+    "Deixar o quadril cair.",
+    "Subir demais o quadril.",
+    "Prender a respiração."
+  ],
+  "alternativas": [],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "raiz": "pontaPeD",
+    "fixos": [
+      "mao-esquerda",
+      "mao-direita",
+      "ponta-pe-esquerdo",
+      "ponta-pe-direito"
+    ],
+    "apoios": {
+      "mao-esquerda": [
+        223.6,
+        280.4
+      ],
+      "mao-direita": [
+        223.6,
+        280.4
+      ]
+    },
+    "poses": [
+      {
+        "raiz": [
+          60,
+          280.5
+        ],
+        "angulos": {
+          "tronco": -7.6,
+          "torax": -7.6,
+          "cabeca": -7.5,
+          "coxa": 172.4,
+          "canela": 172.4,
+          "pe": 72,
+          "mao": 0
+        }
+      },
+      {
+        "raiz": [
+          60,
+          280.5
+        ],
+        "angulos": {
+          "torax": -8.8,
+          "cabeca": -8.2
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.2,
+      "descida": 1.8,
+      "pausa": 0.2,
+      "subida": 1.8
+    }
+  }
+}

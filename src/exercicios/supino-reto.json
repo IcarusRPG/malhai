@@ -1,0 +1,101 @@
+{
+  "id": "supino-reto",
+  "nome": "Supino reto",
+  "modalidade": "musculacao",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "barra",
+    "banco"
+  ],
+  "musculosPrincipais": [
+    "peitoral",
+    "triceps"
+  ],
+  "musculosSecundarios": [
+    "ombros"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Deite no banco com os olhos logo abaixo da barra e os pés firmes no chão.",
+    "Segure a barra um pouco mais aberto que os ombros.",
+    "Tire a barra do suporte e posicione acima dos ombros, com os braços esticados.",
+    "Desça a barra devagar até encostar de leve na parte de baixo do peito.",
+    "Empurre a barra para cima até esticar os braços, sem tirar o quadril do banco."
+  ],
+  "errosComuns": [
+    "Tirar o quadril do banco para empurrar.",
+    "Deixar a barra cair rápido no peito.",
+    "Abrir demais os cotovelos, na linha dos ombros.",
+    "Treinar pesado sem alguém para ajudar."
+  ],
+  "alternativas": [
+    "flexao"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        238,
+        275
+      ],
+      "pe-direito": [
+        238,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "banco",
+        "presoEm": "chao",
+        "pos": [
+          150,
+          240
+        ]
+      },
+      {
+        "tipo": "barra",
+        "presoEm": "maos",
+        "raio": 16
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          185,
+          226.5
+        ],
+        "angulos": {
+          "tronco": 180,
+          "torax": 180,
+          "cabeca": 180,
+          "braco": -90,
+          "antebraco": -90,
+          "mao": -90
+        }
+      },
+      {
+        "raiz": [
+          185,
+          226.5
+        ],
+        "angulos": {
+          "braco": 50,
+          "antebraco": -90,
+          "mao": -90
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.8,
+      "pausa": 0.3,
+      "subida": 1.2
+    }
+  }
+}

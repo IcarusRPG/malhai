@@ -1,0 +1,88 @@
+{
+  "id": "desenvolvimento-halteres",
+  "nome": "Desenvolvimento com halteres",
+  "modalidade": "musculacao",
+  "nivel": "iniciante",
+  "vista": "frontal",
+  "equipamento": [
+    "halteres"
+  ],
+  "musculosPrincipais": [
+    "ombros",
+    "triceps"
+  ],
+  "musculosSecundarios": [
+    "trapezio",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Fique em pé, com os pés na largura do quadril e um halter em cada mão.",
+    "Leve os halteres até a altura dos ombros, com as palmas para a frente.",
+    "Firme o abdômen e empurre os halteres para cima da cabeça.",
+    "Estique os braços sem travar os cotovelos.",
+    "Desça devagar até a altura dos ombros."
+  ],
+  "errosComuns": [
+    "Arquear as costas para empurrar.",
+    "Descer os halteres rápido demais.",
+    "Jogar a cabeça para a frente."
+  ],
+  "alternativas": [],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "equipamentos": [
+      {
+        "tipo": "halteres",
+        "presoEm": "maos"
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          150,
+          178.2
+        ],
+        "angulos": {
+          "coxaE": 90,
+          "coxaD": 90,
+          "canelaE": 90,
+          "canelaD": 90,
+          "peE": 78,
+          "peD": 102,
+          "bracoD": 170,
+          "antebracoD": 270,
+          "maoD": 270,
+          "bracoE": 10,
+          "antebracoE": -90,
+          "maoE": -90
+        }
+      },
+      {
+        "raiz": [
+          150,
+          178.2
+        ],
+        "angulos": {
+          "bracoD": 252,
+          "antebracoD": 266,
+          "maoD": 268,
+          "bracoE": -72,
+          "antebracoE": -86,
+          "maoE": -88
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.3,
+      "subida": 1.6
+    }
+  }
+}

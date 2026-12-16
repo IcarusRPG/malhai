@@ -25,10 +25,10 @@ function anguloPadrao(vista: Vista): Record<string, number> {
   return base
 }
 
-interface PoseResolvida { raiz: Vec; a: Record<string, number> }
+interface PoseResolvida { raiz: Vec; a: Record<string, number>; alvos: Record<string, Vec> }
 
 function resolverPoses(an: Animacao, vista: Vista): PoseResolvida[] {
-  let anterior: PoseResolvida = { raiz: [150, 180], a: anguloPadrao(vista) }
+  let anterior: PoseResolvida = { raiz: [150, 180], a: anguloPadrao(vista), alvos: {} }
   return an.poses.map((p: Pose) => {
     const a = { ...anterior.a }
     for (const [k, v] of Object.entries(p.angulos ?? {})) {
@@ -37,7 +37,7 @@ function resolverPoses(an: Animacao, vista: Vista): PoseResolvida[] {
     for (const [k, v] of Object.entries(p.angulos ?? {})) {
       if (!(BILATERAIS as readonly string[]).includes(k)) a[k] = v as number
     }
-    anterior = { raiz: p.raiz ?? anterior.raiz, a }
+    anterior = { raiz: p.raiz ?? anterior.raiz, a, alvos: { ...anterior.alvos, ...(p.alvos as Record<string, Vec>) } }
     return anterior
   })
 }
@@ -48,24 +48,46 @@ export const suave = (x: number) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, M
 const catmull = (p0: number, p1: number, p2: number, p3: number, f: number) =>
   0.5 * (2 * p1 + (-p0 + p2) * f + (2 * p0 - 5 * p1 + 4 * p2 - p3) * f * f + (-p0 + 3 * p1 - 3 * p2 + p3) * f * f * f)
 
+/**
+ * Curva entre poses. No ciclo fechado (corrida) usa Catmull-Rom, que não para em cada pose.
+ * Em ida e volta usa uma curva que nunca passa do valor das poses: o que fica igual entre
+ * duas poses (um pé apoiado, por exemplo) fica parado de verdade.
+ */
+function curva(valores: number[], i: number, f: number, fechado: boolean): number {
+  const n = valores.length
+  const v = (k: number) => (fechado ? valores[((k % n) + n) % n] : valores[Math.min(n - 1, Math.max(0, k))])
+  if (fechado) return catmull(v(i - 1), v(i), v(i + 1), v(i + 2), f)
+  const tangente = (k: number) => {
+    if (k <= 0 || k >= n - 1) return 0
+    const d0 = v(k) - v(k - 1)
+    const d1 = v(k + 1) - v(k)
+    if (d0 * d1 <= 0) return 0
+    const m = (d0 + d1) / 2
+    const lim = 3 * Math.min(Math.abs(d0), Math.abs(d1))
+    return Math.sign(m) * Math.min(Math.abs(m), lim)
+  }
+  const [f2, f3] = [f * f, f * f * f]
+  return (2 * f3 - 3 * f2 + 1) * v(i) + (f3 - 2 * f2 + f) * tangente(i) + (-2 * f3 + 3 * f2) * v(i + 1) + (f3 - f2) * tangente(i + 1)
+}
+
 function interpolar(poses: PoseResolvida[], u: number, fechado: boolean): PoseResolvida {
   const n = poses.length
   if (n === 1) return poses[0]
   let x: number
-  const pega = (i: number) => (fechado ? poses[((i % n) + n) % n] : poses[Math.min(n - 1, Math.max(0, i))])
   if (fechado) x = (((u % 1) + 1) % 1) * n
   else x = Math.min(1, Math.max(0, u)) * (n - 1)
   let i = Math.floor(x)
   if (!fechado && i >= n - 1) i = n - 2
   const f = x - i
-  const [p0, p1, p2, p3] = [pega(i - 1), pega(i), pega(i + 1), pega(i + 2)]
+  const serie = (pega: (p: PoseResolvida) => number) => curva(poses.map(pega), i, f, fechado)
   const a: Record<string, number> = {}
-  for (const k of Object.keys(p1.a)) a[k] = catmull(p0.a[k], p1.a[k], p2.a[k], p3.a[k], f)
-  const raiz: Vec = [
-    catmull(p0.raiz[0], p1.raiz[0], p2.raiz[0], p3.raiz[0], f),
-    catmull(p0.raiz[1], p1.raiz[1], p2.raiz[1], p3.raiz[1], f),
-  ]
-  return { raiz, a }
+  for (const k of Object.keys(poses[0].a)) a[k] = serie((p) => p.a[k])
+  const raiz: Vec = [serie((p) => p.raiz[0]), serie((p) => p.raiz[1])]
+  const alvos: Record<string, Vec> = {}
+  for (const k of Object.keys(poses[n - 1].alvos)) {
+    if (poses.every((p) => p.alvos[k])) alvos[k] = [serie((p) => p.alvos[k][0]), serie((p) => p.alvos[k][1])]
+  }
+  return { raiz, a, alvos }
 }
 
 export function duracao(an: Animacao): number {
@@ -158,11 +180,13 @@ export function quadroNaFracao(prep: AnimacaoPreparada, u: number): Quadro {
   const comp = (para: Junta) => ossos(vista).find((o) => o.para === para)!.comprimento
 
   const equipamentos: Quadro['equipamentos'] = []
-  const resolverEquip = (eq: Equipamento) => {
-    if (eq.presoEm === 'costas') return posicaoNasCostas(vista, p, a.torax)
-    const meio = (l: Lado) => soma(p[`punho${l}`], esc(dir(a[`mao${l}`]), comp(`mao${l}`) * 0.5))
-    const [e, d] = [meio('E'), meio('D')]
-    return vista === 'lateral' ? d : esc(soma(e, d), 0.5)
+  const meioDaMao = (l: Lado) => soma(p[`punho${l}`], esc(dir(a[`mao${l}`]), comp(`mao${l}`) * 0.5))
+  const resolverEquip = (eq: Equipamento): Vec[] => {
+    if (eq.presoEm === 'chao') return [eq.pos ?? [150, 285]]
+    if (eq.presoEm === 'costas') return [posicaoNasCostas(vista, p, a.torax)]
+    if (eq.tipo === 'halteres') return vista === 'lateral' ? [meioDaMao('E'), meioDaMao('D')] : [meioDaMao('D'), meioDaMao('E')]
+    const [e, d] = [meioDaMao('E'), meioDaMao('D')]
+    return [vista === 'lateral' ? d : esc(soma(e, d), 0.5)]
   }
 
   // Alvos de cinemática inversa para cada membro.
@@ -176,9 +200,13 @@ export function quadroNaFracao(prep: AnimacaoPreparada, u: number): Quadro {
       alvos.push({ membro: 'perna', lado, punhoOuTornozelo: alvo })
     } else alvos.push({ membro: 'braco', lado, punhoOuTornozelo: ref[`punho${lado}`] })
   }
+  for (const [junta, pos] of Object.entries(pose.alvos)) {
+    const lado = junta.endsWith('E') ? 'E' : 'D'
+    alvos.push({ membro: junta.startsWith('punho') ? 'braco' : 'perna', lado, punhoOuTornozelo: pos })
+  }
   for (const eq of ex.animacao.equipamentos ?? []) {
     if (eq.presoEm === 'costas' && eq.maosNoEquipamento) {
-      const barra = resolverEquip(eq)
+      const [barra] = resolverEquip(eq)
       for (const lado of LADOS) {
         const alvo = sub(barra, esc(dir(a[`mao${lado}`]), comp(`mao${lado}`) * 0.5))
         alvos.push({ membro: 'braco', lado, punhoOuTornozelo: alvo })
@@ -206,8 +234,10 @@ export function quadroNaFracao(prep: AnimacaoPreparada, u: number): Quadro {
     p = novo
   }
 
-  for (const eq of ex.animacao.equipamentos ?? []) equipamentos.push({ tipo: eq.tipo, pos: resolverEquip(eq) })
-  return { posicoes: p, angulos: a, equipamentos }
+  for (const eq of ex.animacao.equipamentos ?? []) {
+    for (const pos of resolverEquip(eq)) equipamentos.push({ tipo: eq.tipo, pos, raio: eq.raio, parado: eq.presoEm === 'chao' })
+  }
+  return { posicoes: p, angulos: a, equipamentos, fase: u }
 }
 
 export function quadroNoTempo(prep: AnimacaoPreparada, tempo: number): Quadro {

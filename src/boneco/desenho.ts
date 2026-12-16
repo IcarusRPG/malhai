@@ -291,19 +291,53 @@ export function montarCena(ex: Exercicio, q: Quadro, opcoes: Opcoes): Cena {
     }
   }
 
-  const equipamentos = (): Camada => {
+  const LARANJA_ESCURO = '#E0841A'
+  const desenharEquip = (lista: Quadro['equipamentos']): Camada => {
     const formas: Forma[] = []
-    for (const eq of q.equipamentos) {
+    for (const eq of lista) {
+      const [x, y] = eq.pos
       if (eq.tipo === 'barra') {
         if (vista === 'lateral') {
-          formas.push({ d: circulo(eq.pos, 20), cor: CORES.destaque })
-          formas.push({ d: circulo(eq.pos, 12), cor: '#E0841A' })
-          formas.push({ d: circulo(eq.pos, 4), cor: CORES.fundo })
+          const r = eq.raio ?? 20
+          formas.push({ d: circulo(eq.pos, r), cor: CORES.destaque })
+          formas.push({ d: circulo(eq.pos, r * 0.6), cor: LARANJA_ESCURO })
+          formas.push({ d: circulo(eq.pos, 3.5), cor: CORES.fundo })
         } else {
           const ang = q.angulos.torax + 90
           const [e, d] = [soma(eq.pos, local(ang, 75, 0)), soma(eq.pos, local(ang, -75, 0))]
           formas.push({ d: capsula(e, d, 2.5, 2.5), cor: CORES.destaque })
           for (const ponta of [e, d]) formas.push({ d: capsula(sub(ponta, local(ang, 0, 18)), soma(ponta, local(ang, 0, 18)), 5, 5), cor: CORES.destaque })
+        }
+      } else if (eq.tipo === 'halteres') {
+        if (vista === 'lateral') {
+          formas.push({ d: circulo(eq.pos, eq.raio ?? 9), cor: CORES.destaque })
+          formas.push({ d: circulo(eq.pos, 2.5), cor: CORES.fundo })
+        } else {
+          // Visto de frente: pegador na horizontal com um anilho em cada ponta.
+          formas.push({ d: capsula([x - 13, y], [x + 13, y], 2.5, 2.5), cor: CORES.destaque })
+          for (const px of [x - 13, x + 13]) formas.push({ d: capsula([px, y - 7], [px, y + 7], 4.5, 4.5), cor: CORES.destaque })
+        }
+      } else if (eq.tipo === 'banco') {
+        // pos = meio do estofado, em cima.
+        formas.push({ d: capsula([x - 52, y + 4], [x + 52, y + 4], 4.5, 4.5), cor: CORES.destaque })
+        for (const px of [x - 40, x + 40]) {
+          formas.push({ d: capsula([px, y + 8], [px, AREA.chao - 3], 3, 3), cor: LARANJA_ESCURO })
+          formas.push({ d: capsula([px - 9, AREA.chao - 2.5], [px + 9, AREA.chao - 2.5], 2.5, 2.5), cor: LARANJA_ESCURO })
+        }
+      } else if (eq.tipo === 'esteira') {
+        // pos = começo da lona, na altura onde os pés pisam. A pessoa corre para a direita.
+        const [x0, x1] = [x - 100, x + 78]
+        formas.push({ d: capsula([x0, y + 5.5], [x1, y + 5.5], 5.5, 5.5), cor: LARANJA_ESCURO })
+        formas.push({ d: capsula([x1 - 6, y + 2], [x1 + 14, y + 2], 8, 8), cor: CORES.destaque })
+        formas.push({ d: capsula([x1 + 8, y - 2], [x1 + 2, y - 112], 3.5, 3.5), cor: CORES.destaque })
+        formas.push({ d: capsula([x1 + 2, y - 112], [x1 - 14, y - 118], 5, 5), cor: CORES.destaque })
+        formas.push({ d: capsula([x1 + 3, y - 86], [x1 - 34, y - 86], 2.5, 2.5), cor: CORES.destaque })
+        for (const px of [x0 + 8, x1 - 8]) formas.push({ d: capsula([px, y + 10], [px, AREA.chao - 2], 3, 3), cor: LARANJA_ESCURO })
+        // Lona andando para trás: marcas que se deslocam com a fase do ciclo.
+        const esp = 22
+        const desloc = (q.fase * esp * 3) % esp
+        for (let px = x1 - 8 - desloc; px > x0 + 2; px -= esp) {
+          formas.push({ d: capsula([px - 3, y + 5.5], [px + 3, y + 5.5], 1.4, 1.4), cor: CORES.fundo })
         }
       }
     }
@@ -316,14 +350,31 @@ export function montarCena(ex: Exercicio, q: Quadro, opcoes: Opcoes): Cena {
     formas: cs.flatMap((c) => c.formas),
     destaques: cs.flatMap((c) => c.destaques),
   })
+  const parados = q.equipamentos.filter((e) => e.parado)
+  const presos = q.equipamentos.filter((e) => !e.parado)
+  const camadaSe = (lista: Quadro['equipamentos']) => (lista.length ? [desenharEquip(lista)] : [])
   if (vista === 'lateral') {
     // A pessoa olha para a direita: o lado direito fica perto de quem vê, o esquerdo atrás, em cinza.
-    camadas.push(braco('E', CORES.corpoTras), perna('E', CORES.corpoTras), juntar(perna('D', CORES.corpo), tronco()))
-    if (q.equipamentos.length) camadas.push(equipamentos())
-    camadas.push(braco('D', CORES.corpo))
+    // Halteres: o primeiro é o da mão de trás, desenhado antes do braço de trás.
+    const halterTras = presos.filter((e) => e.tipo === 'halteres').slice(0, 1)
+    const frente = presos.filter((e) => !halterTras.includes(e))
+    camadas.push(
+      ...camadaSe(halterTras),
+      braco('E', CORES.corpoTras),
+      perna('E', CORES.corpoTras),
+      ...camadaSe(parados),
+      juntar(perna('D', CORES.corpo), tronco()),
+      ...camadaSe(frente),
+      braco('D', CORES.corpo),
+    )
   } else {
-    if (q.equipamentos.length) camadas.push(equipamentos())
-    camadas.push(juntar(perna('E', CORES.corpo), perna('D', CORES.corpo), tronco()), braco('E', CORES.corpo), braco('D', CORES.corpo))
+    camadas.push(
+      ...camadaSe(parados),
+      ...camadaSe(presos),
+      juntar(perna('E', CORES.corpo), perna('D', CORES.corpo), tronco()),
+      braco('E', CORES.corpo),
+      braco('D', CORES.corpo),
+    )
   }
   return { camadas }
 }

@@ -1,0 +1,139 @@
+{
+  "id": "corrida-esteira",
+  "nome": "Corrida na esteira",
+  "modalidade": "cardio",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "esteira"
+  ],
+  "musculosPrincipais": [
+    "quadriceps",
+    "panturrilha"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "posterior-coxa",
+    "core"
+  ],
+  "medida": "segundos",
+  "passos": [
+    "Comece caminhando para aquecer por alguns minutos.",
+    "Aumente a velocidade aos poucos até um ritmo de corrida confortável.",
+    "Mantenha o tronco levemente inclinado à frente e os ombros soltos.",
+    "Pise com o pé abaixo do corpo, sem dar passadas longas demais.",
+    "Balance os braços junto com as pernas, com os cotovelos dobrados."
+  ],
+  "errosComuns": [
+    "Segurar no apoio da esteira enquanto corre.",
+    "Correr muito perto da frente da esteira.",
+    "Começar rápido demais, sem aquecer."
+  ],
+  "alternativas": [
+    "polichinelo"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ciclo",
+    "fixos": [],
+    "superficie": 266,
+    "equipamentos": [
+      {
+        "tipo": "esteira",
+        "presoEm": "chao",
+        "pos": [
+          150,
+          266
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          140,
+          166
+        ],
+        "angulos": {
+          "tronco": -84,
+          "torax": -84,
+          "cabeca": -86,
+          "coxaD": 68,
+          "canelaD": 95,
+          "peD": 0,
+          "coxaE": 115,
+          "canelaE": 150,
+          "peE": 80,
+          "bracoE": 55,
+          "antebracoE": -30,
+          "maoE": -30,
+          "bracoD": 130,
+          "antebracoD": 45,
+          "maoD": 45
+        }
+      },
+      {
+        "raiz": [
+          140,
+          170
+        ],
+        "angulos": {
+          "coxaD": 100,
+          "canelaD": 118,
+          "peD": 17.79,
+          "coxaE": 80,
+          "canelaE": 165,
+          "peE": 40,
+          "bracoE": 80,
+          "antebracoE": -5,
+          "maoE": -5,
+          "bracoD": 105,
+          "antebracoD": 20,
+          "maoD": 20
+        }
+      },
+      {
+        "raiz": [
+          140,
+          166
+        ],
+        "angulos": {
+          "coxaE": 68,
+          "canelaE": 95,
+          "peE": 0,
+          "coxaD": 115,
+          "canelaD": 150,
+          "peD": 80,
+          "bracoD": 55,
+          "antebracoD": -30,
+          "maoD": -30,
+          "bracoE": 130,
+          "antebracoE": 45,
+          "maoE": 45
+        }
+      },
+      {
+        "raiz": [
+          140,
+          170
+        ],
+        "angulos": {
+          "coxaE": 100,
+          "canelaE": 118,
+          "peE": 17.79,
+          "coxaD": 80,
+          "canelaD": 165,
+          "peD": 40,
+          "bracoD": 80,
+          "antebracoD": -5,
+          "maoD": -5,
+          "bracoE": 105,
+          "antebracoE": 20,
+          "maoE": 20
+        }
+      }
+    ],
+    "tempos": {
+      "ciclo": 0.72
+    }
+  }
+}

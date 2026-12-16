@@ -31,10 +31,14 @@ export type ParametroAngulo =
   | 'bracoE' | 'bracoD' | 'antebracoE' | 'antebracoD' | 'maoE' | 'maoD'
   | 'coxaE' | 'coxaD' | 'canelaE' | 'canelaD' | 'peE' | 'peD'
 
+export type JuntaAlvo = 'tornozeloE' | 'tornozeloD' | 'punhoE' | 'punhoD'
+
 export interface Pose {
   /** Posição da junta raiz (por padrão, o quadril). */
   raiz?: Vec
   angulos?: Partial<Record<ParametroAngulo, number>>
+  /** Onde um tornozelo ou punho deve estar nesta pose (resolvido por cinemática inversa). */
+  alvos?: Partial<Record<JuntaAlvo, Vec>>
 }
 
 /** Pontos que não podem se mover durante a animação. */
@@ -43,14 +47,18 @@ export type PontoFixo =
   | 'ponta-pe-esquerdo' | 'ponta-pe-direito'
   | 'mao-esquerda' | 'mao-direita'
 
-export type TipoEquipamento = 'barra'
+export type TipoEquipamento = 'barra' | 'halteres' | 'banco' | 'esteira'
 
 export interface Equipamento {
   tipo: TipoEquipamento
-  /** "costas": apoiado no alto das costas. "maos": segue o meio das mãos. */
-  presoEm: 'costas' | 'maos'
+  /** "costas": no alto das costas. "maos": segue as mãos. "chao": parado no lugar indicado em pos. */
+  presoEm: 'costas' | 'maos' | 'chao'
   /** Se verdadeiro, as mãos são levadas até o equipamento por cinemática inversa. */
   maosNoEquipamento?: boolean
+  /** Posição do equipamento parado (banco, esteira). */
+  pos?: Vec
+  /** Raio do anilho na vista lateral. */
+  raio?: number
 }
 
 /**
@@ -80,6 +88,8 @@ export interface Animacao {
   poses: Pose[]
   tempos: Tempos
   equipamentos?: Equipamento[]
+  /** Altura (y) da superfície onde os pés pisam, se não for o chão (ex.: a lona da esteira). */
+  superficie?: number
   dobra?: Partial<Record<'cotoveloE' | 'cotoveloD' | 'joelhoE' | 'joelhoD', RegraDobra>>
 }
 
@@ -108,8 +118,18 @@ export interface Exercicio {
 /** Posição de cada junta em um instante. */
 export type Posicoes = Record<Junta, Vec>
 
+export interface EquipamentoNoQuadro {
+  tipo: TipoEquipamento
+  pos: Vec
+  raio?: number
+  /** Parado no chão (desenhado atrás do corpo) ou preso ao corpo. */
+  parado: boolean
+}
+
 export interface Quadro {
   posicoes: Posicoes
   angulos: Record<string, number>
-  equipamentos: { tipo: TipoEquipamento; pos: Vec }[]
+  equipamentos: EquipamentoNoQuadro[]
+  /** Posição no caminho das poses (0 a 1), usada para animar a lona da esteira. */
+  fase: number
 }

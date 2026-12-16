@@ -1,0 +1,106 @@
+{
+  "id": "remada-curvada",
+  "nome": "Remada curvada",
+  "modalidade": "musculacao",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "barra"
+  ],
+  "musculosPrincipais": [
+    "dorsais"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "trapezio",
+    "lombar"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Segure a barra com as mãos na largura dos ombros e os pés na largura do quadril.",
+    "Dobre levemente os joelhos e incline o tronco à frente, levando o quadril para trás.",
+    "Mantenha as costas retas e o abdômen firme, com a barra pendurada abaixo dos ombros.",
+    "Puxe a barra até a barriga, levando os cotovelos para trás.",
+    "Desça a barra com controle, sem mexer o tronco."
+  ],
+  "errosComuns": [
+    "Arredondar as costas.",
+    "Levantar o tronco para ajudar a puxar.",
+    "Puxar só com os braços, sem levar os cotovelos para trás."
+  ],
+  "alternativas": [],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        158,
+        275
+      ],
+      "pe-direito": [
+        158,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "barra",
+        "presoEm": "maos",
+        "raio": 18
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          124,
+          192
+        ],
+        "angulos": {
+          "tronco": -30,
+          "torax": -30,
+          "cabeca": -24,
+          "mao": 90
+        },
+        "alvos": {
+          "punhoE": [
+            169.6,
+            225.5
+          ],
+          "punhoD": [
+            169.6,
+            225.5
+          ]
+        }
+      },
+      {
+        "raiz": [
+          124,
+          192
+        ],
+        "angulos": {
+          "mao": 100
+        },
+        "alvos": {
+          "punhoE": [
+            153.4,
+            191
+          ],
+          "punhoD": [
+            153.4,
+            191
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.0,
+      "pausa": 0.4,
+      "subida": 1.6
+    }
+  }
+}

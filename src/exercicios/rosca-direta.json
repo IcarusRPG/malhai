@@ -1,0 +1,86 @@
+{
+  "id": "rosca-direta",
+  "nome": "Rosca direta",
+  "modalidade": "musculacao",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "barra"
+  ],
+  "musculosPrincipais": [
+    "biceps"
+  ],
+  "musculosSecundarios": [
+    "antebraco"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Fique em pé e segure a barra com as palmas para a frente, na largura dos ombros.",
+    "Deixe os cotovelos colados ao lado do corpo.",
+    "Dobre os cotovelos e suba a barra até perto dos ombros.",
+    "Desça devagar até esticar os braços."
+  ],
+  "errosComuns": [
+    "Balançar o corpo para subir a barra.",
+    "Levar os cotovelos para a frente.",
+    "Descer rápido, sem controle."
+  ],
+  "alternativas": [],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        145,
+        275
+      ],
+      "pe-direito": [
+        145,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "barra",
+        "presoEm": "maos",
+        "raio": 12
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          146,
+          183.6
+        ],
+        "angulos": {
+          "tronco": -90,
+          "torax": -90,
+          "cabeca": -90,
+          "braco": 92,
+          "antebraco": 82,
+          "mao": 82
+        }
+      },
+      {
+        "raiz": [
+          146,
+          183.6
+        ],
+        "angulos": {
+          "antebraco": -60,
+          "mao": -60
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.3,
+      "subida": 1.8
+    }
+  }
+}
