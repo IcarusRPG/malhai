@@ -1,0 +1,44 @@
+{
+  "id": "subida-no-banco",
+  "nome": "Subida no banco",
+  "modalidade": "calistenia",
+  "grupo": "inferior",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "banco"
+  ],
+  "musculosPrincipais": [
+    "quadriceps",
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "panturrilha",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Fique de frente para um banco firme, na altura do joelho ou mais baixo.",
+    "Apoie o pé inteiro de uma perna em cima do banco.",
+    "Firme o abdômen e mantenha o tronco em pé.",
+    "Solte o ar e suba empurrando o banco com o pé de cima.",
+    "Fique em pé em cima do banco, sem impulso da perna de baixo.",
+    "Puxe o ar e desça devagar, com controle.",
+    "Termine as repetições e troque a perna."
+  ],
+  "errosComuns": [
+    "Pegar impulso com a perna de baixo.",
+    "Apoiar só a ponta do pé no banco.",
+    "Deixar o joelho cair para dentro."
+  ],
+  "dica": "Quanto mais baixo o banco, mais fácil. Comece baixo.",
+  "unilateral": true,
+  "alternativas": [
+    "afundo",
+    "agachamento-bulgaro-com-halteres"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

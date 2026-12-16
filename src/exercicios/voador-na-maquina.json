@@ -1,0 +1,39 @@
+{
+  "id": "voador-na-maquina",
+  "nome": "Voador na máquina",
+  "modalidade": "musculacao",
+  "grupo": "empurrar",
+  "nivel": "iniciante",
+  "vista": "frontal",
+  "equipamento": [
+    "maquina"
+  ],
+  "musculosPrincipais": [
+    "peitoral"
+  ],
+  "musculosSecundarios": [
+    "ombros"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Ajuste o banco para as alças ficarem na altura do peito.",
+    "Sente com as costas apoiadas e os pés no chão.",
+    "Segure as alças com os cotovelos um pouco dobrados.",
+    "Solte o ar e junte as alças na frente do peito, como num abraço.",
+    "Puxe o ar e abra devagar, até sentir o peito esticar, sem passar da linha do ombro."
+  ],
+  "errosComuns": [
+    "Abrir demais e forçar o ombro.",
+    "Tirar as costas do encosto.",
+    "Esticar e dobrar os cotovelos no meio do movimento."
+  ],
+  "dica": "Os cotovelos ficam na mesma dobra do começo ao fim.",
+  "alternativas": [
+    "supino-reto-com-halteres",
+    "crossover-na-polia"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

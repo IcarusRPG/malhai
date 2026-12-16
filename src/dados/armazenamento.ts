@@ -1,6 +1,6 @@
 // Único módulo que guarda dados. Hoje usa o localStorage do navegador; para trocar por
 // PocketBase, basta reimplementar estas funções mantendo a mesma interface.
-import type { Perfil, Plano, Preferencias, Progressao, RegistroTreino, Revisao, Sessao } from '../treino/tipos'
+import type { Perfil, Plano, Preferencias, Progressao, RegistroAtividade, RegistroTreino, Revisao, Sessao } from '../treino/tipos'
 
 const PREFIXO = 'malhai:v1:'
 
@@ -17,9 +17,17 @@ export interface Dados {
   /** Como foi cada exercício com versões (fácil, adequado, difícil) e a versão para a próxima vez. */
   progressao: Progressao
   /** As regras mudaram e o plano foi refeito: mostra o aviso até a pessoa fechar. */
-  avisoNovoPlano: true
+  avisoNovoPlano: true | string
   /** Revisão do profissional em andamento. Fica só neste aparelho até o download. */
   revisao: Revisao
+  /** Exercícios marcados com estrela. */
+  favoritos: string[]
+  /** Exercícios abertos por último (o mais recente primeiro). Também decide o que fica guardado offline. */
+  abertos: string[]
+  /** Atividades registradas (corrida, yoga…), que contam na semana. */
+  atividades: RegistroAtividade[]
+  /** Perguntas que aparecem uma vez só e já foram respondidas. */
+  perguntas: Record<string, string>
 }
 type Chave = keyof Dados
 
@@ -65,7 +73,7 @@ export function remover(chave: Chave) {
   avisar()
 }
 
-const CHAVES: Chave[] = ['rascunho', 'perfil', 'plano', 'bloqueio', 'sessao', 'historico', 'preferencias', 'progressao', 'avisoNovoPlano', 'revisao']
+const CHAVES: Chave[] = ['rascunho', 'perfil', 'plano', 'bloqueio', 'sessao', 'historico', 'preferencias', 'progressao', 'avisoNovoPlano', 'revisao', 'favoritos', 'abertos', 'atividades', 'perguntas']
 
 export function apagarTudo() {
   for (const c of CHAVES) armazem().removeItem(PREFIXO + c)
@@ -87,4 +95,16 @@ export function ultimaCarga(exercicioId: string, esquerda = false): number | und
     if (series.length) return series[series.length - 1][campo]
   }
   return undefined
+}
+
+/** Guarda o exercício como aberto agora (no máximo 30). */
+export function marcarAberto(id: string) {
+  const atual = ler('abertos') ?? []
+  if (atual[0] === id) return
+  gravar('abertos', [id, ...atual.filter((x) => x !== id)].slice(0, 30))
+}
+
+export function alternarFavorito(id: string) {
+  const atual = ler('favoritos') ?? []
+  gravar('favoritos', atual.includes(id) ? atual.filter((x) => x !== id) : [...atual, id])
 }

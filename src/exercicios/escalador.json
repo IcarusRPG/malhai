@@ -1,0 +1,40 @@
+{
+  "id": "escalador",
+  "nome": "Escalador",
+  "modalidade": "hiit",
+  "grupo": "cardio",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [],
+  "musculosPrincipais": [
+    "core",
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "ombros",
+    "gluteos"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Fique na posição de flexão, com os braços esticados e as mãos embaixo dos ombros.",
+    "Firme o abdômen e deixe o corpo reto.",
+    "Traga um joelho em direção ao peito.",
+    "Volte a perna e traga a outra, alternando.",
+    "Siga num ritmo que deixe o quadril parado."
+  ],
+  "errosComuns": [
+    "Subir o quadril.",
+    "Deixar os ombros passarem muito à frente das mãos.",
+    "Correr rápido demais e perder a postura."
+  ],
+  "dica": "Devagar também vale. A postura vem antes da velocidade.",
+  "impacto": "baixo",
+  "alternativas": [
+    "prancha",
+    "marcha-joelhos-altos"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

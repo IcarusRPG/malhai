@@ -1,0 +1,38 @@
+{
+  "id": "cadeira-extensora",
+  "nome": "Cadeira extensora",
+  "modalidade": "musculacao",
+  "grupo": "inferior",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "maquina"
+  ],
+  "musculosPrincipais": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [],
+  "medida": "repeticoes",
+  "passos": [
+    "Ajuste o encosto para o joelho ficar alinhado com o eixo da máquina.",
+    "Ajuste o rolo para ficar na frente da canela, logo acima do tornozelo.",
+    "Sente com as costas apoiadas e segure as alças do lado do banco.",
+    "Solte o ar e estique as pernas até ficarem quase retas.",
+    "Segure um instante lá em cima.",
+    "Puxe o ar e desça devagar, sem deixar o peso bater."
+  ],
+  "errosComuns": [
+    "Tirar o quadril do banco para subir.",
+    "Descer rápido e deixar o peso bater.",
+    "Usar carga alta logo no começo."
+  ],
+  "dica": "Comece leve. O joelho gosta de movimentos controlados.",
+  "alternativas": [
+    "agachamento-livre",
+    "leg-press-45"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

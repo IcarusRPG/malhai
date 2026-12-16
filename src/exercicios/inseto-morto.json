@@ -1,0 +1,38 @@
+{
+  "id": "inseto-morto",
+  "nome": "Inseto morto",
+  "modalidade": "calistenia",
+  "grupo": "core",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [],
+  "musculosPrincipais": [
+    "core"
+  ],
+  "musculosSecundarios": [
+    "gluteos"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Deite de barriga para cima.",
+    "Suba os braços esticados em direção ao teto.",
+    "Suba as pernas com os joelhos dobrados em 90 graus.",
+    "Encoste a lombar no chão e firme o abdômen.",
+    "Estique um braço para trás e a perna do lado oposto para a frente, devagar.",
+    "Volte ao centro e troque os lados."
+  ],
+  "errosComuns": [
+    "Deixar a lombar sair do chão.",
+    "Fazer rápido.",
+    "Prender a respiração."
+  ],
+  "dica": "Se a lombar sair do chão, estique menos a perna.",
+  "alternativas": [
+    "prancha",
+    "abdominal-curto"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

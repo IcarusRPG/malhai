@@ -1,0 +1,122 @@
+{
+  "id": "abdominal-curto",
+  "duracao": 3.0,
+  "modo": "ida-e-volta",
+  "principais": [
+    "core"
+  ],
+  "secundarios": [],
+  "camera": {
+    "pos": [
+      -1.9,
+      0.0,
+      1.55
+    ],
+    "alvo": [
+      0,
+      0.85,
+      0.3
+    ],
+    "lente": 42
+  },
+  "equipamento": [
+    {
+      "tipo": "tapete",
+      "pos": [
+        0,
+        0.9
+      ],
+      "comprimento": 1.9
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0,
+        0.125
+      ],
+      "raiz_giro": [
+        -90,
+        0,
+        0
+      ],
+      "pe_l": [
+        0.12,
+        0.45,
+        0.071
+      ],
+      "pe_r": [
+        -0.12,
+        0.45,
+        0.071
+      ],
+      "joelho_l": [
+        0.25,
+        0.5,
+        1.6
+      ],
+      "joelho_r": [
+        -0.25,
+        0.5,
+        1.6
+      ],
+      "tronco": 0,
+      "pescoco": 0,
+      "cotovelo_l": [
+        0.7,
+        1.2,
+        0.3
+      ],
+      "cotovelo_r": [
+        -0.7,
+        1.2,
+        0.3
+      ],
+      "mao_l_livre": [
+        0.31,
+        1.0,
+        0.07
+      ],
+      "mao_r_livre": [
+        -0.31,
+        1.0,
+        0.07
+      ],
+      "mao_l_dedos": [
+        0,
+        -1,
+        0
+      ],
+      "mao_l_palma": [
+        0,
+        0,
+        -1
+      ],
+      "mao_r_dedos": [
+        0,
+        -1,
+        0
+      ],
+      "mao_r_palma": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "tronco": 28,
+      "pescoco": 10,
+      "mao_l_livre": [
+        0.31,
+        0.8,
+        0.24
+      ],
+      "mao_r_livre": [
+        -0.31,
+        0.8,
+        0.24
+      ]
+    }
+  ]
+}

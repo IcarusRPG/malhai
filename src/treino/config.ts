@@ -3,7 +3,7 @@
 import type { Nivel, Objetivo } from './tipos'
 
 /** Sobe quando as regras mudam: planos salvos com outra versão são refeitos com aviso. */
-export const VERSAO_REGRAS = 2
+export const VERSAO_REGRAS = 3
 
 /** Versão das perguntas de saúde. Suba quando mudar uma pergunta: a triagem antiga continua válida, mas fica registrada. */
 export const VERSAO_TRIAGEM = 1
@@ -101,6 +101,13 @@ export const AQUECIMENTO = [
 ]
 
 /** Dias leves: completam a semana quando a pessoa escolhe mais dias do que o limite de força. */
+/** Iniciante com tempo sobrando: caminhada leve opcional no fim, sem mais séries. */
+export const CAMINHADA_FINAL = {
+  minutosMinimosDoTreino: 45,
+  minimo: 5,
+  maximo: 15,
+}
+
 export const DIA_LEVE = {
   minutos: 20,
   texto: 'Caminhada leve ou bicicleta em ritmo de conversa, e alongamento no final.',

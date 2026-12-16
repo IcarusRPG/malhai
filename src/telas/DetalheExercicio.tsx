@@ -1,10 +1,12 @@
 // Página do exercício: animação no topo e três abas (Instruções, Resumo e Histórico).
-import { useState } from 'react'
-import { BonecoAnimado } from '../boneco/Boneco'
+import { useEffect, useState } from 'react'
+import { AnimacaoExercicio } from '../ui/Midia'
 import { MUSCULOS } from '../boneco/desenho'
 import type { Exercicio } from '../boneco/tipos'
 import { useDado } from '../app/useDado'
 import { porId } from '../exercicios'
+import { AVISO_TECNICO, EQUIPAMENTOS, ehTecnico } from '../catalogo'
+import { alternarFavorito, marcarAberto } from '../dados/armazenamento'
 import {
   AVISO_MAXIMO, medidasDo, NOME_MEDIDA, pontos, recordes, sessoesDoExercicio, UNIDADE, valorNaSessao,
   type Medida, type Periodo,
@@ -13,7 +15,6 @@ import { Alternar, Pagina, Redirecionar } from '../ui/componentes'
 import { Grafico } from '../ui/Grafico'
 import { Instrucoes } from '../ui/Instrucoes'
 
-const NOME_EQUIP: Record<string, string> = { barra: 'Barra', banco: 'Banco', halteres: 'Halteres', esteira: 'Esteira', polia: 'Polia' }
 type Aba = 'instrucoes' | 'resumo' | 'historico'
 const ABAS: { id: Aba; nome: string }[] = [
   { id: 'instrucoes', nome: 'Instruções' },
@@ -28,6 +29,8 @@ export function DetalheExercicio({ id }: { id: string }) {
   const ex = porId(id)
   const [destacar, setDestacar] = useState(true)
   const [aba, setAba] = useState<Aba>('instrucoes')
+  const favorito = (useDado('favoritos') ?? []).includes(id)
+  useEffect(() => { if (ex) marcarAberto(ex.id) }, [ex])
   if (!ex) return <Redirecionar para="biblioteca" />
 
   const mover = (e: React.KeyboardEvent, i: number) => {
@@ -42,8 +45,12 @@ export function DetalheExercicio({ id }: { id: string }) {
     <Pagina titulo={ex.nome} voltar="biblioteca" rodape>
       <section className="cartao">
         {!ex.revisado && <p className="aviso-revisao">Execução em revisão por profissional</p>}
-        <BonecoAnimado key={ex.id} exercicio={ex} destacar={destacar} />
-        <Alternar rotulo="Destacar músculos" ligado={destacar} aoMudar={setDestacar} />
+        {ehTecnico(ex.catalogo) && <p className="aviso-revisao">{AVISO_TECNICO}</p>}
+        <AnimacaoExercicio key={ex.id} exercicio={ex} destacar={destacar} />
+        {!ex.midia && <Alternar rotulo="Destacar músculos" ligado={destacar} aoMudar={setDestacar} />}
+        <button type="button" className="botao-texto favorito" aria-pressed={favorito} onClick={() => alternarFavorito(ex.id)}>
+          {favorito ? '★ Nos favoritos' : '☆ Adicionar aos favoritos'}
+        </button>
       </section>
       <div className="abas" role="tablist" aria-label="Sobre o exercício">
         {ABAS.map((a, i) => (
@@ -78,7 +85,7 @@ function Musculos({ ex }: { ex: Exercicio }) {
       )}
       <div>
         <dt>Equipamento</dt>
-        <dd>{ex.equipamento.length ? ex.equipamento.map((e) => NOME_EQUIP[e]).join(', ') : 'Nenhum'}</dd>
+        <dd>{ex.equipamento.length ? ex.equipamento.map((e) => EQUIPAMENTOS[e]).join(', ') : 'Nenhum'}</dd>
       </div>
     </dl>
   )

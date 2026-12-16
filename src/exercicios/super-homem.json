@@ -1,0 +1,39 @@
+{
+  "id": "super-homem",
+  "nome": "Super-homem",
+  "modalidade": "calistenia",
+  "grupo": "core",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [],
+  "musculosPrincipais": [
+    "lombar"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "trapezio"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Deite de barriga para baixo num tapete.",
+    "Estique os braços à frente e as pernas para trás.",
+    "Olhe para o chão, com o pescoço alinhado.",
+    "Solte o ar e suba um pouco braços, peito e pernas ao mesmo tempo.",
+    "Segure um instante lá em cima.",
+    "Puxe o ar e desça devagar."
+  ],
+  "errosComuns": [
+    "Subir demais e forçar a lombar.",
+    "Levantar a cabeça e olhar para a frente.",
+    "Fazer no tranco."
+  ],
+  "dica": "O movimento é pequeno. Poucos centímetros já bastam.",
+  "alternativas": [
+    "perdigueiro",
+    "prancha"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

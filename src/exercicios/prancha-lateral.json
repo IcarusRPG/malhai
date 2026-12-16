@@ -1,0 +1,39 @@
+{
+  "id": "prancha-lateral",
+  "nome": "Prancha lateral",
+  "modalidade": "calistenia",
+  "grupo": "core",
+  "nivel": "iniciante",
+  "vista": "frontal",
+  "equipamento": [],
+  "musculosPrincipais": [
+    "core"
+  ],
+  "musculosSecundarios": [
+    "ombros",
+    "gluteos"
+  ],
+  "medida": "segundos",
+  "passos": [
+    "Deite de lado e apoie o antebraço no chão, com o cotovelo embaixo do ombro.",
+    "Estique as pernas, uma em cima da outra.",
+    "Firme o abdômen.",
+    "Suba o quadril até o corpo ficar reto da cabeça aos pés.",
+    "Fique parado, respirando normalmente, pelo tempo combinado.",
+    "Desça e troque o lado."
+  ],
+  "errosComuns": [
+    "Deixar o quadril cair.",
+    "Levar o quadril para trás.",
+    "Encolher o ombro de apoio perto da orelha."
+  ],
+  "dica": "Para ficar mais fácil, apoie o joelho de baixo no chão.",
+  "unilateral": true,
+  "alternativas": [
+    "prancha"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

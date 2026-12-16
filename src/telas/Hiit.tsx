@@ -1,7 +1,7 @@
 // Cronômetro de HIIT: preparo, esforço, descanso e rodadas, com som e vibração opcionais.
 // O tempo vem do relógio do aparelho, então não atrasa com a tela em segundo plano.
 import { useEffect, useRef, useState } from 'react'
-import { BonecoAnimado } from '../boneco/Boneco'
+import { AnimacaoExercicio } from '../ui/Midia'
 import { finalizarSessao } from '../app/acoes'
 import { avisar, prepararSom } from '../app/som'
 import { useAgora, useDado, useTelaAcesa } from '../app/useDado'
@@ -112,7 +112,7 @@ function HiitTela({ inicial, doTreino }: { inicial: BlocoHiit; doTreino: boolean
     return (
       <Pagina titulo="HIIT" rodape>
         <div className={`hiit-ativo fase-${fase.tipo}`}>
-          <BonecoAnimado key={ex.id} exercicio={ex} destacar={false} />
+          <AnimacaoExercicio key={ex.id} exercicio={ex} destacar={false} />
           <p className="hiit-fase" aria-live="polite">{NOME_FASE[fase.tipo]}</p>
           <p className="relogio relogio-grande" role="timer">{formatarTempo(resta)}</p>
           <p className="texto-2">
@@ -134,7 +134,7 @@ function HiitTela({ inicial, doTreino }: { inicial: BlocoHiit; doTreino: boolean
   return (
     <Pagina titulo="HIIT" voltar={doTreino ? 'execucao' : undefined} nav={doTreino ? undefined : 'hiit'} rodape>
       <section className="cartao">
-        <BonecoAnimado key={ex.id} exercicio={ex} destacar={false} />
+        <AnimacaoExercicio key={ex.id} exercicio={ex} destacar={false} />
         {doTreino ? (
           <>
             <p className="serie-nome">{ex.nome}</p>

@@ -1,0 +1,41 @@
+{
+  "id": "caminhada-do-fazendeiro",
+  "nome": "Caminhada do fazendeiro",
+  "modalidade": "musculacao",
+  "grupo": "core",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "halteres"
+  ],
+  "musculosPrincipais": [
+    "antebraco",
+    "trapezio"
+  ],
+  "musculosSecundarios": [
+    "core",
+    "gluteos"
+  ],
+  "medida": "distancia",
+  "passos": [
+    "Coloque um halter pesado de cada lado dos pés.",
+    "Agache com as costas retas e pegue os halteres.",
+    "Fique em pé, com os ombros para trás e o abdômen firme.",
+    "Caminhe em passos curtos, olhando para a frente.",
+    "Ao fim da distância, agache e solte os halteres no chão."
+  ],
+  "errosComuns": [
+    "Inclinar o corpo para um lado.",
+    "Encolher os ombros.",
+    "Dar passos longos e desequilibrar."
+  ],
+  "dica": "Ande como se tivesse um livro em cima da cabeça.",
+  "alternativas": [
+    "encolhimento-com-halteres",
+    "prancha"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

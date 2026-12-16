@@ -1,0 +1,130 @@
+{
+  "id": "agachamento-barra",
+  "duracao": 3.4,
+  "modo": "ida-e-volta",
+  "principais": [
+    "quadriceps",
+    "gluteos"
+  ],
+  "secundarios": [
+    "posterior-coxa",
+    "core",
+    "lombar"
+  ],
+  "camera": {
+    "pos": [
+      -2.3,
+      1.35,
+      1.4
+    ],
+    "alvo": [
+      0,
+      0.12,
+      0.74
+    ],
+    "lente": 45
+  },
+  "equipamento": [
+    {
+      "tipo": "barra",
+      "comprimento": 1.8,
+      "raio_anilha": 0.15
+    }
+  ],
+  "barra_presa": {
+    "osso": "spine_03",
+    "offset": [
+      0,
+      0.29,
+      -0.085
+    ]
+  },
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0,
+        0
+      ],
+      "bacia": 0,
+      "tronco": 0,
+      "pescoco": 0,
+      "cabeca": 0,
+      "pe_l": [
+        0.2,
+        -0.02,
+        0.071
+      ],
+      "pe_r": [
+        -0.2,
+        -0.02,
+        0.071
+      ],
+      "pe_l_giro": [
+        0,
+        0,
+        14
+      ],
+      "pe_r_giro": [
+        0,
+        0,
+        -14
+      ],
+      "joelho_l": [
+        0.5,
+        -1.0,
+        0.5
+      ],
+      "joelho_r": [
+        -0.5,
+        -1.0,
+        0.5
+      ],
+      "cotovelo_l": [
+        0.7,
+        0.6,
+        1.0
+      ],
+      "cotovelo_r": [
+        -0.7,
+        0.6,
+        1.0
+      ],
+      "pega_l": 0.4,
+      "pega_r": -0.4,
+      "sentido_l": 1,
+      "sentido_r": -1
+    },
+    {
+      "raiz": [
+        0,
+        0.24,
+        -0.45
+      ],
+      "bacia": 32,
+      "tronco": 10,
+      "pescoco": -14,
+      "cabeca": -16,
+      "pe_l": [
+        0.2,
+        -0.02,
+        0.071
+      ],
+      "pe_r": [
+        -0.2,
+        -0.02,
+        0.071
+      ],
+      "joelho_l": [
+        0.6,
+        -1.0,
+        0.45
+      ],
+      "joelho_r": [
+        -0.6,
+        -1.0,
+        0.45
+      ]
+    }
+  ]
+}

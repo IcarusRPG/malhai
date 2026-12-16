@@ -1,7 +1,7 @@
 // Execução do treino: boneco no topo, série, repetições, carga, descanso e cronômetro.
 // O estado é salvo a cada toque; recarregar a página continua de onde parou.
 import { useEffect, useState } from 'react'
-import { BonecoAnimado } from '../boneco/Boneco'
+import { AnimacaoExercicio } from '../ui/Midia'
 import { finalizarSessao } from '../app/acoes'
 import { navegar } from '../app/rota'
 import { avisar, prepararSom } from '../app/som'
@@ -124,7 +124,7 @@ function ExecucaoAtiva({ sessao, plano, perfil }: { sessao: Sessao; plano: Plano
   return (
     <Pagina titulo={dia.nome} voltar="semana" acao={cabecalho} rodape>
       <div className="execucao">
-        <BonecoAnimado key={ex.id} exercicio={ex} destacar={false} />
+        <AnimacaoExercicio key={ex.id} exercicio={ex} destacar={false} />
         <p className="texto-2 progresso-exercicio">Exercício {sessao.itemAtual + 1} de {sessao.itens.length}</p>
         {emDescanso
           ? <Descanso sessao={sessao} agora={agora} salvar={salvar} abrirComoFazer={() => setComoFazer(true)} />

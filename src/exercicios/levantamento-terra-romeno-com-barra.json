@@ -1,0 +1,43 @@
+{
+  "id": "levantamento-terra-romeno-com-barra",
+  "nome": "Levantamento terra romeno com barra",
+  "modalidade": "musculacao",
+  "grupo": "inferior",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "barra"
+  ],
+  "musculosPrincipais": [
+    "posterior-coxa",
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "lombar",
+    "trapezio",
+    "antebraco"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Fique em pé com a barra nas mãos, na frente das coxas, mãos na largura dos ombros.",
+    "Afaste os pés na largura do quadril e dobre um pouco os joelhos.",
+    "Firme o abdômen e deixe as costas retas.",
+    "Puxe o ar e leve o quadril para trás, descendo a barra rente às pernas.",
+    "Desça até sentir a parte de trás da coxa esticar, sem arredondar as costas.",
+    "Solte o ar e volte empurrando o quadril para a frente."
+  ],
+  "errosComuns": [
+    "Arredondar as costas para descer mais.",
+    "Afastar a barra das pernas.",
+    "Dobrar muito os joelhos, como num agachamento."
+  ],
+  "dica": "O movimento é do quadril. Os joelhos ficam quase parados o tempo todo.",
+  "alternativas": [
+    "terra-romeno-halteres",
+    "elevacao-pelvica-com-barra"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

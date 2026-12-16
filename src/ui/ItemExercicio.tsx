@@ -1,4 +1,4 @@
-import { BonecoParado } from '../boneco/Boneco'
+import { Miniatura } from './Midia'
 import { porId } from '../exercicios'
 import { NOMES_DIAS } from '../treino/config'
 import type { BlocoHiit, DiaTreino, ItemTreino } from '../treino/tipos'
@@ -23,7 +23,7 @@ export function ItemExercicio({ id, detalhe, link = true }: { id: string; detalh
   if (!ex) return null
   const conteudo = (
     <>
-      <BonecoParado exercicio={ex} fracao={0.6} rotulo="" className="item-miniatura" />
+      <Miniatura exercicio={ex} className="item-miniatura" />
       <span className="item-texto">
         <span className="item-nome">{ex.nome}</span>
         <span className="item-detalhe">{detalhe}</span>
@@ -46,6 +46,9 @@ export function ConteudoDia({ dia }: { dia: DiaTreino }) {
           {dia.itens.map((i) => <ItemExercicio key={i.exercicioId} id={i.exercicioId} detalhe={descreverItem(i)} />)}
           {dia.hiit && <ItemExercicio id={dia.hiit.exercicioId} detalhe={`HIIT: ${descreverHiit(dia.hiit)}`} />}
         </div>
+      )}
+      {dia.caminhadaOpcional && (
+        <p className="texto-2 pequeno">No fim, se quiser: caminhada leve de {dia.caminhadaOpcional} minutos. É opcional.</p>
       )}
     </>
   )

@@ -1,0 +1,42 @@
+{
+  "id": "supino-reto-com-halteres",
+  "nome": "Supino reto com halteres",
+  "modalidade": "musculacao",
+  "grupo": "empurrar",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "halteres",
+    "banco"
+  ],
+  "musculosPrincipais": [
+    "peitoral"
+  ],
+  "musculosSecundarios": [
+    "triceps",
+    "ombros"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Sente na ponta do banco com os halteres apoiados nas coxas.",
+    "Deite devagar, levando os halteres junto ao peito.",
+    "Pés firmes no chão e costas apoiadas no banco.",
+    "Empurre os halteres para cima até os braços ficarem quase retos.",
+    "Puxe o ar e desça devagar até os cotovelos passarem um pouco da linha do banco.",
+    "Solte o ar e empurre de volta para cima."
+  ],
+  "errosComuns": [
+    "Abrir os cotovelos em linha com os ombros.",
+    "Bater um halter no outro lá em cima.",
+    "Tirar o quadril do banco."
+  ],
+  "dica": "Deixe os cotovelos um pouco abaixo da linha dos ombros. O ombro agradece.",
+  "alternativas": [
+    "supino-reto",
+    "flexao"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

@@ -1,38 +1,41 @@
-// Biblioteca de exercícios: cada exercício é só um arquivo de dados.
+// Exercícios prontos: cada um é um arquivo de dados com instruções e animação.
+// O catálogo (../catalogo) é a lista oficial; daqui sai só o que já pode aparecer para o usuário.
 import type { Exercicio, ExercicioBase } from '../boneco/tipos'
-import agachamento from './agachamento-barra.json'
-import flexao from './flexao.json'
-import polichinelo from './polichinelo.json'
-import supino from './supino-reto.json'
-import remada from './remada-curvada.json'
-import desenvolvimento from './desenvolvimento-halteres.json'
-import rosca from './rosca-direta.json'
-import afundo from './afundo.json'
-import prancha from './prancha.json'
-import corrida from './corrida-esteira.json'
-import agachamentoLivre from './agachamento-livre.json'
-import elevacaoQuadril from './elevacao-quadril.json'
-import terraRomeno from './terra-romeno-halteres.json'
-import remadaUnilateral from './remada-unilateral-halter.json'
-import puxada from './puxada-polia.json'
-import flexaoParede from './flexao-parede.json'
-import flexaoJoelhos from './flexao-joelhos.json'
-import abdominal from './abdominal-curto.json'
-import marcha from './marcha-joelhos-altos.json'
-import polichineloSemSalto from './polichinelo-sem-salto.json'
+import { GRUPOS_QUE_PUXAM, itemDoCatalogo, type ItemCatalogo } from '../catalogo'
 
-export const EXERCICIOS: Exercicio[] = [
-  agachamento, agachamentoLivre, afundo, elevacaoQuadril, terraRomeno,
-  supino, flexaoParede, flexaoJoelhos, flexao, desenvolvimento,
-  remada, remadaUnilateral, puxada, rosca,
-  prancha, abdominal,
-  corrida, polichinelo, polichineloSemSalto, marcha,
-] as Exercicio[]
+const arquivos = import.meta.glob<Exercicio>('./*.json', { eager: true, import: 'default' })
 
-export const porId = (id: string) => EXERCICIOS.find((e) => e.id === id)
+/** Instruções completas: 5 a 8 passos, 3 ou 4 erros, dica e músculos. */
+export function instrucoesCompletas(e: Exercicio): boolean {
+  return e.passos.length >= 5 && e.passos.length <= 8 && e.errosComuns.length >= 3 && e.errosComuns.length <= 4 &&
+    !!e.dica?.trim() && e.musculosPrincipais.length > 0
+}
 
-/** Biblioteca usada pelas regras de montagem (hoje, todos os exercícios têm animação). */
+/** Animação pronta: o boneco atual ou um vídeo 3D já aprovado. */
+export const temAnimacao = (e: Exercicio) => !!e.midia || e.animacao?.poses?.length > 0
+
+/** Exercício completo, com o que vem do catálogo. */
+export type ExercicioPronto = Exercicio & { catalogo: ItemCatalogo }
+
+/** Todos os arquivos de exercício, prontos ou não (para a página de progresso). */
+export const TODOS: ExercicioPronto[] = Object.values(arquivos)
+  .map((e) => ({ ...e, catalogo: itemDoCatalogo(e.id)! }))
+  .filter((e) => e.catalogo)
+  .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'))
+
+/** O que aparece para o usuário: está no catálogo, tem animação e instruções completas. */
+export const EXERCICIOS: ExercicioPronto[] = TODOS.filter((e) => e.catalogo.tipo === 'exercicio' && temAnimacao(e) && instrucoesCompletas(e))
+
+/** Arquivos de exercício que não estão no catálogo (deve ficar vazio). */
+export const FORA_DO_CATALOGO = Object.values(arquivos).filter((e) => !itemDoCatalogo(e.id)).map((e) => e.id)
+
+const POR_ID = new Map(EXERCICIOS.map((e) => [e.id, e]))
+export const porId = (id: string) => POR_ID.get(id)
+
+/** Biblioteca do gerador: só o que o catálogo libera para sugestão. Puxar conta só costas e dorsais. */
 export const CATALOGO_REGRAS: ExercicioBase[] = EXERCICIOS
+  .filter((e) => e.catalogo.noGerador)
+  .map((e) => (e.grupo === 'puxar' && !GRUPOS_QUE_PUXAM.includes(e.catalogo.grupoPrincipal) ? { ...e, grupo: 'bracos' as const } : e))
 
 /** Os 10 exercícios da primeira versão, para conferir que as regras também funcionam com pouca variedade. */
 export const PRIMEIROS_DEZ = ['agachamento-barra', 'flexao', 'polichinelo', 'supino-reto', 'remada-curvada',

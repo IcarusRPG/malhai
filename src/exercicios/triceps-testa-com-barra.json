@@ -1,0 +1,38 @@
+{
+  "id": "triceps-testa-com-barra",
+  "nome": "Tríceps testa com barra",
+  "modalidade": "musculacao",
+  "grupo": "bracos",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "barra",
+    "banco"
+  ],
+  "musculosPrincipais": [
+    "triceps"
+  ],
+  "musculosSecundarios": [],
+  "medida": "repeticoes",
+  "passos": [
+    "Deite no banco com os pés firmes no chão.",
+    "Segure a barra com as palmas para cima, um pouco mais fechado que os ombros.",
+    "Estique os braços acima do peito.",
+    "Puxe o ar e desça a barra em direção à testa, dobrando só os cotovelos.",
+    "Solte o ar e estique os braços de volta."
+  ],
+  "errosComuns": [
+    "Abrir os cotovelos.",
+    "Mexer os ombros junto.",
+    "Descer rápido."
+  ],
+  "dica": "Se o cotovelo incomodar, desça a barra um pouco atrás da cabeça.",
+  "alternativas": [
+    "triceps-na-polia-com-barra",
+    "triceps-frances-com-halter"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

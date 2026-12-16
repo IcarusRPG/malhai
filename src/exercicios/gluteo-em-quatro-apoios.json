@@ -1,0 +1,41 @@
+{
+  "id": "gluteo-em-quatro-apoios",
+  "nome": "Glúteo em quatro apoios",
+  "modalidade": "calistenia",
+  "grupo": "inferior",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [],
+  "musculosPrincipais": [
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posterior-coxa",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Fique de quatro, com as mãos embaixo dos ombros e os joelhos embaixo do quadril.",
+    "Firme o abdômen e deixe as costas retas.",
+    "Mantenha um joelho dobrado em 90 graus.",
+    "Solte o ar e suba essa perna, com a sola do pé virada para o teto.",
+    "Suba até a coxa ficar na linha do tronco.",
+    "Puxe o ar e desça devagar.",
+    "Termine um lado e troque."
+  ],
+  "errosComuns": [
+    "Arquear a lombar para subir mais.",
+    "Girar o quadril para o lado.",
+    "Fazer rápido, no balanço."
+  ],
+  "dica": "Aperte o glúteo lá em cima por um segundo.",
+  "unilateral": true,
+  "alternativas": [
+    "elevacao-quadril",
+    "ponte-de-gluteos-unilateral"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

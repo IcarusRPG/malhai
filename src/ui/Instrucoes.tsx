@@ -5,7 +5,7 @@ import { porId } from '../exercicios'
 
 /** soTexto: no treino, as outras opções aparecem só como texto, para não sair da série. */
 export function Instrucoes({ ex, soTexto = false }: { ex: Exercicio; soTexto?: boolean }) {
-  const opcoes = ex.alternativas.map(porId).filter((e): e is Exercicio => !!e)
+  const opcoes = ex.alternativas.map(porId).filter((e) => !!e).map((e) => e!)
   return (
     <div className="instrucoes">
       <h2 className="instrucoes-nome">{ex.nome}</h2>

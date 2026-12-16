@@ -1,0 +1,40 @@
+{
+  "id": "ponte-de-gluteos-unilateral",
+  "nome": "Ponte de glúteos unilateral",
+  "modalidade": "calistenia",
+  "grupo": "inferior",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [],
+  "musculosPrincipais": [
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posterior-coxa",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Deite de barriga para cima, com os joelhos dobrados e os pés no chão.",
+    "Estique uma perna para a frente, na altura da outra coxa.",
+    "Deixe os braços ao lado do corpo.",
+    "Solte o ar e suba o quadril empurrando o chão com o pé apoiado.",
+    "Suba até o corpo ficar reto dos ombros ao joelho.",
+    "Puxe o ar e desça devagar.",
+    "Termine um lado e troque a perna."
+  ],
+  "errosComuns": [
+    "Deixar o quadril cair para um lado.",
+    "Empurrar com os ombros ou o pescoço.",
+    "Arquear a lombar no alto."
+  ],
+  "dica": "Faça antes a ponte com as duas pernas até ficar fácil.",
+  "unilateral": true,
+  "alternativas": [
+    "elevacao-quadril"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

@@ -1,0 +1,40 @@
+{
+  "id": "puxada-na-maquina",
+  "nome": "Puxada na máquina",
+  "modalidade": "musculacao",
+  "grupo": "puxar",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "maquina"
+  ],
+  "musculosPrincipais": [
+    "dorsais"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "ombros"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Ajuste o banco e o apoio das coxas.",
+    "Sente e segure as alças acima da cabeça.",
+    "Deixe o peito aberto e o abdômen firme.",
+    "Solte o ar e puxe as alças até perto dos ombros, levando os cotovelos para baixo.",
+    "Puxe o ar e volte devagar até esticar os braços."
+  ],
+  "errosComuns": [
+    "Jogar o tronco para trás para puxar.",
+    "Voltar rápido.",
+    "Encolher os ombros."
+  ],
+  "dica": "Pense em levar os cotovelos até os bolsos da calça.",
+  "alternativas": [
+    "puxada-polia",
+    "barra-fixa-assistida-na-maquina"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

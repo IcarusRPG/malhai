@@ -1,0 +1,38 @@
+{
+  "id": "rosca-martelo-com-halteres",
+  "nome": "Rosca martelo com halteres",
+  "modalidade": "musculacao",
+  "grupo": "bracos",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "halteres"
+  ],
+  "musculosPrincipais": [
+    "biceps",
+    "antebraco"
+  ],
+  "musculosSecundarios": [],
+  "medida": "repeticoes",
+  "passos": [
+    "Fique em pé com um halter em cada mão, palmas viradas para o corpo.",
+    "Deixe os cotovelos junto ao corpo.",
+    "Firme o abdômen e mantenha o tronco parado.",
+    "Solte o ar e suba os halteres sem girar os punhos.",
+    "Puxe o ar e desça devagar até esticar os braços."
+  ],
+  "errosComuns": [
+    "Girar o punho durante a subida.",
+    "Balançar o corpo.",
+    "Afastar os cotovelos do tronco."
+  ],
+  "dica": "A pegada neutra costuma ser mais confortável para quem sente o punho.",
+  "alternativas": [
+    "rosca-direta-com-halteres",
+    "rosca-direta"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

@@ -2,9 +2,10 @@
 import { useState, type ReactNode } from 'react'
 import { navegar } from '../app/rota'
 import { gravar, ler, remover } from '../dados/armazenamento'
-import { EXERCICIOS } from '../exercicios'
+import { CATALOGO_REGRAS } from '../exercicios'
 import { avaliar, idadeEm, IDADE_MINIMA, montarPlano, triar } from '../treino/regras'
 import type { EquipamentoDisponivel, Local, LocalCardio, Nivel, Objetivo, Perfil, Saude } from '../treino/tipos'
+import { EQUIPAMENTO_ACADEMIA, EQUIPAMENTOS, GRUPOS_EQUIPAMENTO } from '../catalogo'
 import { Botao, Opcoes } from '../ui/componentes'
 import { IconeVoltar } from '../ui/Icones'
 
@@ -13,7 +14,7 @@ const TOTAL = 6
 const TITULOS = ['Você', 'Objetivo', 'Experiência', 'Local', 'Rotina', 'Saúde']
 
 const EQUIP_PADRAO: Record<Local, EquipamentoDisponivel[]> = {
-  academia: ['barra', 'banco', 'halteres', 'esteira', 'polia'],
+  academia: EQUIPAMENTO_ACADEMIA,
   casa: [],
   'ar-livre': [],
 }
@@ -117,7 +118,7 @@ function concluir(perfil: Perfil) {
   }
   remover('bloqueio')
   remover('sessao')
-  gravar('plano', montarPlano(perfil, EXERCICIOS))
+  gravar('plano', montarPlano(perfil, CATALOGO_REGRAS))
   navegar('plano')
 }
 
@@ -214,20 +215,7 @@ function PassoLocal({ r, mudar }: PassoProps) {
         aoMudar={(v) => mudar({ local: v as Local, equipamentos: EQUIP_PADRAO[v as Local] })}
       />
       {r.local && (
-        <Opcoes<EquipamentoDisponivel>
-          legenda="Equipamentos disponíveis"
-          multiplo
-          colunas={2}
-          opcoes={[
-            { valor: 'barra', rotulo: 'Barra e anilhas' },
-            { valor: 'banco', rotulo: 'Banco' },
-            { valor: 'halteres', rotulo: 'Halteres' },
-            { valor: 'esteira', rotulo: 'Esteira' },
-            { valor: 'polia', rotulo: 'Polia (cabo)' },
-          ]}
-          valor={r.equipamentos ?? []}
-          aoMudar={(v) => mudar({ equipamentos: v as EquipamentoDisponivel[] })}
-        />
+        <Equipamentos valor={r.equipamentos ?? []} aoMudar={(v) => mudar({ equipamentos: v })} />
       )}
       {r.local && (r.equipamentos ?? []).length === 0 && (
         <p className="texto-2">Sem equipamento, o treino usa só o peso do corpo.</p>
@@ -304,6 +292,34 @@ function PassoSaude({ respostas: s, mudar }: { respostas: Partial<Saude>; mudar:
           aoMudar={(v) => mudar({ [p.chave]: v === 'sim' })}
         />
       ))}
+    </>
+  )
+}
+
+/** Equipamentos em grupos. "Barra e anilhas" inclui a anilha avulsa. "Outros" fica recolhido. */
+function Equipamentos({ valor, aoMudar }: { valor: EquipamentoDisponivel[]; aoMudar: (v: EquipamentoDisponivel[]) => void }) {
+  const [mais, setMais] = useState(() => GRUPOS_EQUIPAMENTO.some((g) => g.recolhido && g.itens.some((i) => i !== 'anilha' && valor.includes(i))))
+  const mudarGrupo = (novos: EquipamentoDisponivel[]) => {
+    const comBarra = novos.includes('barra') && !valor.includes('barra') ? [...novos, 'anilha' as const] : novos
+    aoMudar([...new Set(comBarra)])
+  }
+  return (
+    <>
+      {GRUPOS_EQUIPAMENTO.filter((g) => !g.recolhido || mais).map((g) => {
+        const itens = g.itens.filter((i) => !(g.recolhido && i === 'anilha' && valor.includes('barra')))
+        return (
+          <Opcoes<EquipamentoDisponivel>
+            key={g.id}
+            legenda={g.titulo}
+            multiplo
+            colunas={2}
+            opcoes={itens.map((i) => ({ valor: i, rotulo: EQUIPAMENTOS[i] }))}
+            valor={valor}
+            aoMudar={(v) => mudarGrupo(v as EquipamentoDisponivel[])}
+          />
+        )
+      })}
+      {!mais && <Botao variante="texto" onClick={() => setMais(true)}>Mostrar mais equipamentos</Botao>}
     </>
   )
 }

@@ -1,0 +1,42 @@
+{
+  "id": "elevacao-pelvica-com-barra",
+  "nome": "Elevação pélvica com barra",
+  "modalidade": "musculacao",
+  "grupo": "inferior",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "barra"
+  ],
+  "musculosPrincipais": [
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posterior-coxa",
+    "quadriceps",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Sente no chão com a parte de cima das costas apoiada na borda de um banco.",
+    "Role a barra até ficar em cima do quadril. Use uma proteção acolchoada.",
+    "Dobre os joelhos e apoie os pés no chão, na largura do quadril.",
+    "Segure a barra com as duas mãos.",
+    "Solte o ar e suba o quadril até o corpo ficar reto dos ombros aos joelhos.",
+    "Aperte o glúteo lá em cima e puxe o ar descendo devagar."
+  ],
+  "errosComuns": [
+    "Arquear a lombar no alto em vez de subir com o quadril.",
+    "Deixar os pés longe demais.",
+    "Jogar a cabeça para trás."
+  ],
+  "dica": "No alto, a canela fica em pé. Se não ficar, ajuste a distância dos pés.",
+  "alternativas": [
+    "elevacao-quadril",
+    "ponte-de-gluteos-unilateral"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

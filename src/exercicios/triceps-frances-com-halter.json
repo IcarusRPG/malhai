@@ -1,0 +1,37 @@
+{
+  "id": "triceps-frances-com-halter",
+  "nome": "Tríceps francês com halter",
+  "modalidade": "musculacao",
+  "grupo": "bracos",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "halteres"
+  ],
+  "musculosPrincipais": [
+    "triceps"
+  ],
+  "musculosSecundarios": [],
+  "medida": "repeticoes",
+  "passos": [
+    "Sente com as costas retas e segure um halter com as duas mãos, pela cabeça de cima.",
+    "Leve o halter acima da cabeça, com os braços esticados.",
+    "Deixe os cotovelos apontando para a frente, perto da cabeça.",
+    "Puxe o ar e desça o halter atrás da cabeça, dobrando os cotovelos.",
+    "Solte o ar e estique os braços de volta."
+  ],
+  "errosComuns": [
+    "Abrir os cotovelos para os lados.",
+    "Arquear a lombar.",
+    "Descer rápido e bater na nuca."
+  ],
+  "dica": "Comece leve. A posição pede ombro solto.",
+  "alternativas": [
+    "triceps-na-polia-com-corda",
+    "mergulho-no-banco"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

@@ -1,0 +1,110 @@
+{
+  "id": "remada-unilateral-halter",
+  "duracao": 3.0,
+  "modo": "ida-e-volta",
+  "principais": [
+    "dorsais"
+  ],
+  "secundarios": [
+    "biceps",
+    "trapezio"
+  ],
+  "camera": {
+    "pos": [
+      -2.4,
+      -0.9,
+      1.25
+    ],
+    "alvo": [
+      0,
+      -0.1,
+      0.8
+    ],
+    "lente": 40
+  },
+  "equipamento": [
+    {
+      "tipo": "halteres",
+      "lados": [
+        "r"
+      ]
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0.06,
+        -0.1
+      ],
+      "bacia": 45,
+      "tronco": 5,
+      "pescoco": -12,
+      "cabeca": -10,
+      "pe_l": [
+        0.14,
+        -0.32,
+        0.071
+      ],
+      "pe_r": [
+        -0.14,
+        0.25,
+        0.071
+      ],
+      "joelho_l": [
+        0.2,
+        -1.0,
+        0.5
+      ],
+      "joelho_r": [
+        -0.2,
+        -1.0,
+        0.5
+      ],
+      "cotovelo_l": [
+        0.6,
+        0.2,
+        1.0
+      ],
+      "cotovelo_r": [
+        -0.4,
+        0.9,
+        1.4
+      ],
+      "mao_l_livre": [
+        0.15,
+        -0.33,
+        0.6
+      ],
+      "mao_l_dedos": [
+        0,
+        -1,
+        -0.6
+      ],
+      "mao_l_palma": [
+        0,
+        0,
+        -1
+      ],
+      "halter_r": [
+        -0.2,
+        -0.3,
+        0.52
+      ],
+      "halter_r_giro": [
+        0,
+        0,
+        90
+      ],
+      "pega_r": 0,
+      "sentido_r": 1
+    },
+    {
+      "halter_r": [
+        -0.22,
+        -0.06,
+        0.82
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "panturrilha-em-pe-na-maquina",
+  "nome": "Panturrilha em pé na máquina",
+  "modalidade": "musculacao",
+  "grupo": "inferior",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "maquina"
+  ],
+  "musculosPrincipais": [
+    "panturrilha"
+  ],
+  "musculosSecundarios": [],
+  "medida": "repeticoes",
+  "passos": [
+    "Encaixe os ombros embaixo das almofadas.",
+    "Apoie a frente dos pés na borda do degrau, com os calcanhares para fora.",
+    "Fique em pé, com os joelhos esticados, sem travar.",
+    "Solte o ar e suba nas pontas dos pés o mais alto que der.",
+    "Puxe o ar e desça devagar, deixando o calcanhar passar um pouco da borda."
+  ],
+  "errosComuns": [
+    "Dobrar os joelhos para ajudar.",
+    "Fazer rápido, quicando embaixo.",
+    "Usar só metade do movimento."
+  ],
+  "dica": "Pare um segundo embaixo antes de subir. Assim o músculo trabalha, não a mola do tendão.",
+  "alternativas": [
+    "panturrilha-em-pe",
+    "panturrilha-sentado-na-maquina"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

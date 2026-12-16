@@ -2,7 +2,7 @@
 // Os números ficam em config.ts, para revisão por um profissional.
 import type { ExercicioBase, GrupoTreino } from '../boneco/tipos'
 import {
-  AJUSTE_INICIANTE, DESCANSO_MAX_POR_TEMPO, DIA_LEVE, DIAS_DA_SEMANA, FORCA, HIIT, IDADE_MINIMA, NOMES_DIAS, PRESCRICAO,
+  AJUSTE_INICIANTE, CAMINHADA_FINAL, DESCANSO_MAX_POR_TEMPO, DIA_LEVE, DIAS_DA_SEMANA, FORCA, HIIT, IDADE_MINIMA, NOMES_DIAS, PRESCRICAO,
   REPETICOES_PESO_DO_CORPO, SEGUNDOS_POR_NIVEL, TEMPO, VERSAO_REGRAS, VERSAO_TRIAGEM,
 } from './config'
 import type {
@@ -40,6 +40,8 @@ const ORDEM_NIVEL: Record<Nivel, number> = { iniciante: 0, intermediario: 1, ava
 export function exerciciosPermitidos<T extends ExercicioBase>(perfil: Pick<Perfil, 'nivel' | 'equipamentos'>, biblioteca: T[]): T[] {
   return biblioteca.filter((ex) =>
     ORDEM_NIVEL[ex.nivel] <= ORDEM_NIVEL[perfil.nivel] &&
+    // Alto impacto (com saltos) nunca entra para iniciante.
+    !(perfil.nivel === 'iniciante' && ex.impacto === 'alto') &&
     ex.equipamento.every((e) => perfil.equipamentos.includes(e)))
 }
 
@@ -366,6 +368,15 @@ export function montarPlano(perfil: Perfil, biblioteca: ExercicioBase[], hoje = 
     d.minutosEstimados = d.tipo === 'leve' && !d.hiit
       ? Math.min(DIA_LEVE.minutos, perfil.minutosPorTreino)
       : Math.ceil(duracaoDia(d.itens, d.hiit, d.aquecimento, unilaterais) / 60)
+  }
+
+  // Iniciante com 45 minutos ou mais: o tempo que sobra vira uma caminhada leve opcional, sem mais séries.
+  if (nivel === 'iniciante' && perfil.minutosPorTreino >= CAMINHADA_FINAL.minutosMinimosDoTreino) {
+    for (const d of dias) {
+      if (d.tipo !== 'forca') continue
+      const sobra = Math.min(CAMINHADA_FINAL.maximo, perfil.minutosPorTreino - d.minutosEstimados)
+      if (sobra >= CAMINHADA_FINAL.minimo) d.caminhadaOpcional = Math.floor(sobra / 5) * 5
+    }
   }
 
   // 7. Textos: por que ficou assim, divisão de dias e tempo real.

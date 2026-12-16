@@ -1,0 +1,41 @@
+{
+  "id": "flexao-inclinada",
+  "nome": "Flexão inclinada",
+  "modalidade": "calistenia",
+  "grupo": "empurrar",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "banco"
+  ],
+  "musculosPrincipais": [
+    "peitoral",
+    "triceps"
+  ],
+  "musculosSecundarios": [
+    "ombros",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Apoie as mãos na borda de um banco firme, um pouco além da largura dos ombros.",
+    "Estique as pernas para trás e apoie as pontas dos pés.",
+    "Firme o abdômen e deixe o corpo reto da cabeça aos calcanhares.",
+    "Puxe o ar e desça o peito em direção ao banco, com os cotovelos a uns 45 graus do corpo.",
+    "Solte o ar e empurre o banco até esticar os braços."
+  ],
+  "errosComuns": [
+    "Deixar o quadril cair.",
+    "Abrir os cotovelos em linha com os ombros.",
+    "Usar um banco que escorrega."
+  ],
+  "dica": "Quanto mais alto o apoio, mais fácil. É o passo entre a flexão na parede e a do chão.",
+  "alternativas": [
+    "flexao-parede",
+    "flexao-joelhos"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

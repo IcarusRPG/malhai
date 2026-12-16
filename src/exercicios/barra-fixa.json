@@ -1,0 +1,41 @@
+{
+  "id": "barra-fixa",
+  "nome": "Barra fixa",
+  "modalidade": "calistenia",
+  "grupo": "puxar",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "barra-fixa"
+  ],
+  "musculosPrincipais": [
+    "dorsais"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "antebraco",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Segure a barra com as palmas para a frente, um pouco além da largura dos ombros.",
+    "Fique pendurado com os braços esticados e o abdômen firme.",
+    "Puxe os ombros para baixo, longe das orelhas.",
+    "Solte o ar e puxe o corpo até o queixo passar da barra.",
+    "Puxe o ar e desça devagar até esticar os braços."
+  ],
+  "errosComuns": [
+    "Balançar as pernas para subir.",
+    "Descer pela metade.",
+    "Encolher os ombros."
+  ],
+  "dica": "Se ainda não sobe, comece pela barra assistida ou pela puxada na polia.",
+  "alternativas": [
+    "barra-fixa-assistida-na-maquina",
+    "puxada-polia"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

@@ -1,0 +1,42 @@
+{
+  "id": "agachamento-goblet-com-halter",
+  "nome": "Agachamento goblet com halter",
+  "modalidade": "musculacao",
+  "grupo": "inferior",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "halteres"
+  ],
+  "musculosPrincipais": [
+    "quadriceps",
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "core",
+    "adutores"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Segure um halter em pé, pela ponta de cima, junto ao peito.",
+    "Afaste os pés um pouco mais que a largura do quadril, com as pontas levemente para fora.",
+    "Firme o abdômen e mantenha o peito aberto.",
+    "Puxe o ar e desça levando o quadril para trás e para baixo, como se fosse sentar.",
+    "Desça até onde as costas continuam retas e os calcanhares ficam no chão.",
+    "Solte o ar e suba empurrando o chão com o pé inteiro."
+  ],
+  "errosComuns": [
+    "Tirar os calcanhares do chão.",
+    "Deixar os joelhos caírem para dentro.",
+    "Afastar o halter do peito."
+  ],
+  "dica": "O peso na frente ajuda a manter o tronco em pé. É um bom passo antes do agachamento com barra.",
+  "alternativas": [
+    "agachamento-livre",
+    "agachamento-barra"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

@@ -130,6 +130,10 @@ export const MUSCULOS: Record<Musculo, { nome: string; lateral: Regiao[]; fronta
   biceps: { nome: 'Bíceps', lateral: [R('braco', 0.25, 0.88, 'ant')], frontal: [R('braco', 0.3, 0.88, 'centro')] },
   triceps: { nome: 'Tríceps', lateral: [R('braco', 0.25, 0.88, 'post')], frontal: [] },
   antebraco: { nome: 'Antebraço', lateral: [R('antebraco', 0.08, 0.7, 'centro')], frontal: [R('antebraco', 0.08, 0.7, 'centro')] },
+  // Só nos vídeos 3D: o boneco desenhado não tem estas regiões.
+  adutores: { nome: 'Adutores', lateral: [], frontal: [R('coxa', 0.05, 0.6, 'centro')] },
+  abdutores: { nome: 'Abdutores', lateral: [R('coxa', -0.05, 0.3, 'centro')], frontal: [R('coxa', -0.05, 0.3, 'externo')] },
+  pescoco: { nome: 'Pescoço', lateral: [], frontal: [] },
 }
 
 /** Ponto e normal do tronco na posição s. A normal aponta para a frente (lateral) ou para a esquerda da pessoa (frontal). */

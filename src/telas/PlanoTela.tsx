@@ -11,7 +11,7 @@ export function AvisoNovoPlano() {
   if (!aviso) return null
   return (
     <section className="aviso" role="status">
-      <p>As regras de montagem do treino foram atualizadas, então refizemos o seu plano com as mesmas respostas. Seu histórico continua salvo.</p>
+      <p>{typeof aviso === 'string' ? aviso : 'As regras de montagem do treino foram atualizadas, então refizemos o seu plano com as mesmas respostas. Seu histórico continua salvo.'}</p>
       <button type="button" className="botao-texto-pequeno" onClick={() => remover('avisoNovoPlano')}>Entendi</button>
     </section>
   )

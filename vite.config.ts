@@ -24,7 +24,8 @@ function serviceWorker(): Plugin {
         }
       }
       andar(saida)
-      const lista = arquivos.filter((a) => a !== 'sw.js').sort()
+      // Vídeos não entram: ficam guardados só os do treino e os dos exercícios abertos (ver sw-modelo.js).
+      const lista = arquivos.filter((a) => a !== 'sw.js' && !a.endsWith('.mp4')).sort()
       const hash = createHash('sha256')
       for (const a of lista) hash.update(a).update(readFileSync(join(saida, a)))
       const versao = hash.digest('hex').slice(0, 12)

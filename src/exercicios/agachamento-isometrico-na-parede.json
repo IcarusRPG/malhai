@@ -1,0 +1,39 @@
+{
+  "id": "agachamento-isometrico-na-parede",
+  "nome": "Agachamento isométrico na parede",
+  "modalidade": "calistenia",
+  "grupo": "inferior",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [],
+  "musculosPrincipais": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "core"
+  ],
+  "medida": "segundos",
+  "passos": [
+    "Encoste as costas numa parede lisa.",
+    "Dê dois passos à frente com os pés na largura do quadril.",
+    "Deslize as costas pela parede até os joelhos ficarem dobrados, perto de 90 graus.",
+    "Deixe os joelhos em cima dos tornozelos.",
+    "Fique parado, respirando normalmente, pelo tempo combinado.",
+    "Para sair, suba deslizando as costas pela parede."
+  ],
+  "errosComuns": [
+    "Deixar os joelhos passarem muito à frente dos pés.",
+    "Prender a respiração.",
+    "Apoiar as mãos nas coxas."
+  ],
+  "dica": "Se estiver difícil, fique um pouco mais alto. Desça mais conforme ganhar força.",
+  "alternativas": [
+    "agachamento-livre",
+    "agachamento-goblet-com-halter"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

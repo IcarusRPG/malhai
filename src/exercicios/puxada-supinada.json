@@ -1,0 +1,40 @@
+{
+  "id": "puxada-supinada",
+  "nome": "Puxada supinada",
+  "modalidade": "musculacao",
+  "grupo": "puxar",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "polia"
+  ],
+  "musculosPrincipais": [
+    "dorsais",
+    "biceps"
+  ],
+  "musculosSecundarios": [
+    "ombros"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Ajuste o apoio das coxas e escolha um peso leve.",
+    "Segure a barra com as palmas viradas para você, na largura dos ombros.",
+    "Sente com os braços esticados para cima.",
+    "Solte o ar e puxe a barra até a parte de cima do peito.",
+    "Puxe o ar e volte devagar até esticar os braços."
+  ],
+  "errosComuns": [
+    "Jogar o tronco para trás.",
+    "Puxar com os punhos dobrados.",
+    "Voltar rápido."
+  ],
+  "dica": "Esta pegada usa mais o bíceps que a puxada comum.",
+  "alternativas": [
+    "puxada-polia",
+    "puxada-na-maquina"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

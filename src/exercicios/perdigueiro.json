@@ -1,0 +1,41 @@
+{
+  "id": "perdigueiro",
+  "nome": "Perdigueiro",
+  "modalidade": "calistenia",
+  "grupo": "core",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [],
+  "musculosPrincipais": [
+    "gluteos",
+    "core"
+  ],
+  "musculosSecundarios": [
+    "lombar",
+    "ombros"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Fique de quatro, com as mãos embaixo dos ombros e os joelhos embaixo do quadril.",
+    "Firme o abdômen e deixe as costas retas.",
+    "Estique um braço à frente e a perna do lado oposto para trás, ao mesmo tempo.",
+    "Pare quando braço e perna ficarem na linha do tronco.",
+    "Segure um instante, sem girar o quadril.",
+    "Volte devagar e troque os lados."
+  ],
+  "errosComuns": [
+    "Arquear as costas.",
+    "Levantar a perna acima da linha do quadril.",
+    "Girar o tronco para o lado."
+  ],
+  "dica": "Imagine um copo de água nas suas costas. Ele não pode cair.",
+  "unilateral": true,
+  "alternativas": [
+    "prancha",
+    "super-homem"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

@@ -1,0 +1,38 @@
+{
+  "id": "encolhimento-com-halteres",
+  "nome": "Encolhimento com halteres",
+  "modalidade": "musculacao",
+  "grupo": "puxar",
+  "nivel": "iniciante",
+  "vista": "frontal",
+  "equipamento": [
+    "halteres"
+  ],
+  "musculosPrincipais": [
+    "trapezio"
+  ],
+  "musculosSecundarios": [
+    "antebraco"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Fique em pé com um halter em cada mão, ao lado do corpo.",
+    "Braços esticados e abdômen firme.",
+    "Solte o ar e suba os ombros em direção às orelhas.",
+    "Segure um instante lá em cima.",
+    "Puxe o ar e desça os ombros devagar."
+  ],
+  "errosComuns": [
+    "Girar os ombros em círculo.",
+    "Dobrar os cotovelos.",
+    "Projetar a cabeça para a frente."
+  ],
+  "dica": "O movimento é curto. Só para cima e para baixo.",
+  "alternativas": [
+    "remada-curvada-com-halteres"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

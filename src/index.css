@@ -378,3 +378,20 @@ details.dia .lista-itens { margin: 8px 0; }
 }
 .campo textarea:focus { border-color: var(--destaque); outline: none; }
 .botao[aria-pressed='true'] { border-color: var(--destaque); color: var(--destaque); background: #2a1e10; }
+
+/* Rodada 2: vídeo 3D, favoritos, atividades e progresso do catálogo */
+.miniatura-foto { object-fit: cover; border-radius: 12px; background: var(--cartao, #191B20); }
+.midia { display: grid; gap: 8px; }
+.midia-video, .midia-parada img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 14px; background: #191B20; display: block; }
+.midia-parada { position: relative; padding: 0; border: 0; background: none; cursor: pointer; }
+.midia-play { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; }
+.midia-play svg { width: 56px; height: 56px; padding: 14px; border-radius: 50%; background: rgba(0, 0, 0, .55); }
+.favorito { justify-self: start; margin-top: 4px; }
+.estrela { color: var(--destaque, #FF9A1F); }
+.lista-simples { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.lista-simples li { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.tabela-rolagem { overflow-x: auto; }
+.tabela-progresso { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.tabela-progresso th, .tabela-progresso td { text-align: left; padding: 6px 4px; border-bottom: 1px solid rgba(255, 255, 255, .08); vertical-align: top; }
+.tabela-progresso .falta { color: #ff8a7d; }
+.grupo-equip-mais { margin-top: 4px; }

@@ -1,0 +1,42 @@
+{
+  "id": "supino-inclinado-com-barra",
+  "nome": "Supino inclinado com barra",
+  "modalidade": "musculacao",
+  "grupo": "empurrar",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "barra",
+    "banco"
+  ],
+  "musculosPrincipais": [
+    "peitoral",
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "triceps"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Ajuste o encosto do banco inclinado, perto de 30 graus, e coloque um peso leve.",
+    "Deite com os olhos embaixo da barra e os pés firmes no chão.",
+    "Segure a barra um pouco além da largura dos ombros.",
+    "Tire a barra do suporte com os braços esticados.",
+    "Puxe o ar e desça a barra até a parte de cima do peito.",
+    "Solte o ar e empurre de volta até esticar os braços."
+  ],
+  "errosComuns": [
+    "Descer a barra no pescoço.",
+    "Tirar o quadril do banco.",
+    "Treinar pesado sem ajuda."
+  ],
+  "dica": "Com carga, peça para alguém ficar atrás do banco.",
+  "alternativas": [
+    "supino-inclinado-com-halteres",
+    "supino-reto"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

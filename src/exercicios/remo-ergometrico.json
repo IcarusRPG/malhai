@@ -1,0 +1,43 @@
+{
+  "id": "remo-ergometrico",
+  "nome": "Remo ergométrico",
+  "modalidade": "cardio",
+  "grupo": "cardio",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "remo"
+  ],
+  "musculosPrincipais": [
+    "dorsais",
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "biceps",
+    "core"
+  ],
+  "medida": "segundos",
+  "passos": [
+    "Sente e prenda os pés nas sapatilhas.",
+    "Segure a alça com os braços esticados e os joelhos dobrados.",
+    "Empurre com as pernas primeiro.",
+    "Depois incline um pouco o tronco para trás e puxe a alça até a barriga.",
+    "Volte na ordem contrária: braços, tronco e por último as pernas."
+  ],
+  "errosComuns": [
+    "Puxar com os braços antes de empurrar com as pernas.",
+    "Curvar as costas.",
+    "Ir rápido demais na volta."
+  ],
+  "dica": "A força vem mais das pernas que dos braços.",
+  "impacto": "baixo",
+  "alternativas": [
+    "corrida-esteira",
+    "bicicleta-reclinada"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

@@ -1,0 +1,44 @@
+{
+  "id": "afundo-com-halteres",
+  "nome": "Afundo com halteres",
+  "modalidade": "musculacao",
+  "grupo": "inferior",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "halteres"
+  ],
+  "musculosPrincipais": [
+    "quadriceps",
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posterior-coxa",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Segure um halter em cada mão, com os braços soltos ao lado do corpo.",
+    "Dê um passo longo à frente.",
+    "Mantenha o tronco em pé e o abdômen firme.",
+    "Puxe o ar e desça até os dois joelhos ficarem dobrados, perto de 90 graus.",
+    "O joelho de trás chega perto do chão, sem bater.",
+    "Solte o ar e suba empurrando o chão com o pé da frente.",
+    "Faça as repetições de um lado e troque a perna."
+  ],
+  "errosComuns": [
+    "Dar um passo curto demais, que joga o joelho muito à frente.",
+    "Inclinar o tronco para a frente.",
+    "Deixar o joelho da frente cair para dentro."
+  ],
+  "dica": "Se perder o equilíbrio, faça primeiro sem peso, como no afundo comum.",
+  "unilateral": true,
+  "alternativas": [
+    "afundo",
+    "agachamento-bulgaro-com-halteres"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

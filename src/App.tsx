@@ -1,8 +1,10 @@
 // Escolhe a tela pela rota.
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
+import { avisarVideos, videosParaGuardar } from './app/videosOffline'
 import { migrarPlano } from './app/migracao'
 import { useRota } from './app/rota'
 import { useDado } from './app/useDado'
+import { Atividade } from './telas/Atividade'
 import { BoasVindas } from './telas/BoasVindas'
 import { Biblioteca } from './telas/Biblioteca'
 import { Bloqueio } from './telas/Bloqueio'
@@ -15,6 +17,7 @@ import { PlanoTela } from './telas/PlanoTela'
 import { Resumo } from './telas/Resumo'
 import { Semana } from './telas/Semana'
 import { Revisao } from './telas/Revisao'
+import { Progresso } from './telas/Progresso'
 import { TesteBoneco } from './telas/TesteBoneco'
 import { VERSAO_REGRAS } from './treino/config'
 import { Redirecionar } from './ui/componentes'
@@ -29,6 +32,12 @@ export default function App() {
   useEffect(() => {
     if (antigo) migrarPlano()
   }, [antigo])
+  // Vídeos guardados offline: só os do treino e os dos exercícios abertos.
+  const abertos = useDado('abertos')
+  const videos = useMemo(() => videosParaGuardar(plano, abertos ?? []).join('|'), [plano, abertos])
+  useEffect(() => {
+    if (import.meta.env.PROD) avisarVideos(videos ? videos.split('|') : [])
+  }, [videos])
   if (antigo) return null
 
   switch (tela) {
@@ -47,6 +56,8 @@ export default function App() {
     case 'perfil': return <PerfilTela />
     case 'boneco': return <TesteBoneco />
     case 'revisao': return <Revisao />
+    case 'atividade': return <Atividade />
+    case 'progresso': return <Progresso />
     default: return <Redirecionar para="" />
   }
 }

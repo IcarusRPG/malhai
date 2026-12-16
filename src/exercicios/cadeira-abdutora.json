@@ -1,0 +1,38 @@
+{
+  "id": "cadeira-abdutora",
+  "nome": "Cadeira abdutora",
+  "modalidade": "musculacao",
+  "grupo": "inferior",
+  "nivel": "iniciante",
+  "vista": "frontal",
+  "equipamento": [
+    "maquina"
+  ],
+  "musculosPrincipais": [
+    "abdutores",
+    "gluteos"
+  ],
+  "musculosSecundarios": [],
+  "medida": "repeticoes",
+  "passos": [
+    "Sente com as costas apoiadas e as pernas juntas.",
+    "Apoie a parte de fora dos joelhos nas almofadas.",
+    "Segure as alças do banco.",
+    "Solte o ar e abra as pernas até onde for confortável.",
+    "Segure um instante.",
+    "Puxe o ar e volte devagar, sem bater o peso."
+  ],
+  "errosComuns": [
+    "Inclinar o tronco à frente para ajudar.",
+    "Voltar rápido.",
+    "Abrir mais do que o confortável."
+  ],
+  "dica": "Movimento curto e controlado vale mais que carga alta.",
+  "alternativas": [
+    "elevacao-quadril"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

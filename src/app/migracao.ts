@@ -1,6 +1,6 @@
 // Quando as regras de treino mudam, o plano salvo é refeito com o mesmo perfil, sem travar o app.
 import { gravar, ler, remover } from '../dados/armazenamento'
-import { EXERCICIOS } from '../exercicios'
+import { CATALOGO_REGRAS } from '../exercicios'
 import { VERSAO_REGRAS } from '../treino/config'
 import { montarPlano, triar } from '../treino/regras'
 import type { Perfil, Saude } from '../treino/tipos'
@@ -15,7 +15,7 @@ export function migrarPlano(hoje = new Date()): boolean {
   try {
     if (!perfil) throw new Error('sem perfil')
     perfil.equipamentos ??= []
-    gravar('plano', montarPlano(perfil, EXERCICIOS, hoje))
+    gravar('plano', montarPlano(perfil, CATALOGO_REGRAS, hoje))
     gravar('avisoNovoPlano', true)
   } catch {
     // Sem perfil válido não dá para refazer: volta para o começo, com o histórico preservado.

@@ -1,0 +1,41 @@
+{
+  "id": "rosca-concentrada",
+  "nome": "Rosca concentrada",
+  "modalidade": "musculacao",
+  "grupo": "bracos",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "halteres"
+  ],
+  "musculosPrincipais": [
+    "biceps"
+  ],
+  "musculosSecundarios": [
+    "antebraco"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Sente na ponta de um banco com as pernas afastadas.",
+    "Segure um halter e apoie a parte de trás do braço na parte de dentro da coxa.",
+    "Deixe o braço esticado, com a palma virada para a frente.",
+    "Solte o ar e suba o halter dobrando o cotovelo.",
+    "Puxe o ar e desça devagar.",
+    "Termine um lado e troque."
+  ],
+  "errosComuns": [
+    "Mexer o braço que está apoiado.",
+    "Jogar o tronco para trás.",
+    "Descer rápido."
+  ],
+  "dica": "Olhe o bíceps trabalhando. Ajuda a manter o controle.",
+  "unilateral": true,
+  "alternativas": [
+    "rosca-direta-com-halteres",
+    "rosca-martelo-com-halteres"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

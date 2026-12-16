@@ -3,7 +3,7 @@
 export type Objetivo = 'perder-gordura' | 'ganhar-massa' | 'definir' | 'forca' | 'condicionamento' | 'saude'
 export type Nivel = 'iniciante' | 'intermediario' | 'avancado'
 export type Local = 'academia' | 'casa' | 'ar-livre'
-export type EquipamentoDisponivel = 'barra' | 'banco' | 'halteres' | 'esteira' | 'polia'
+export type EquipamentoDisponivel = import('../catalogo').IdEquipamento
 export type LocalCardio = 'esteira' | 'parque' | 'bicicleta' | 'natacao' | 'corda'
 
 /** Respostas da triagem de saúde. Só existem enquanto o formulário está aberto: nunca são salvas. */
@@ -80,6 +80,8 @@ export interface DiaTreino {
   /** Dias leves: o que fazer. */
   atividade?: string
   minutosEstimados: number
+  /** Iniciante com 45 minutos ou mais: caminhada leve opcional no fim, em minutos. Não conta no tempo estimado. */
+  caminhadaOpcional?: number
 }
 
 export interface Plano {
@@ -158,4 +160,13 @@ export interface Revisao {
   cref: string
   exercicios: Record<string, { parecer?: 'aprovado' | 'ajuste'; comentario: string }>
   limites: Record<string, string>
+}
+
+/** Atividade registrada à mão: corrida, natação, yoga e outras. */
+export interface RegistroAtividade {
+  atividadeId: string
+  /** AAAA-MM-DD */
+  data: string
+  minutos: number
+  km?: number
 }

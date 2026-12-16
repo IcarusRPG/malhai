@@ -1,0 +1,41 @@
+{
+  "id": "remada-sentada-na-maquina",
+  "nome": "Remada sentada na máquina",
+  "modalidade": "musculacao",
+  "grupo": "puxar",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "maquina"
+  ],
+  "musculosPrincipais": [
+    "dorsais"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "trapezio"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Ajuste o banco para as alças ficarem na altura do meio do peito.",
+    "Sente com o peito encostado no apoio.",
+    "Segure as alças com os braços esticados.",
+    "Solte o ar e puxe as alças levando os cotovelos para trás.",
+    "Junte as escápulas no final.",
+    "Puxe o ar e volte devagar."
+  ],
+  "errosComuns": [
+    "Tirar o peito do apoio.",
+    "Encolher os ombros.",
+    "Voltar rápido."
+  ],
+  "dica": "Feche as escápulas como se segurasse um lápis entre elas.",
+  "alternativas": [
+    "remada-sentada-na-polia-com-triangulo",
+    "remada-unilateral-halter"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

@@ -1,0 +1,40 @@
+{
+  "id": "mergulho-no-banco",
+  "nome": "Mergulho no banco",
+  "modalidade": "calistenia",
+  "grupo": "bracos",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "banco"
+  ],
+  "musculosPrincipais": [
+    "triceps"
+  ],
+  "musculosSecundarios": [
+    "ombros",
+    "peitoral"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Sente na borda de um banco firme e apoie as mãos ao lado do quadril, dedos para a frente.",
+    "Leve o quadril para a frente, saindo do banco.",
+    "Dobre os joelhos com os pés no chão.",
+    "Puxe o ar e desça dobrando os cotovelos para trás, até perto de 90 graus.",
+    "Solte o ar e empurre o banco até esticar os braços."
+  ],
+  "errosComuns": [
+    "Descer demais e forçar o ombro.",
+    "Abrir os cotovelos para os lados.",
+    "Afastar muito o quadril do banco."
+  ],
+  "dica": "Pernas dobradas deixam mais fácil. Esticadas, mais difícil.",
+  "alternativas": [
+    "triceps-na-polia-com-corda",
+    "flexao-joelhos"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

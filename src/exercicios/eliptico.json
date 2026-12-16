@@ -1,0 +1,42 @@
+{
+  "id": "eliptico",
+  "nome": "Elíptico",
+  "modalidade": "cardio",
+  "grupo": "cardio",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "maquina"
+  ],
+  "musculosPrincipais": [
+    "quadriceps",
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "ombros",
+    "panturrilha"
+  ],
+  "medida": "segundos",
+  "passos": [
+    "Suba nos pedais segurando as alças paradas.",
+    "Comece a pedalar devagar, para a frente.",
+    "Depois de uns minutos, segure as alças que se mexem.",
+    "Empurre e puxe as alças junto com as pernas.",
+    "Mantenha um ritmo em que ainda dá para conversar."
+  ],
+  "errosComuns": [
+    "Apoiar o peso do corpo nas alças.",
+    "Ficar na ponta dos pés.",
+    "Curvar as costas."
+  ],
+  "dica": "O elíptico tem pouco impacto. Bom para dias de joelho sensível.",
+  "impacto": "baixo",
+  "alternativas": [
+    "corrida-esteira",
+    "bicicleta-reclinada"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

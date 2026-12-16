@@ -1,0 +1,38 @@
+{
+  "id": "elevacao-lateral-com-halteres",
+  "nome": "Elevação lateral com halteres",
+  "modalidade": "musculacao",
+  "grupo": "empurrar",
+  "nivel": "iniciante",
+  "vista": "frontal",
+  "equipamento": [
+    "halteres"
+  ],
+  "musculosPrincipais": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "trapezio"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Fique em pé com um halter leve em cada mão, ao lado do corpo.",
+    "Dobre um pouco os cotovelos e mantenha assim.",
+    "Firme o abdômen e não balance o tronco.",
+    "Solte o ar e suba os braços para os lados até a altura dos ombros.",
+    "Puxe o ar e desça devagar."
+  ],
+  "errosComuns": [
+    "Usar o balanço do corpo para subir.",
+    "Subir os braços acima dos ombros.",
+    "Encolher os ombros perto das orelhas."
+  ],
+  "dica": "Use pouco peso. Este exercício pede controle, não carga.",
+  "alternativas": [
+    "desenvolvimento-halteres"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

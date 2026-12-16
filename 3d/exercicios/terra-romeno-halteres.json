@@ -1,0 +1,107 @@
+{
+  "id": "terra-romeno-halteres",
+  "duracao": 3.6,
+  "modo": "ida-e-volta",
+  "principais": [
+    "posterior-coxa",
+    "gluteos"
+  ],
+  "secundarios": [
+    "lombar",
+    "antebraco"
+  ],
+  "camera": {
+    "pos": [
+      -2.4,
+      -0.9,
+      1.25
+    ],
+    "alvo": [
+      0,
+      -0.05,
+      0.8
+    ],
+    "lente": 42
+  },
+  "equipamento": [
+    {
+      "tipo": "halteres"
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0,
+        0
+      ],
+      "bacia": 0,
+      "tronco": 0,
+      "pe_l": [
+        0.12,
+        0.0,
+        0.071
+      ],
+      "pe_r": [
+        -0.12,
+        0.0,
+        0.071
+      ],
+      "joelho_l": [
+        0.15,
+        -1.0,
+        0.5
+      ],
+      "joelho_r": [
+        -0.15,
+        -1.0,
+        0.5
+      ],
+      "cotovelo_l": [
+        0.4,
+        0.6,
+        1.0
+      ],
+      "cotovelo_r": [
+        -0.4,
+        0.6,
+        1.0
+      ],
+      "halter_l": [
+        0.19,
+        -0.1,
+        0.8
+      ],
+      "halter_r": [
+        -0.19,
+        -0.1,
+        0.8
+      ],
+      "pega_l": 0,
+      "pega_r": 0,
+      "sentido_l": 1,
+      "sentido_r": -1
+    },
+    {
+      "raiz": [
+        0,
+        0.12,
+        -0.04
+      ],
+      "bacia": 58,
+      "tronco": 4,
+      "pescoco": -10,
+      "cabeca": -12,
+      "halter_l": [
+        0.19,
+        -0.27,
+        0.56
+      ],
+      "halter_r": [
+        -0.19,
+        -0.27,
+        0.56
+      ]
+    }
+  ]
+}

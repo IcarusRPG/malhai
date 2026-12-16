@@ -1,0 +1,38 @@
+{
+  "id": "panturrilha-sentado-na-maquina",
+  "nome": "Panturrilha sentado na máquina",
+  "modalidade": "musculacao",
+  "grupo": "inferior",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "maquina"
+  ],
+  "musculosPrincipais": [
+    "panturrilha"
+  ],
+  "musculosSecundarios": [],
+  "medida": "repeticoes",
+  "passos": [
+    "Sente e ajuste a almofada para ficar firme em cima das coxas, perto dos joelhos.",
+    "Apoie a frente dos pés no degrau, com os calcanhares para fora.",
+    "Destrave a máquina.",
+    "Solte o ar e suba os calcanhares o mais alto que der.",
+    "Puxe o ar e desça devagar, deixando o calcanhar passar um pouco da borda.",
+    "No fim, trave a máquina antes de sair."
+  ],
+  "errosComuns": [
+    "Quicar embaixo.",
+    "Empurrar com as mãos.",
+    "Usar só metade do movimento."
+  ],
+  "dica": "Sentado, o trabalho vai mais para a parte de baixo da panturrilha.",
+  "alternativas": [
+    "panturrilha-em-pe-na-maquina",
+    "panturrilha-em-pe"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

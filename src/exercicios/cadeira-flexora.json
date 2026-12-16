@@ -1,0 +1,39 @@
+{
+  "id": "cadeira-flexora",
+  "nome": "Cadeira flexora",
+  "modalidade": "musculacao",
+  "grupo": "inferior",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "maquina"
+  ],
+  "musculosPrincipais": [
+    "posterior-coxa"
+  ],
+  "musculosSecundarios": [
+    "panturrilha"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Ajuste o encosto para o joelho ficar alinhado com o eixo da máquina.",
+    "Apoie o rolo de baixo atrás das pernas, acima do calcanhar.",
+    "Desça o apoio de cima até prender as coxas.",
+    "Solte o ar e dobre os joelhos, levando o rolo para baixo e para trás.",
+    "Puxe o ar e volte devagar."
+  ],
+  "errosComuns": [
+    "Tirar o quadril do banco.",
+    "Voltar rápido, deixando o peso bater.",
+    "Prender as coxas frouxo demais."
+  ],
+  "dica": "Controle a volta. É nela que muita gente perde o exercício.",
+  "alternativas": [
+    "mesa-flexora",
+    "terra-romeno-halteres"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

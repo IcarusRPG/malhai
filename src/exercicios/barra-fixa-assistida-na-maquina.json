@@ -1,0 +1,40 @@
+{
+  "id": "barra-fixa-assistida-na-maquina",
+  "nome": "Barra fixa assistida na máquina",
+  "modalidade": "musculacao",
+  "grupo": "puxar",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "maquina"
+  ],
+  "musculosPrincipais": [
+    "dorsais"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "antebraco"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Escolha o peso de ajuda. Quanto maior, mais fácil.",
+    "Suba na máquina e apoie os joelhos na plataforma.",
+    "Segure as alças de cima com as palmas para a frente.",
+    "Solte o ar e puxe o corpo até o queixo passar das alças.",
+    "Puxe o ar e desça devagar até esticar os braços."
+  ],
+  "errosComuns": [
+    "Usar ajuda demais por muito tempo.",
+    "Descer pela metade.",
+    "Encolher os ombros."
+  ],
+  "dica": "Diminua a ajuda aos poucos, até fazer a barra fixa sem máquina.",
+  "alternativas": [
+    "barra-fixa",
+    "puxada-polia"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

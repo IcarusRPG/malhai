@@ -1,0 +1,46 @@
+{
+  "id": "agachamento-bulgaro-com-halteres",
+  "nome": "Agachamento búlgaro com halteres",
+  "modalidade": "musculacao",
+  "grupo": "inferior",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "halteres",
+    "banco"
+  ],
+  "musculosPrincipais": [
+    "quadriceps",
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posterior-coxa",
+    "adutores",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Fique de costas para um banco, a um passo grande dele.",
+    "Apoie o peito do pé de trás em cima do banco.",
+    "Segure um halter em cada mão, com os braços soltos.",
+    "Puxe o ar e desça dobrando o joelho da frente, com o tronco em pé.",
+    "Desça até a coxa da frente ficar perto da linha do chão.",
+    "Solte o ar e suba empurrando o chão com o pé da frente.",
+    "Termine um lado e troque a perna."
+  ],
+  "errosComuns": [
+    "Ficar perto demais do banco.",
+    "Fazer força com a perna de trás.",
+    "Deixar o joelho da frente cair para dentro."
+  ],
+  "dica": "Acerte a distância do banco antes de pegar os halteres.",
+  "unilateral": true,
+  "alternativas": [
+    "afundo-com-halteres",
+    "afundo"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

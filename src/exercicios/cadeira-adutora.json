@@ -1,0 +1,36 @@
+{
+  "id": "cadeira-adutora",
+  "nome": "Cadeira adutora",
+  "modalidade": "musculacao",
+  "grupo": "inferior",
+  "nivel": "iniciante",
+  "vista": "frontal",
+  "equipamento": [
+    "maquina"
+  ],
+  "musculosPrincipais": [
+    "adutores"
+  ],
+  "musculosSecundarios": [],
+  "medida": "repeticoes",
+  "passos": [
+    "Ajuste a abertura inicial para uma posição confortável.",
+    "Sente com as costas apoiadas e a parte de dentro dos joelhos nas almofadas.",
+    "Segure as alças do banco.",
+    "Solte o ar e feche as pernas até as almofadas se aproximarem.",
+    "Puxe o ar e volte devagar."
+  ],
+  "errosComuns": [
+    "Começar com a abertura grande demais.",
+    "Fazer no tranco.",
+    "Tirar as costas do encosto."
+  ],
+  "dica": "Se sentir a virilha puxar no começo, diminua a abertura.",
+  "alternativas": [
+    "agachamento-goblet-com-halter"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

@@ -1,0 +1,38 @@
+{
+  "id": "puxada-para-o-rosto-na-polia",
+  "nome": "Puxada para o rosto na polia",
+  "modalidade": "musculacao",
+  "grupo": "puxar",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "polia"
+  ],
+  "musculosPrincipais": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "trapezio"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Prenda a corda na polia na altura do rosto.",
+    "Segure uma ponta em cada mão, palmas para baixo.",
+    "Dê um passo para trás até os braços ficarem esticados.",
+    "Solte o ar e puxe a corda em direção ao rosto, abrindo as mãos e levando os cotovelos para os lados.",
+    "Puxe o ar e volte devagar."
+  ],
+  "errosComuns": [
+    "Puxar com os cotovelos baixos.",
+    "Inclinar o tronco para trás.",
+    "Usar carga alta."
+  ],
+  "dica": "Ótimo para a postura. Faça leve e controlado.",
+  "alternativas": [
+    "crucifixo-invertido-com-halteres"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

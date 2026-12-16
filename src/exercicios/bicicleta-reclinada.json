@@ -1,0 +1,41 @@
+{
+  "id": "bicicleta-reclinada",
+  "nome": "Bicicleta reclinada",
+  "modalidade": "cardio",
+  "grupo": "cardio",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "bicicleta"
+  ],
+  "musculosPrincipais": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "panturrilha"
+  ],
+  "medida": "segundos",
+  "passos": [
+    "Ajuste o banco para a perna ficar quase esticada com o pedal embaixo.",
+    "Sente com as costas apoiadas.",
+    "Prenda os pés nos pedais.",
+    "Comece a pedalar devagar por uns minutos.",
+    "Aumente a carga ou o ritmo aos poucos, num esforço em que ainda dá para conversar."
+  ],
+  "errosComuns": [
+    "Banco perto demais, com o joelho muito dobrado.",
+    "Começar forte demais.",
+    "Pedalar com a ponta do pé."
+  ],
+  "dica": "O encosto deixa esta bicicleta boa para quem sente as costas.",
+  "impacto": "baixo",
+  "alternativas": [
+    "corrida-esteira",
+    "eliptico"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

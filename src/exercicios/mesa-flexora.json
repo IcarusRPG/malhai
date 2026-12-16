@@ -1,0 +1,40 @@
+{
+  "id": "mesa-flexora",
+  "nome": "Mesa flexora",
+  "modalidade": "musculacao",
+  "grupo": "inferior",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "maquina"
+  ],
+  "musculosPrincipais": [
+    "posterior-coxa"
+  ],
+  "musculosSecundarios": [
+    "panturrilha",
+    "gluteos"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Deite de barriga para baixo na máquina, com os joelhos logo além da borda do banco.",
+    "Apoie o rolo atrás das pernas, acima do calcanhar.",
+    "Segure as alças e deixe o quadril encostado no banco.",
+    "Solte o ar e dobre os joelhos, trazendo o rolo em direção ao glúteo.",
+    "Puxe o ar e desça devagar."
+  ],
+  "errosComuns": [
+    "Levantar o quadril do banco.",
+    "Fazer no balanço.",
+    "Esticar os joelhos de vez na descida."
+  ],
+  "dica": "Mantenha o quadril colado no banco o tempo todo.",
+  "alternativas": [
+    "cadeira-flexora",
+    "terra-romeno-halteres"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

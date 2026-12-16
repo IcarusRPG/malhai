@@ -3,20 +3,25 @@ import { useState } from 'react'
 import { navegar } from '../app/rota'
 import { useDado } from '../app/useDado'
 import { versoesSugeridas } from '../app/versoes'
-import { gravar, ler, registrarTreino } from '../dados/armazenamento'
+import { gravar, ler, registrarTreino, remover } from '../dados/armazenamento'
+import { CATALOGO_REGRAS } from '../exercicios'
+import { montarPlano } from '../treino/regras'
 import { NOMES_DIAS_CURTOS } from '../treino/config'
-import { diaDaSemana, forcaSeguida, inicioDaSemana, proximoDia, registrosDaSemana } from '../treino/semana'
+import { atividadesDaSemana, diaDaSemana, forcaSeguida, inicioDaSemana, proximoDia, registrosDaSemana } from '../treino/semana'
 import { novaSessao, registroLeve } from '../treino/sessao'
 import { Botao, Confirmar, Pagina, Redirecionar } from '../ui/componentes'
 import { IconeCheck } from '../ui/Icones'
 import { ConteudoDia, tituloDia } from '../ui/ItemExercicio'
 import { AvisoNovoPlano } from './PlanoTela'
+import { itemDoCatalogo } from '../catalogo'
+import type { RegistroAtividade } from '../treino/tipos'
 
 export function Semana() {
   const plano = useDado('plano')
   const perfil = useDado('perfil')
   const historico = useDado('historico') ?? []
   const sessao = useDado('sessao')
+  const atividades = useDado('atividades') ?? []
   const [confirmar, setConfirmar] = useState<number | null>(null)
   if (!plano || !perfil) return <Redirecionar para="" />
 
@@ -44,6 +49,7 @@ export function Semana() {
   return (
     <Pagina titulo={`Olá, ${perfil.nome.split(' ')[0]}`} nav="semana" rodape>
       <AvisoNovoPlano />
+      <PerguntaPolia />
       <section className="cartao">
         <h2>Esta semana</h2>
         <ol className="tira-semana" aria-label="Dias desta semana">
@@ -66,6 +72,7 @@ export function Semana() {
         <p className="texto-2">
           {feitos.size} de {plano.dias.length} dias feitos{semanaCompleta ? '. Semana completa, parabéns!' : '.'}
         </p>
+        <ResumoAtividades atividades={atividades} hoje={hoje} />
       </section>
 
       {sessao ? (
@@ -113,5 +120,50 @@ export function Semana() {
         aoFechar={() => setConfirmar(null)}
       />
     </Pagina>
+  )
+}
+
+/** Atividades fora do plano registradas nesta semana, e o link para registrar outra. */
+function ResumoAtividades({ atividades, hoje }: { atividades: RegistroAtividade[]; hoje: Date }) {
+  const { lista, minutos } = atividadesDaSemana(atividades, hoje)
+  const nomes = [...new Set(lista.map((a) => itemDoCatalogo(a.atividadeId)?.nome ?? a.atividadeId))]
+  return (
+    <p className="texto-2">
+      {lista.length > 0 && <>Outras atividades: {nomes.join(', ').toLowerCase()} ({minutos} min). </>}
+      <a href="#/atividade">Registrar atividade</a>
+    </p>
+  )
+}
+
+/**
+ * Perfis de academia feitos antes da polia existir no formulário: pergunta uma vez só.
+ * Se a pessoa disser que sim, a polia entra no perfil e o plano é refeito.
+ */
+export function precisaPerguntarPolia(perfil: { local: string; equipamentos: string[] } | null, perguntas: Record<string, string> | null) {
+  return !!perfil && perfil.local === 'academia' && !perfil.equipamentos.includes('polia') && !perguntas?.polia
+}
+
+function PerguntaPolia() {
+  const perfil = useDado('perfil')
+  const perguntas = useDado('perguntas')
+  const sessao = useDado('sessao')
+  if (!perfil || sessao || !precisaPerguntarPolia(perfil, perguntas)) return null
+  const responder = (tem: boolean) => {
+    gravar('perguntas', { ...(perguntas ?? {}), polia: tem ? 'sim' : 'nao' })
+    if (!tem) return
+    const novo = { ...perfil, equipamentos: [...perfil.equipamentos, 'polia' as const] }
+    gravar('perfil', novo)
+    remover('sessao')
+    gravar('plano', montarPlano(novo, CATALOGO_REGRAS))
+    gravar('avisoNovoPlano', 'Pronto: incluímos a polia e refizemos o seu plano. Seu histórico continua salvo.')
+  }
+  return (
+    <section className="cartao aviso" aria-live="polite">
+      <p>Sua academia tem polia? Assim o treino fica mais variado.</p>
+      <div className="linha-2">
+        <Botao onClick={() => responder(true)}>Tem polia</Botao>
+        <Botao variante="secundario" onClick={() => responder(false)}>Não tem</Botao>
+      </div>
+    </section>
   )
 }

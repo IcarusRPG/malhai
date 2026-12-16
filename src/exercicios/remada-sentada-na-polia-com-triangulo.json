@@ -1,0 +1,41 @@
+{
+  "id": "remada-sentada-na-polia-com-triangulo",
+  "nome": "Remada sentada na polia com triângulo",
+  "modalidade": "musculacao",
+  "grupo": "puxar",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "polia"
+  ],
+  "musculosPrincipais": [
+    "dorsais"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "trapezio",
+    "lombar"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Prenda o triângulo na polia baixa e sente com os pés na plataforma.",
+    "Dobre um pouco os joelhos e segure o triângulo com os braços esticados.",
+    "Deixe o tronco em pé e as costas retas.",
+    "Solte o ar e puxe o triângulo até a barriga, levando os cotovelos para trás.",
+    "Puxe o ar e volte devagar, sem curvar as costas."
+  ],
+  "errosComuns": [
+    "Balançar o tronco para a frente e para trás.",
+    "Arredondar as costas na volta.",
+    "Puxar até o peito."
+  ],
+  "dica": "O tronco fica parado. Só os braços e as escápulas se mexem.",
+  "alternativas": [
+    "remada-sentada-na-maquina",
+    "remada-curvada"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

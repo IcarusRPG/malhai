@@ -1,0 +1,43 @@
+{
+  "id": "leg-press-45",
+  "nome": "Leg press 45°",
+  "modalidade": "musculacao",
+  "grupo": "inferior",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "maquina"
+  ],
+  "musculosPrincipais": [
+    "quadriceps",
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posterior-coxa",
+    "adutores"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Sente na máquina com as costas e o quadril bem apoiados.",
+    "Apoie os pés na plataforma, na largura do quadril.",
+    "Destrave a plataforma e segure as alças laterais.",
+    "Puxe o ar e desça dobrando os joelhos, sem tirar o quadril do encosto.",
+    "Desça até onde a lombar continua apoiada.",
+    "Solte o ar e empurre a plataforma, sem travar os joelhos no alto.",
+    "No fim, trave a plataforma antes de sair."
+  ],
+  "errosComuns": [
+    "Descer tanto que o quadril sai do encosto.",
+    "Travar os joelhos esticados no alto.",
+    "Deixar os joelhos caírem para dentro."
+  ],
+  "dica": "Pés mais altos na plataforma puxam mais glúteo. Mais baixos, mais quadríceps.",
+  "alternativas": [
+    "agachamento-barra",
+    "agachamento-goblet-com-halter"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

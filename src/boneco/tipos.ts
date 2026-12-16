@@ -104,10 +104,11 @@ export type Musculo =
   | 'quadriceps' | 'gluteos' | 'posterior-coxa' | 'panturrilha'
   | 'core' | 'lombar' | 'peitoral' | 'dorsais' | 'trapezio'
   | 'ombros' | 'biceps' | 'triceps' | 'antebraco'
+  | 'adutores' | 'abdutores' | 'pescoco'
 
 /** Grupo para montar o treino. "puxar" é só costas; bíceps fica em "bracos". */
 export type GrupoTreino = 'inferior' | 'empurrar' | 'puxar' | 'bracos' | 'core' | 'cardio'
-export type EquipamentoExercicio = 'barra' | 'banco' | 'halteres' | 'esteira' | 'polia'
+export type EquipamentoExercicio = import('../catalogo').IdEquipamento
 
 /** O que as regras de montagem precisam saber de um exercício (com ou sem animação). */
 export interface ExercicioBase {
@@ -139,6 +140,19 @@ export interface Exercicio extends ExercicioBase {
   dica: string
   revisado: boolean
   animacao: Animacao
+  /** Vídeo 3D e imagem parada. Quando existe, substitui o boneco desenhado. */
+  midia?: Midia
+}
+
+/** Vídeo 3D de um exercício. Os caminhos são relativos à pasta publicada. */
+export interface Midia {
+  video: string
+  imagem: string
+  alt: string
+  origem: string
+  licenca: string
+  /** Estrutura pronta para outros corpos (hoje só há o masculino). */
+  corpo?: 'masculino' | 'feminino'
 }
 
 /** Posição de cada junta em um instante. */

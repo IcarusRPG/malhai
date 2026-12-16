@@ -1,0 +1,37 @@
+{
+  "id": "triceps-na-polia-com-barra",
+  "nome": "Tríceps na polia com barra",
+  "modalidade": "musculacao",
+  "grupo": "bracos",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "polia"
+  ],
+  "musculosPrincipais": [
+    "triceps"
+  ],
+  "musculosSecundarios": [],
+  "medida": "repeticoes",
+  "passos": [
+    "Prenda a barra curta na polia alta e fique de frente para ela.",
+    "Segure com as palmas para baixo, na largura dos ombros.",
+    "Cole os cotovelos ao lado do corpo.",
+    "Solte o ar e empurre a barra para baixo até esticar os braços.",
+    "Puxe o ar e volte devagar até os antebraços ficarem perto da horizontal."
+  ],
+  "errosComuns": [
+    "Afastar os cotovelos do corpo.",
+    "Inclinar o tronco para empurrar.",
+    "Deixar a barra subir rápido."
+  ],
+  "dica": "Só os antebraços se mexem. Os cotovelos ficam parados.",
+  "alternativas": [
+    "triceps-na-polia-com-corda",
+    "mergulho-no-banco"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

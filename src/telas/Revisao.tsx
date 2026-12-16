@@ -2,7 +2,7 @@
 // Tudo fica neste aparelho até o profissional baixar o arquivo com o resultado.
 import { useState } from 'react'
 import { useDado } from '../app/useDado'
-import { BonecoAnimado } from '../boneco/Boneco'
+import { AnimacaoExercicio } from '../ui/Midia'
 import { MUSCULOS } from '../boneco/desenho'
 import { gravar, remover } from '../dados/armazenamento'
 import { EXERCICIOS } from '../exercicios'
@@ -83,7 +83,7 @@ export function Revisao() {
       <p className="texto-2 pequeno" aria-live="polite">Exercício {indice + 1} de {EXERCICIOS.length}. {comParecer} com parecer.</p>
       <section className="cartao" aria-label={ex.nome}>
         <h3 className="instrucoes-nome">{ex.nome}</h3>
-        <BonecoAnimado key={ex.id} exercicio={ex} destacar />
+        <AnimacaoExercicio key={ex.id} exercicio={ex} destacar />
         <dl className="legenda">
           <div><dt><span className="ponto" aria-hidden="true" />Principais</dt><dd>{ex.musculosPrincipais.map((m) => MUSCULOS[m].nome).join(', ')}</dd></div>
           {ex.musculosSecundarios.length > 0 && (

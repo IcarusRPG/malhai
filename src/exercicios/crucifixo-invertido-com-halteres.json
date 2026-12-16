@@ -1,0 +1,38 @@
+{
+  "id": "crucifixo-invertido-com-halteres",
+  "nome": "Crucifixo invertido com halteres",
+  "modalidade": "musculacao",
+  "grupo": "puxar",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "halteres"
+  ],
+  "musculosPrincipais": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "trapezio"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Segure um halter leve em cada mão.",
+    "Dobre um pouco os joelhos e incline o tronco à frente, com as costas retas.",
+    "Deixe os braços pendurados, palmas viradas uma para a outra, cotovelos um pouco dobrados.",
+    "Solte o ar e abra os braços para os lados até a altura dos ombros.",
+    "Puxe o ar e desça devagar."
+  ],
+  "errosComuns": [
+    "Levantar o tronco para ajudar.",
+    "Usar halteres pesados.",
+    "Encolher os ombros."
+  ],
+  "dica": "Use bem menos peso do que imagina.",
+  "alternativas": [
+    "puxada-para-o-rosto-na-polia"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

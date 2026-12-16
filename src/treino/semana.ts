@@ -1,5 +1,5 @@
 // Contas da semana: o que já foi feito, qual é o treino de hoje e o aviso de força em dias seguidos.
-import type { Plano, RegistroTreino } from './tipos'
+import type { Plano, RegistroAtividade, RegistroTreino } from './tipos'
 
 const DIA_MS = 86400000
 
@@ -64,4 +64,25 @@ export function forcaSeguida(plano: Plano, historico: RegistroTreino[], diaIndic
     if (!outro || outro.tipo !== 'forca') return true
     return outro.foco === dia.foco || outro.foco === 'corpo-inteiro' || dia.foco === 'corpo-inteiro'
   })
+}
+
+/** Data local AAAA-MM-DD. */
+export const dataLocal = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+
+/** Atividades registradas (corrida, yoga…) na semana da data, com o total de minutos. */
+export function atividadesDaSemana(atividades: RegistroAtividade[], hoje: Date) {
+  const ini = dataLocal(inicioDaSemana(hoje))
+  const fim = dataLocal(new Date(inicioDaSemana(hoje).getTime() + 7 * DIA_MS + 3600000))
+  const lista = atividades.filter((a) => a.data >= ini && a.data < fim)
+  return { lista, minutos: lista.reduce((s, a) => s + a.minutos, 0), km: lista.reduce((s, a) => s + (a.km ?? 0), 0) }
+}
+
+/** Confere um registro de atividade digitado. Devolve a mensagem de erro ou vazio. */
+export function erroAtividade(a: Partial<RegistroAtividade>, hoje: Date): string {
+  if (!a.atividadeId) return 'Escolha a atividade.'
+  if (!a.data || a.data > dataLocal(hoje)) return 'Escolha uma data até hoje.'
+  if (!a.minutos || !(a.minutos >= 1) || a.minutos > 600) return 'Informe a duração em minutos, de 1 a 600.'
+  if (a.km !== undefined && (!(a.km > 0) || a.km > 300)) return 'Informe a distância em km, de 0,1 a 300, ou deixe em branco.'
+  return ''
 }

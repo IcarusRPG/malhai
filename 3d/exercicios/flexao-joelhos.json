@@ -1,0 +1,133 @@
+{
+  "id": "flexao-joelhos",
+  "duracao": 3.0,
+  "modo": "ida-e-volta",
+  "principais": [
+    "peitoral",
+    "triceps"
+  ],
+  "secundarios": [
+    "ombros",
+    "core"
+  ],
+  "camera": {
+    "pos": [
+      -2.1,
+      -1.9,
+      0.95
+    ],
+    "alvo": [
+      0,
+      -0.7,
+      0.3
+    ],
+    "lente": 36
+  },
+  "equipamento": [
+    {
+      "tipo": "tapete",
+      "pos": [
+        0,
+        -0.6
+      ],
+      "comprimento": 1.6
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [
+        0,
+        0,
+        -0.2
+      ],
+      "raiz_giro": [
+        56.2,
+        0,
+        0
+      ],
+      "pe_l": [
+        0.15,
+        -0.1,
+        0.3
+      ],
+      "pe_r": [
+        -0.15,
+        -0.1,
+        0.3
+      ],
+      "pe_l_giro": [
+        120,
+        0,
+        0
+      ],
+      "pe_r_giro": [
+        120,
+        0,
+        0
+      ],
+      "joelho_l": [
+        0.2,
+        -1.0,
+        -0.5
+      ],
+      "joelho_r": [
+        -0.2,
+        -1.0,
+        -0.5
+      ],
+      "cotovelo_l": [
+        0.75,
+        -0.8,
+        0.9
+      ],
+      "cotovelo_r": [
+        -0.75,
+        -0.8,
+        0.9
+      ],
+      "mao_l_livre": [
+        0.3,
+        -1.13,
+        0.045
+      ],
+      "mao_r_livre": [
+        -0.3,
+        -1.13,
+        0.045
+      ],
+      "mao_l_dedos": [
+        0,
+        -1,
+        0
+      ],
+      "mao_l_palma": [
+        0,
+        0,
+        -1
+      ],
+      "mao_r_dedos": [
+        0,
+        -1,
+        0
+      ],
+      "mao_r_palma": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "raiz": [
+        0,
+        0.069,
+        0.004
+      ],
+      "raiz_giro": [
+        80.7,
+        0,
+        0
+      ],
+      "pescoco": -6
+    }
+  ]
+}

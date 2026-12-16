@@ -1,0 +1,42 @@
+{
+  "id": "supino-inclinado-com-halteres",
+  "nome": "Supino inclinado com halteres",
+  "modalidade": "musculacao",
+  "grupo": "empurrar",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "halteres",
+    "banco"
+  ],
+  "musculosPrincipais": [
+    "peitoral",
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "triceps"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Ajuste o encosto do banco numa inclinação baixa, perto de 30 graus.",
+    "Sente com os halteres nas coxas e deite levando os halteres junto ao peito.",
+    "Pés firmes no chão e costas apoiadas.",
+    "Empurre os halteres para cima até os braços ficarem quase retos.",
+    "Puxe o ar e desça devagar até a altura do peito.",
+    "Solte o ar e empurre de volta."
+  ],
+  "errosComuns": [
+    "Inclinar demais o encosto.",
+    "Arquear muito a lombar.",
+    "Bater um halter no outro."
+  ],
+  "dica": "Inclinação baixa trabalha mais o peito. Alta, mais o ombro.",
+  "alternativas": [
+    "supino-reto-com-halteres",
+    "supino-inclinado-com-barra"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

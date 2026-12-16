@@ -1,0 +1,42 @@
+{
+  "id": "remada-curvada-com-halteres",
+  "nome": "Remada curvada com halteres",
+  "modalidade": "musculacao",
+  "grupo": "puxar",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "halteres"
+  ],
+  "musculosPrincipais": [
+    "dorsais"
+  ],
+  "musculosSecundarios": [
+    "trapezio",
+    "biceps",
+    "lombar"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Segure um halter em cada mão e dobre um pouco os joelhos.",
+    "Leve o quadril para trás e incline o tronco à frente, com as costas retas.",
+    "Deixe os braços pendurados abaixo dos ombros, palmas viradas uma para a outra.",
+    "Firme o abdômen.",
+    "Solte o ar e puxe os halteres em direção ao quadril.",
+    "Puxe o ar e desça devagar até esticar os braços."
+  ],
+  "errosComuns": [
+    "Arredondar as costas.",
+    "Levantar o tronco a cada repetição.",
+    "Puxar com os ombros encolhidos."
+  ],
+  "dica": "Pense em levar os cotovelos para trás, não as mãos para cima.",
+  "alternativas": [
+    "remada-unilateral-halter",
+    "remada-curvada"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

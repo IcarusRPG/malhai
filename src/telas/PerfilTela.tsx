@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { navegar } from '../app/rota'
 import { useDado } from '../app/useDado'
 import { apagarTudo, gravar, PREFERENCIAS_PADRAO, remover } from '../dados/armazenamento'
-import { EXERCICIOS } from '../exercicios'
+import { CATALOGO_REGRAS } from '../exercicios'
 import { idadeEm, montarPlano, TEXTO_NIVEL, TEXTO_OBJETIVO } from '../treino/regras'
 import { Alternar, Botao, Confirmar, Pagina, Redirecionar } from '../ui/componentes'
 
@@ -21,7 +21,7 @@ export function PerfilTela() {
   }
   const refazer = () => {
     remover('sessao')
-    gravar('plano', montarPlano(perfil, EXERCICIOS))
+    gravar('plano', montarPlano(perfil, CATALOGO_REGRAS))
     setConfirmar(null)
     navegar('plano')
   }

@@ -1,0 +1,33 @@
+{
+  "id": "panturrilha-em-pe",
+  "nome": "Panturrilha em pé",
+  "modalidade": "calistenia",
+  "grupo": "inferior",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [],
+  "musculosPrincipais": [
+    "panturrilha"
+  ],
+  "musculosSecundarios": [],
+  "medida": "repeticoes",
+  "passos": [
+    "Fique em pé, com os pés na largura do quadril.",
+    "Se precisar, apoie a mão numa parede para o equilíbrio.",
+    "Firme o abdômen e deixe os joelhos esticados, sem travar.",
+    "Solte o ar e suba nas pontas dos pés, o mais alto que der.",
+    "Segure um instante lá em cima.",
+    "Puxe o ar e desça devagar até os calcanhares encostarem no chão."
+  ],
+  "errosComuns": [
+    "Fazer rápido, no balanço.",
+    "Dobrar os joelhos para subir.",
+    "Deixar o peso ir para os dedos mindinhos."
+  ],
+  "dica": "Para ficar mais difícil, faça num degrau, deixando o calcanhar descer além da borda.",
+  "alternativas": [],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

@@ -1,0 +1,39 @@
+{
+  "id": "rosca-direta-com-halteres",
+  "nome": "Rosca direta com halteres",
+  "modalidade": "musculacao",
+  "grupo": "bracos",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "halteres"
+  ],
+  "musculosPrincipais": [
+    "biceps"
+  ],
+  "musculosSecundarios": [
+    "antebraco"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Fique em pé com um halter em cada mão, palmas viradas para a frente.",
+    "Deixe os cotovelos junto ao corpo.",
+    "Firme o abdômen e mantenha o tronco parado.",
+    "Solte o ar e suba os halteres dobrando os cotovelos.",
+    "Puxe o ar e desça devagar até esticar os braços."
+  ],
+  "errosComuns": [
+    "Levar os cotovelos para a frente.",
+    "Jogar o tronco para trás para subir.",
+    "Descer rápido demais."
+  ],
+  "dica": "Pode alternar os braços, um de cada vez, se ficar mais fácil de controlar.",
+  "alternativas": [
+    "rosca-direta",
+    "rosca-martelo-com-halteres"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

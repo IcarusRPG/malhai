@@ -3,3 +3,9 @@ dist
 *.local
 shots/
 coverage
+
+# Quadros e vídeos gerados pelo Blender (pesados; o que vai para o app fica em public/midia)
+3d/saida/
+3d/**/*.blend
+3d/**/*.blend1
+3d/__pycache__/

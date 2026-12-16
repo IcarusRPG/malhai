@@ -1,0 +1,35 @@
+{
+  "id": "abdominal-invertido",
+  "nome": "Abdominal invertido",
+  "modalidade": "calistenia",
+  "grupo": "core",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [],
+  "musculosPrincipais": [
+    "core"
+  ],
+  "musculosSecundarios": [],
+  "medida": "repeticoes",
+  "passos": [
+    "Deite de barriga para cima, com os braços ao lado do corpo e as palmas para baixo.",
+    "Suba as pernas com os joelhos dobrados em 90 graus.",
+    "Firme o abdômen e encoste a lombar no chão.",
+    "Solte o ar e traga os joelhos em direção ao peito, tirando o quadril um pouco do chão.",
+    "Puxe o ar e volte devagar até a posição inicial."
+  ],
+  "errosComuns": [
+    "Balançar as pernas para pegar impulso.",
+    "Empurrar o chão com força nas mãos.",
+    "Descer as pernas rápido demais."
+  ],
+  "dica": "Pense em enrolar o quadril, não em puxar as pernas.",
+  "alternativas": [
+    "abdominal-curto",
+    "inseto-morto"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

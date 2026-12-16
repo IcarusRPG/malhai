@@ -1,0 +1,42 @@
+{
+  "id": "balanco-com-kettlebell",
+  "nome": "Balanço com kettlebell",
+  "modalidade": "musculacao",
+  "grupo": "inferior",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "kettlebell"
+  ],
+  "musculosPrincipais": [
+    "gluteos",
+    "posterior-coxa"
+  ],
+  "musculosSecundarios": [
+    "core",
+    "lombar",
+    "ombros"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Fique com os pés um pouco além da largura do quadril e o kettlebell à frente.",
+    "Dobre o quadril para trás e segure a alça com as duas mãos.",
+    "Puxe o kettlebell para trás, entre as pernas, com as costas retas.",
+    "Empurre o quadril para a frente com força, levando o kettlebell até a altura do peito.",
+    "Deixe o kettlebell descer e repita, sem parar, no mesmo ritmo."
+  ],
+  "errosComuns": [
+    "Levantar o peso com os braços.",
+    "Agachar em vez de dobrar o quadril.",
+    "Arredondar as costas."
+  ],
+  "dica": "A força vem do quadril. Os braços só seguram.",
+  "alternativas": [
+    "terra-romeno-halteres",
+    "elevacao-quadril"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}

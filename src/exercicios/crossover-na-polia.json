@@ -1,0 +1,39 @@
+{
+  "id": "crossover-na-polia",
+  "nome": "Crossover na polia",
+  "modalidade": "musculacao",
+  "grupo": "empurrar",
+  "nivel": "intermediario",
+  "vista": "frontal",
+  "equipamento": [
+    "polia"
+  ],
+  "musculosPrincipais": [
+    "peitoral"
+  ],
+  "musculosSecundarios": [
+    "ombros"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Ajuste as duas polias no alto e segure uma alça em cada mão.",
+    "Dê um passo à frente, entre as torres, com um pé à frente do outro.",
+    "Incline o tronco um pouco à frente e dobre um pouco os cotovelos.",
+    "Solte o ar e traga as mãos para baixo e para a frente, até se encontrarem na frente do quadril.",
+    "Puxe o ar e volte devagar, sem deixar os braços passarem da linha dos ombros."
+  ],
+  "errosComuns": [
+    "Esticar e dobrar os cotovelos durante o movimento.",
+    "Deixar os braços irem para trás demais.",
+    "Usar o peso do corpo para puxar."
+  ],
+  "dica": "Pense em abraçar uma árvore grande.",
+  "alternativas": [
+    "voador-na-maquina",
+    "supino-reto-com-halteres"
+  ],
+  "animacao": {
+    "poses": []
+  },
+  "revisado": false
+}
