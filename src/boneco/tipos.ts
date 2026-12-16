@@ -100,21 +100,36 @@ export type Musculo =
   | 'core' | 'lombar' | 'peitoral' | 'dorsais' | 'trapezio'
   | 'ombros' | 'biceps' | 'triceps' | 'antebraco'
 
-export interface Exercicio {
+/** Grupo para montar o treino. "puxar" é só costas; bíceps fica em "bracos". */
+export type GrupoTreino = 'inferior' | 'empurrar' | 'puxar' | 'bracos' | 'core' | 'cardio'
+export type EquipamentoExercicio = 'barra' | 'banco' | 'halteres' | 'esteira' | 'polia'
+
+/** O que as regras de montagem precisam saber de um exercício (com ou sem animação). */
+export interface ExercicioBase {
   id: string
   nome: string
   modalidade: 'musculacao' | 'calistenia' | 'cardio' | 'hiit'
-  /** Para montar o treino: pernas, empurrar, puxar, abdômen ou cardio. */
-  grupo: 'inferior' | 'empurrar' | 'puxar' | 'core' | 'cardio'
+  grupo: GrupoTreino
   nivel: 'iniciante' | 'intermediario' | 'avancado'
-  vista: Vista
-  equipamento: ('barra' | 'banco' | 'halteres' | 'esteira')[]
+  equipamento: EquipamentoExercicio[]
   musculosPrincipais: Musculo[]
   musculosSecundarios: Musculo[]
   medida: 'repeticoes' | 'segundos'
+  alternativas: string[]
+  /** Exercícios de cardio: "alto" tem saltos, "baixo" não tem. */
+  impacto?: 'alto' | 'baixo'
+  /** Versões do mesmo movimento, da mais fácil (ordem 1) à mais difícil. */
+  progressao?: { familia: string; ordem: number }
+  /** Feito um lado de cada vez. */
+  unilateral?: boolean
+  /** Cadastrado para as regras, mas ainda sem animação e instruções: não aparece para o usuário. */
+  semAnimacao?: boolean
+}
+
+export interface Exercicio extends ExercicioBase {
+  vista: Vista
   passos: string[]
   errosComuns: string[]
-  alternativas: string[]
   revisado: boolean
   animacao: Animacao
 }

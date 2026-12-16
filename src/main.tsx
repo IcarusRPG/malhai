@@ -5,6 +5,9 @@ import '@fontsource/rubik/latin-600.css'
 import '@fontsource/rubik/latin-700.css'
 import './index.css'
 import App from './App.tsx'
+import { migrarPlano } from './app/migracao'
+
+migrarPlano()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

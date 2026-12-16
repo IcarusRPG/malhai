@@ -5,7 +5,7 @@ import { BonecoAnimado } from '../boneco/Boneco'
 import { finalizarSessao } from '../app/acoes'
 import { avisar, prepararSom } from '../app/som'
 import { useAgora, useDado, useTelaAcesa } from '../app/useDado'
-import { gravar, PREFERENCIAS_PADRAO } from '../dados/armazenamento'
+import { gravar, ler, PREFERENCIAS_PADRAO } from '../dados/armazenamento'
 import { EXERCICIOS, porId } from '../exercicios'
 import type { BlocoHiit } from '../treino/tipos'
 import { Alternar, Botao, Contador, formatarTempo, Pagina, Redirecionar } from '../ui/componentes'
@@ -22,6 +22,20 @@ export function fasesDoHiit(c: BlocoHiit): Fase[] {
     if (r < c.rodadas && c.descanso > 0) { fases.push({ tipo: 'descanso', inicio: t, fim: t + c.descanso, rodada: r }); t += c.descanso }
   }
   return fases
+}
+
+/** Como fazer o polichinelo sem saltar, enquanto a versão animada não está na biblioteca. */
+const SEM_SALTO_TEXTO = 'Sem saltos: abra uma perna para o lado e depois a outra, levantando os braços, sempre com um pé no chão. Mesmo tempo de esforço, no seu ritmo.'
+
+function OpcaoSemSalto({ config, original, mudar }: { config: BlocoHiit; original: BlocoHiit; mudar: (p: Partial<BlocoHiit>) => void }) {
+  const ex = porId(config.exercicioId)
+  const alternativo = original.exercicioSemSalto && porId(original.exercicioSemSalto)
+  if (alternativo) {
+    const ligado = config.exercicioId === alternativo.id
+    return <Alternar rotulo="Versão sem saltos" ligado={ligado} aoMudar={(v) => mudar({ exercicioId: v ? alternativo.id : original.exercicioId })} />
+  }
+  if (ex?.impacto === 'baixo') return null
+  return <p className="texto-2 pequeno">{SEM_SALTO_TEXTO}</p>
 }
 
 const NOME_FASE: Record<Tipo, string> = { preparo: 'Prepare-se', esforco: 'Esforço', descanso: 'Descanso' }
@@ -69,6 +83,12 @@ function HiitTela({ inicial, doTreino }: { inicial: BlocoHiit; doTreino: boolean
   }, [decorrido, indice, acabou, rodando, fase])
 
   const ex = porId(config.exercicioId) ?? EXERCICIOS[0]
+  // No treino, o HIIT feito conta no histórico mesmo num dia leve sem séries.
+  useEffect(() => {
+    if (!acabou || !doTreino) return
+    const s = ler('sessao')
+    if (s && !s.hiitFeito) gravar('sessao', { ...s, hiitFeito: true })
+  }, [acabou, doTreino])
   const mudar = (p: Partial<BlocoHiit>) => setConfig((c) => ({ ...c, ...p }))
   const salvarPrefs = (p: Partial<typeof prefs>) => gravar('preferencias', { ...prefs, ...p })
 
@@ -116,7 +136,10 @@ function HiitTela({ inicial, doTreino }: { inicial: BlocoHiit; doTreino: boolean
       <section className="cartao">
         <BonecoAnimado key={ex.id} exercicio={ex} destacar={false} />
         {doTreino ? (
-          <p className="serie-nome">{ex.nome}</p>
+          <>
+            <p className="serie-nome">{ex.nome}</p>
+            <OpcaoSemSalto config={config} original={inicial} mudar={mudar} />
+          </>
         ) : (
           <label className="campo">
             <span className="campo-rotulo">Exercício</span>
@@ -127,6 +150,7 @@ function HiitTela({ inicial, doTreino }: { inicial: BlocoHiit; doTreino: boolean
             </select>
           </label>
         )}
+        {!doTreino && <OpcaoSemSalto config={config} original={config} mudar={mudar} />}
       </section>
       <section className="cartao grade-2">
         <Contador rotulo="Preparo (s)" valor={config.preparo} passo={5} min={0} max={60} aoMudar={(v) => mudar({ preparo: v })} />

@@ -335,3 +335,9 @@ details.dia .lista-itens { margin: 8px 0; }
 /* Página de teste: grade fixa de exercícios. */
 .lista-teste { grid-template-columns: repeat(3, 1fr); }
 .cartao-biblioteca .miniatura { background: var(--fundo); border-radius: 12px; }
+
+/* ---------- Dias de força e leves ---------- */
+.tira-tipo { font-size: 10px; min-height: 12px; color: var(--texto-2); }
+.tira-semana li.forca .tira-tipo { color: var(--destaque); font-weight: 600; }
+.linha-aquecimento { margin: 0 0 8px; }
+.aviso .botao-texto-pequeno { margin-top: 4px; }

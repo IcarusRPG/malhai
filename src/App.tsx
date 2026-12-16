@@ -1,4 +1,6 @@
 // Escolhe a tela pela rota.
+import { useEffect } from 'react'
+import { migrarPlano } from './app/migracao'
 import { useRota } from './app/rota'
 import { useDado } from './app/useDado'
 import { BoasVindas } from './telas/BoasVindas'
@@ -13,12 +15,20 @@ import { PlanoTela } from './telas/PlanoTela'
 import { Resumo } from './telas/Resumo'
 import { Semana } from './telas/Semana'
 import { TesteBoneco } from './telas/TesteBoneco'
+import { VERSAO_REGRAS } from './treino/config'
 import { Redirecionar } from './ui/componentes'
 
 export default function App() {
   const [tela, param] = useRota()
-  const temPlano = !!useDado('plano')
+  const plano = useDado('plano')
+  const temPlano = !!plano
   const bloqueio = useDado('bloqueio')
+  // Plano de uma versão antiga das regras (por exemplo, salvo por outra aba): refaz antes de mostrar.
+  const antigo = !!plano && plano.versao !== VERSAO_REGRAS
+  useEffect(() => {
+    if (antigo) migrarPlano()
+  }, [antigo])
+  if (antigo) return null
 
   switch (tela) {
     case undefined:

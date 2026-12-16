@@ -1,6 +1,6 @@
 // Único módulo que guarda dados. Hoje usa o localStorage do navegador; para trocar por
 // PocketBase, basta reimplementar estas funções mantendo a mesma interface.
-import type { Perfil, Plano, Preferencias, RegistroTreino, Sessao } from '../treino/tipos'
+import type { Perfil, Plano, Preferencias, Progressao, RegistroTreino, Sessao } from '../treino/tipos'
 
 const PREFIXO = 'malhai:v1:'
 
@@ -14,6 +14,10 @@ export interface Dados {
   sessao: Sessao
   historico: RegistroTreino[]
   preferencias: Preferencias
+  /** Como foi cada exercício com versões (fácil, adequado, difícil) e a versão para a próxima vez. */
+  progressao: Progressao
+  /** As regras mudaram e o plano foi refeito: mostra o aviso até a pessoa fechar. */
+  avisoNovoPlano: true
 }
 type Chave = keyof Dados
 
@@ -59,7 +63,7 @@ export function remover(chave: Chave) {
   avisar()
 }
 
-const CHAVES: Chave[] = ['rascunho', 'perfil', 'plano', 'bloqueio', 'sessao', 'historico', 'preferencias']
+const CHAVES: Chave[] = ['rascunho', 'perfil', 'plano', 'bloqueio', 'sessao', 'historico', 'preferencias', 'progressao', 'avisoNovoPlano']
 
 export function apagarTudo() {
   for (const c of CHAVES) armazem().removeItem(PREFIXO + c)

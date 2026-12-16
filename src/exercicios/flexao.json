@@ -3,7 +3,7 @@
   "nome": "Flexão de braço",
   "modalidade": "calistenia",
   "grupo": "empurrar",
-  "nivel": "iniciante",
+  "nivel": "intermediario",
   "vista": "lateral",
   "equipamento": [],
   "musculosPrincipais": [
@@ -15,6 +15,10 @@
     "core"
   ],
   "medida": "repeticoes",
+  "progressao": {
+    "familia": "flexao",
+    "ordem": 3
+  },
   "passos": [
     "Apoie as mãos no chão, um pouco mais abertas que os ombros.",
     "Estique as pernas e apoie as pontas dos pés.",

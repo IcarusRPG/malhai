@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'vitest'
 import { EXERCICIOS } from '../exercicios'
 import { montarPlano } from './regras'
-import { concluirSerie, novaSessao, registroDe, sessaoTerminou, trocarExercicio } from './sessao'
-import { proximoDia } from './semana'
+import { concluirSerie, novaSessao, registroDe, registroLeve, sessaoTemAlgo, sessaoTerminou, trocarExercicio } from './sessao'
+import { forcaSeguida, proximoDia } from './semana'
 import type { Perfil } from './tipos'
 
 const perfil: Perfil = {
   nome: 'Teste', nascimento: '1990-01-01', alturaCm: 175, pesoKg: 80, objetivo: 'ganhar-massa', nivel: 'intermediario',
-  local: 'academia', equipamentos: ['barra', 'banco', 'halteres', 'esteira'], diasPorSemana: 3, minutosPorTreino: 45,
+  local: 'academia', equipamentos: ['barra', 'banco', 'halteres', 'esteira', 'polia'], diasPorSemana: 3, minutosPorTreino: 45,
   cardioMinutosSemana: 0, cardioOnde: [],
   saude: { dorPeito: false, cardiaco: false, lesao: false, gravidez: false, outroMotivo: false },
 }
@@ -28,8 +28,10 @@ describe('sessão de treino', () => {
     expect(sessaoTerminou(s)).toBe(true)
     expect(s.descansoAte).toBeUndefined()
     expect(s.feitas).toHaveLength(total)
-    const r = registroDe(s, 'Treino A', t)
+    const r = registroDe(s, plano, t)
     expect(r.duracaoSeg).toBe(t / 1000)
+    expect(r.tipo).toBe('forca')
+    expect(r.nomeDia).toBe(plano.dias[0].nome)
   })
 
   test('a sessão sobrevive a salvar e ler de novo (recarregar a página)', () => {
@@ -48,12 +50,63 @@ describe('sessão de treino', () => {
     expect(t.itens.slice(1)).toEqual(s.itens.slice(1))
   })
 
-  test('o treino de hoje é o primeiro ainda não feito na semana', () => {
-    const hoje = new Date(2026, 11, 16)
-    expect(proximoDia(plano, [], hoje)).toEqual({ indice: 0, semanaCompleta: false })
-    const feito = { data: hoje.toISOString(), diaIndice: 0, nomeDia: 'Treino A', duracaoSeg: 100, feitas: [] }
-    expect(proximoDia(plano, [feito], hoje).indice).toBe(1)
-    const semanaPassada = { ...feito, data: new Date(2026, 11, 7).toISOString() }
-    expect(proximoDia(plano, [semanaPassada], hoje).indice).toBe(0)
+  test('o treino começa pelo aquecimento e aplica a versão sugerida', () => {
+    const s = novaSessao(plano, 0, 0, { [plano.dias[0].itens[0].exercicioId]: 'afundo' })
+    expect(s.aquecimento).toBe('pendente')
+    expect(s.itens[0].exercicioId).toBe('afundo')
+  })
+
+  test('HIIT sozinho conta no histórico', () => {
+    const s = novaSessao(plano, 0, 0)
+    expect(sessaoTemAlgo(s)).toBe(false)
+    expect(sessaoTemAlgo({ ...s, hiitFeito: true })).toBe(true)
+  })
+})
+
+describe('semana', () => {
+  // 16/12/2026 é uma quarta. Com 3 dias, o plano cai em segunda, quarta e sexta.
+  const quarta = new Date(2026, 11, 16, 10)
+  const registro = (diaIndice: number, data: Date) => ({ data: data.toISOString(), diaIndice, nomeDia: '', tipo: 'forca' as const, duracaoSeg: 100, feitas: [] })
+
+  test('os treinos caem em segunda, quarta e sexta', () => {
+    expect(plano.dias.map((d) => d.diaSemana)).toEqual([0, 2, 4])
+  })
+
+  test('o treino de hoje é o marcado para hoje; se já foi feito, o primeiro que falta', () => {
+    expect(proximoDia(plano, [], quarta)).toEqual({ indice: 1, ehHoje: true, semanaCompleta: false })
+    expect(proximoDia(plano, [registro(1, quarta)], quarta)).toEqual({ indice: 0, ehHoje: false, semanaCompleta: false })
+    const semanaPassada = registro(1, new Date(2026, 11, 9))
+    expect(proximoDia(plano, [semanaPassada], quarta).indice).toBe(1)
+    const tudo = [0, 1, 2].map((i) => registro(i, quarta))
+    expect(proximoDia(plano, tudo, quarta).semanaCompleta).toBe(true)
+  })
+
+  test('em dia de descanso, sugere o próximo sem dizer que é hoje', () => {
+    const terca = new Date(2026, 11, 15, 10)
+    expect(proximoDia(plano, [registro(0, new Date(2026, 11, 14))], terca)).toEqual({ indice: 1, ehHoje: false, semanaCompleta: false })
+  })
+
+  test('força em dias seguidos com os mesmos músculos gera aviso; dia leve não', () => {
+    const ontem = new Date(2026, 11, 15, 18)
+    expect(forcaSeguida(plano, [registro(0, ontem)], 1, quarta)).toBe(true)
+    expect(forcaSeguida(plano, [], 1, quarta)).toBe(false)
+    expect(forcaSeguida(plano, [{ ...registro(0, ontem), tipo: 'leve' }], 1, quarta)).toBe(false)
+    expect(forcaSeguida(plano, [registro(0, new Date(2026, 11, 14))], 1, quarta)).toBe(false)
+  })
+
+  test('superior depois de inferior não gera aviso', () => {
+    const dividido = montarPlano({ ...perfil, diasPorSemana: 4 }, EXERCICIOS, quarta)
+    const sup = dividido.dias.findIndex((d) => d.foco === 'superior')
+    const inf = dividido.dias.findIndex((d) => d.foco === 'inferior')
+    const ontem = new Date(2026, 11, 15, 18)
+    expect(forcaSeguida(dividido, [registro(inf, ontem)], sup, quarta)).toBe(false)
+    expect(forcaSeguida(dividido, [registro(sup, ontem)], sup, quarta)).toBe(true)
+  })
+
+  test('dia leve sem HIIT é só marcado como feito', () => {
+    const seis = montarPlano({ ...perfil, nivel: 'iniciante', diasPorSemana: 6 }, EXERCICIOS, quarta)
+    const leve = seis.dias.findIndex((d) => d.tipo === 'leve' && !d.hiit)
+    const r = registroLeve(seis, leve, quarta.getTime())
+    expect(r).toMatchObject({ tipo: 'leve', diaIndice: leve, feitas: [] })
   })
 })

@@ -1,15 +1,21 @@
 // Andamento do treino: funções puras, para testar e para salvar o estado a cada passo.
 import type { Plano, RegistroTreino, Sessao, SerieFeita } from './tipos'
 
-export function novaSessao(plano: Plano, diaIndice: number, agora: number): Sessao {
+/**
+ * Começa um treino. `versoes` troca um exercício pela versão sugerida depois do último treino
+ * (ex.: flexão com joelhos no lugar da flexão na parede).
+ */
+export function novaSessao(plano: Plano, diaIndice: number, agora: number, versoes: Record<string, string> = {}): Sessao {
+  const dia = plano.dias[diaIndice]
   return {
     diaIndice,
     iniciadaEm: agora,
-    itens: plano.dias[diaIndice].itens.map((i) => ({ ...i })),
+    itens: dia.itens.map((i) => ({ ...i, exercicioId: versoes[i.exercicioId] ?? i.exercicioId })),
     itemAtual: 0,
     serieAtual: 1,
     cargas: {},
     feitas: [],
+    aquecimento: (dia.aquecimento ?? 0) > 0 ? 'pendente' : 'feito',
   }
 }
 
@@ -37,12 +43,23 @@ export function trocarExercicio(s: Sessao, novoId: string): Sessao {
   return { ...s, itens }
 }
 
-export function registroDe(s: Sessao, nomeDia: string, agora: number): RegistroTreino {
+/** O treino conta no histórico se teve alguma série ou o HIIT. */
+export const sessaoTemAlgo = (s: Sessao) => s.feitas.length > 0 || !!s.hiitFeito
+
+export function registroDe(s: Sessao, plano: Plano, agora: number): RegistroTreino {
+  const dia = plano.dias[s.diaIndice]
   return {
     data: new Date(agora).toISOString(),
     diaIndice: s.diaIndice,
-    nomeDia,
+    nomeDia: dia?.nome ?? 'Treino',
+    tipo: dia?.tipo ?? 'forca',
+    ...(s.hiitFeito ? { hiit: true } : {}),
     duracaoSeg: Math.round((agora - s.iniciadaEm) / 1000),
     feitas: s.feitas,
   }
+}
+
+/** Dia leve sem HIIT: a pessoa só marca que fez. */
+export function registroLeve(plano: Plano, diaIndice: number, agora: number): RegistroTreino {
+  return { data: new Date(agora).toISOString(), diaIndice, nomeDia: plano.dias[diaIndice].nome, tipo: 'leve', duracaoSeg: 0, feitas: [] }
 }

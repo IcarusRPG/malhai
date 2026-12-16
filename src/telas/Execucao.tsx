@@ -8,7 +8,8 @@ import { avisar, prepararSom } from '../app/som'
 import { useAgora, useDado, useTelaAcesa } from '../app/useDado'
 import { gravar, ultimaCarga } from '../dados/armazenamento'
 import { EXERCICIOS, porId } from '../exercicios'
-import { alternativasPara, ORIENTACAO_CARGA } from '../treino/regras'
+import { AQUECIMENTO } from '../treino/config'
+import { alternativasPara, ORIENTACAO_CARGA, ORIENTACAO_PESO_DO_CORPO } from '../treino/regras'
 import { concluirSerie, sessaoTerminou, trocarExercicio } from '../treino/sessao'
 import type { Perfil, Plano, Sessao } from '../treino/tipos'
 import { Botao, Confirmar, Contador, Folha, formatarTempo, Pagina, Redirecionar } from '../ui/componentes'
@@ -37,6 +38,10 @@ function ExecucaoAtiva({ sessao, plano, perfil }: { sessao: Sessao; plano: Plano
       avisar('troca')
       salvar({ ...sessao, descansoAte: undefined })
     }
+    if (sessao.aquecimentoAte !== undefined && agora >= sessao.aquecimentoAte) {
+      avisar('fim')
+      salvar({ ...sessao, aquecimento: 'feito', aquecimentoAte: undefined })
+    }
     if (sessao.cronometroAte !== undefined && agora >= sessao.cronometroAte) {
       const item = sessao.itens[sessao.itemAtual]
       avisar('fim')
@@ -44,10 +49,11 @@ function ExecucaoAtiva({ sessao, plano, perfil }: { sessao: Sessao; plano: Plano
     }
   }, [agora, sessao])
 
+  const aquecendo = sessao.aquecimento === 'pendente'
   // Sem HIIT, o treino acaba na última série.
   useEffect(() => {
-    if (terminou && !dia.hiit) finalizarSessao()
-  }, [terminou, dia.hiit])
+    if (terminou && !aquecendo && !dia.hiit) finalizarSessao()
+  }, [terminou, aquecendo, dia.hiit])
 
   const cabecalho = (
     <button type="button" className="botao-texto-pequeno" onClick={() => setEncerrar(true)}>Encerrar</button>
@@ -63,17 +69,45 @@ function ExecucaoAtiva({ sessao, plano, perfil }: { sessao: Sessao; plano: Plano
     />
   )
 
+  if (aquecendo) {
+    const restante = sessao.aquecimentoAte !== undefined ? (sessao.aquecimentoAte - agora) / 1000 : (dia.aquecimento ?? 5) * 60
+    return (
+      <Pagina titulo={dia.nome} voltar="semana" acao={cabecalho} rodape>
+        <section className="cartao" aria-labelledby="titulo-aquecimento">
+          <h2 id="titulo-aquecimento">Aquecimento</h2>
+          <p className="texto-2">Movimentos leves, no seu ritmo, para preparar o corpo.</p>
+          <ol className="passos">{AQUECIMENTO.map((p) => <li key={p}>{p}</li>)}</ol>
+          <p className="relogio" role="timer" aria-live="off">{formatarTempo(restante)}</p>
+        </section>
+        <div className="pilha">
+          {sessao.aquecimentoAte === undefined ? (
+            <Botao grande className="botao-execucao" onClick={() => { prepararSom(); salvar({ ...sessao, aquecimentoAte: Date.now() + restante * 1000 }) }}>
+              Começar aquecimento
+            </Botao>
+          ) : (
+            <Botao grande className="botao-execucao" onClick={() => salvar({ ...sessao, aquecimento: 'feito', aquecimentoAte: undefined })}>
+              Terminei o aquecimento
+            </Botao>
+          )}
+          <Botao variante="secundario" onClick={() => salvar({ ...sessao, aquecimento: 'feito', aquecimentoAte: undefined })}>Pular aquecimento</Botao>
+        </div>
+        {confirmarEncerrar}
+      </Pagina>
+    )
+  }
+
   if (terminou) {
     if (!dia.hiit) return null
+    const soHiit = sessao.itens.length === 0
     return (
       <Pagina titulo={dia.nome} voltar="semana" acao={cabecalho} rodape>
         <section className="cartao destaque-conquista">
-          <p className="conquista-titulo">Séries concluídas!</p>
-          <p>Para fechar, falta o HIIT: {descreverHiit(dia.hiit)}.</p>
+          <p className="conquista-titulo">{soHiit ? 'Hora do HIIT' : 'Séries concluídas!'}</p>
+          <p>{soHiit ? 'Hoje o treino é só o HIIT' : 'Para fechar, falta o HIIT'}: {descreverHiit(dia.hiit)}.</p>
         </section>
         <div className="pilha">
           <Botao grande className="botao-execucao" onClick={() => { prepararSom(); navegar('hiit/treino') }}>Começar HIIT</Botao>
-          <Botao variante="secundario" onClick={finalizarSessao}>Terminar sem o HIIT</Botao>
+          <Botao variante="secundario" onClick={finalizarSessao}>{soHiit ? 'Hoje não vou fazer' : 'Terminar sem o HIIT'}</Botao>
         </div>
         {confirmarEncerrar}
       </Pagina>
@@ -118,7 +152,7 @@ function Descanso({ sessao, agora, salvar }: { sessao: Sessao; agora: number; sa
 function Serie({ sessao, agora, salvar, perfil }: { sessao: Sessao; agora: number; salvar: (s: Sessao) => void; perfil: Perfil }) {
   const item = sessao.itens[sessao.itemAtual]
   const ex = porId(item.exercicioId)!
-  const usaCarga = ex.equipamento.some((e) => e === 'barra' || e === 'halteres')
+  const usaCarga = ex.equipamento.some((e) => e === 'barra' || e === 'halteres' || e === 'polia')
   const anterior = ultimaCarga(ex.id)
   const [reps, setReps] = useState(item.repeticoes?.[1] ?? 0)
   const carga = sessao.cargas[ex.id] ?? anterior ?? 0
@@ -143,6 +177,7 @@ function Serie({ sessao, agora, salvar, perfil }: { sessao: Sessao; agora: numbe
         {item.repeticoes ? (
           <>
             <p className="texto-2">Meta: {item.repeticoes[0]} a {item.repeticoes[1]} repetições</p>
+            {item.pesoDoCorpo && <p className="texto-2 pequeno">{ORIENTACAO_PESO_DO_CORPO}</p>}
             <Contador rotulo="Repetições feitas" valor={reps} aoMudar={setReps} min={0} max={100} grande />
           </>
         ) : (

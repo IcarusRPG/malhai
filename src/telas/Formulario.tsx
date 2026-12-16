@@ -13,7 +13,7 @@ const TOTAL = 6
 const TITULOS = ['Você', 'Objetivo', 'Experiência', 'Local', 'Rotina', 'Saúde']
 
 const EQUIP_PADRAO: Record<Local, EquipamentoDisponivel[]> = {
-  academia: ['barra', 'banco', 'halteres', 'esteira'],
+  academia: ['barra', 'banco', 'halteres', 'esteira', 'polia'],
   casa: [],
   'ar-livre': [],
 }
@@ -218,6 +218,7 @@ function PassoLocal({ r, mudar }: PassoProps) {
             { valor: 'banco', rotulo: 'Banco' },
             { valor: 'halteres', rotulo: 'Halteres' },
             { valor: 'esteira', rotulo: 'Esteira' },
+            { valor: 'polia', rotulo: 'Polia (cabo)' },
           ]}
           valor={r.equipamentos ?? []}
           aoMudar={(v) => mudar({ equipamentos: v as EquipamentoDisponivel[] })}
