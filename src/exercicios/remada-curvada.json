@@ -2,6 +2,7 @@
   "id": "remada-curvada",
   "nome": "Remada curvada",
   "modalidade": "musculacao",
+  "grupo": "puxar",
   "nivel": "intermediario",
   "vista": "lateral",
   "equipamento": [

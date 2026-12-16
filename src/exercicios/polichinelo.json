@@ -2,11 +2,19 @@
   "id": "polichinelo",
   "nome": "Polichinelo",
   "modalidade": "cardio",
+  "grupo": "cardio",
   "nivel": "iniciante",
   "vista": "frontal",
   "equipamento": [],
-  "musculosPrincipais": ["panturrilha", "ombros"],
-  "musculosSecundarios": ["gluteos", "quadriceps", "core"],
+  "musculosPrincipais": [
+    "panturrilha",
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "quadriceps",
+    "core"
+  ],
   "medida": "repeticoes",
   "passos": [
     "Fique em pé, com os pés juntos e os braços ao lado do corpo.",
@@ -20,22 +28,80 @@
     "Deixar os joelhos irem para dentro ao abrir as pernas.",
     "Apoiar o pé inteiro com força, batendo o calcanhar."
   ],
-  "alternativas": ["corrida-esteira"],
+  "alternativas": [
+    "corrida-esteira"
+  ],
   "revisado": false,
   "animacao": {
     "modo": "ida-e-volta",
     "fixos": [],
     "poses": [
-      { "raiz": [150, 178.2], "angulos": {
-        "coxaE": 90, "coxaD": 90, "canelaE": 90, "canelaD": 90, "peE": 78, "peD": 102,
-        "bracoE": 85, "bracoD": 95, "antebracoE": 83, "antebracoD": 97, "maoE": 81, "maoD": 99 } },
-      { "raiz": [150, 168], "angulos": {
-        "coxaE": 82, "coxaD": 98, "canelaE": 83, "canelaD": 97, "peE": 82, "peD": 98,
-        "bracoE": -5, "bracoD": 185, "antebracoE": -9, "antebracoD": 189, "maoE": -12, "maoD": 192 } },
-      { "raiz": [150, 181.2], "angulos": {
-        "coxaE": 75, "coxaD": 105, "canelaE": 77, "canelaD": 103, "peE": 70, "peD": 110,
-        "bracoE": -95, "bracoD": 275, "antebracoE": -100, "antebracoD": 280, "maoE": -105, "maoD": 285 } }
+      {
+        "raiz": [
+          150,
+          178.2
+        ],
+        "angulos": {
+          "coxaE": 90,
+          "coxaD": 90,
+          "canelaE": 90,
+          "canelaD": 90,
+          "peE": 78,
+          "peD": 102,
+          "bracoE": 85,
+          "bracoD": 95,
+          "antebracoE": 83,
+          "antebracoD": 97,
+          "maoE": 81,
+          "maoD": 99
+        }
+      },
+      {
+        "raiz": [
+          150,
+          168
+        ],
+        "angulos": {
+          "coxaE": 82,
+          "coxaD": 98,
+          "canelaE": 83,
+          "canelaD": 97,
+          "peE": 82,
+          "peD": 98,
+          "bracoE": -5,
+          "bracoD": 185,
+          "antebracoE": -9,
+          "antebracoD": 189,
+          "maoE": -12,
+          "maoD": 192
+        }
+      },
+      {
+        "raiz": [
+          150,
+          181.2
+        ],
+        "angulos": {
+          "coxaE": 75,
+          "coxaD": 105,
+          "canelaE": 77,
+          "canelaD": 103,
+          "peE": 70,
+          "peD": 110,
+          "bracoE": -95,
+          "bracoD": 275,
+          "antebracoE": -100,
+          "antebracoD": 280,
+          "maoE": -105,
+          "maoD": 285
+        }
+      }
     ],
-    "tempos": { "pausaInicial": 0.05, "descida": 0.38, "pausa": 0.06, "subida": 0.38 }
+    "tempos": {
+      "pausaInicial": 0.05,
+      "descida": 0.38,
+      "pausa": 0.06,
+      "subida": 0.38
+    }
   }
 }

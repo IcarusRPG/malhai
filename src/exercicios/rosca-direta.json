@@ -2,6 +2,7 @@
   "id": "rosca-direta",
   "nome": "Rosca direta",
   "modalidade": "musculacao",
+  "grupo": "puxar",
   "nivel": "iniciante",
   "vista": "lateral",
   "equipamento": [

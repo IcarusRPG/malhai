@@ -1,0 +1,83 @@
+// Único módulo que guarda dados. Hoje usa o localStorage do navegador; para trocar por
+// PocketBase, basta reimplementar estas funções mantendo a mesma interface.
+import type { Perfil, Plano, Preferencias, RegistroTreino, Sessao } from '../treino/tipos'
+
+const PREFIXO = 'malhai:v1:'
+
+export interface Dados {
+  /** Respostas do formulário enquanto ele é preenchido. */
+  rascunho: Partial<Perfil> & { etapa?: number }
+  perfil: Perfil
+  plano: Plano
+  /** Motivo pelo qual o treino não foi montado (menor de idade ou saúde). */
+  bloqueio: 'menor' | 'saude'
+  sessao: Sessao
+  historico: RegistroTreino[]
+  preferencias: Preferencias
+}
+type Chave = keyof Dados
+
+const memoria = new Map<string, string>()
+function armazem(): Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> {
+  try {
+    if (typeof localStorage !== 'undefined') return localStorage
+  } catch {
+    // Navegação privada pode bloquear o acesso.
+  }
+  return {
+    getItem: (k) => memoria.get(k) ?? null,
+    setItem: (k, v) => void memoria.set(k, v),
+    removeItem: (k) => void memoria.delete(k),
+  }
+}
+
+const ouvintes = new Set<() => void>()
+const avisar = () => ouvintes.forEach((f) => f())
+
+export function ouvir(f: () => void) {
+  ouvintes.add(f)
+  return () => void ouvintes.delete(f)
+}
+
+export function ler<K extends Chave>(chave: K): Dados[K] | null {
+  const bruto = armazem().getItem(PREFIXO + chave)
+  if (!bruto) return null
+  try {
+    return JSON.parse(bruto) as Dados[K]
+  } catch {
+    return null
+  }
+}
+
+export function gravar<K extends Chave>(chave: K, valor: Dados[K]) {
+  armazem().setItem(PREFIXO + chave, JSON.stringify(valor))
+  avisar()
+}
+
+export function remover(chave: Chave) {
+  armazem().removeItem(PREFIXO + chave)
+  avisar()
+}
+
+const CHAVES: Chave[] = ['rascunho', 'perfil', 'plano', 'bloqueio', 'sessao', 'historico', 'preferencias']
+
+export function apagarTudo() {
+  for (const c of CHAVES) armazem().removeItem(PREFIXO + c)
+  avisar()
+}
+
+export const PREFERENCIAS_PADRAO: Preferencias = { som: true, vibracao: true }
+
+export function registrarTreino(r: RegistroTreino) {
+  gravar('historico', [...(ler('historico') ?? []), r])
+}
+
+/** Última carga registrada para um exercício, para mostrar na execução. */
+export function ultimaCarga(exercicioId: string): number | undefined {
+  const hist = ler('historico') ?? []
+  for (let i = hist.length - 1; i >= 0; i--) {
+    const series = hist[i].feitas.filter((f) => f.exercicioId === exercicioId && f.cargaKg !== undefined)
+    if (series.length) return series[series.length - 1].cargaKg
+  }
+  return undefined
+}

@@ -2,11 +2,21 @@
   "id": "agachamento-barra",
   "nome": "Agachamento com barra",
   "modalidade": "musculacao",
+  "grupo": "inferior",
   "nivel": "intermediario",
   "vista": "lateral",
-  "equipamento": ["barra"],
-  "musculosPrincipais": ["quadriceps", "gluteos"],
-  "musculosSecundarios": ["posterior-coxa", "core", "lombar"],
+  "equipamento": [
+    "barra"
+  ],
+  "musculosPrincipais": [
+    "quadriceps",
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posterior-coxa",
+    "core",
+    "lombar"
+  ],
   "medida": "repeticoes",
   "passos": [
     "Apoie a barra no alto das costas, logo abaixo da nuca, e segure firme com as duas mãos.",
@@ -21,19 +31,78 @@
     "Arredondar as costas na descida.",
     "Jogar o peso para a ponta dos pés."
   ],
-  "alternativas": ["afundo"],
+  "alternativas": [
+    "afundo"
+  ],
   "revisado": false,
   "animacao": {
     "modo": "ida-e-volta",
-    "fixos": ["pe-esquerdo", "pe-direito"],
-    "apoios": { "pe-esquerdo": [140, 275], "pe-direito": [140, 275] },
-    "equipamentos": [{ "tipo": "barra", "presoEm": "costas", "maosNoEquipamento": true }],
-    "dobra": { "cotoveloE": "tras-baixo", "cotoveloD": "tras-baixo" },
-    "poses": [
-      { "raiz": [146.7, 183.6], "angulos": { "tronco": -78, "torax": -80, "cabeca": -84, "mao": -60 } },
-      { "raiz": [131.1, 214], "angulos": { "tronco": -61, "torax": -63, "cabeca": -70 } },
-      { "raiz": [116.2, 241], "angulos": { "tronco": -43, "torax": -45, "cabeca": -55 } }
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
     ],
-    "tempos": { "pausaInicial": 0.3, "descida": 2.0, "pausa": 0.3, "subida": 1.2 }
+    "apoios": {
+      "pe-esquerdo": [
+        140,
+        275
+      ],
+      "pe-direito": [
+        140,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "barra",
+        "presoEm": "costas",
+        "maosNoEquipamento": true
+      }
+    ],
+    "dobra": {
+      "cotoveloE": "tras-baixo",
+      "cotoveloD": "tras-baixo"
+    },
+    "poses": [
+      {
+        "raiz": [
+          146.7,
+          183.6
+        ],
+        "angulos": {
+          "tronco": -78,
+          "torax": -80,
+          "cabeca": -84,
+          "mao": -60
+        }
+      },
+      {
+        "raiz": [
+          131.1,
+          214
+        ],
+        "angulos": {
+          "tronco": -61,
+          "torax": -63,
+          "cabeca": -70
+        }
+      },
+      {
+        "raiz": [
+          116.2,
+          241
+        ],
+        "angulos": {
+          "tronco": -43,
+          "torax": -45,
+          "cabeca": -55
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 2.0,
+      "pausa": 0.3,
+      "subida": 1.2
+    }
   }
 }

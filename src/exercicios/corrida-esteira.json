@@ -2,6 +2,7 @@
   "id": "corrida-esteira",
   "nome": "Corrida na esteira",
   "modalidade": "cardio",
+  "grupo": "cardio",
   "nivel": "iniciante",
   "vista": "lateral",
   "equipamento": [

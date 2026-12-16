@@ -2,6 +2,7 @@
   "id": "afundo",
   "nome": "Afundo",
   "modalidade": "musculacao",
+  "grupo": "inferior",
   "nivel": "iniciante",
   "vista": "lateral",
   "equipamento": [],

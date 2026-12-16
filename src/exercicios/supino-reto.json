@@ -2,6 +2,7 @@
   "id": "supino-reto",
   "nome": "Supino reto",
   "modalidade": "musculacao",
+  "grupo": "empurrar",
   "nivel": "intermediario",
   "vista": "lateral",
   "equipamento": [

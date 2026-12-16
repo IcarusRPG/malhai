@@ -2,11 +2,18 @@
   "id": "flexao",
   "nome": "Flexão de braço",
   "modalidade": "calistenia",
+  "grupo": "empurrar",
   "nivel": "iniciante",
   "vista": "lateral",
   "equipamento": [],
-  "musculosPrincipais": ["peitoral", "triceps"],
-  "musculosSecundarios": ["ombros", "core"],
+  "musculosPrincipais": [
+    "peitoral",
+    "triceps"
+  ],
+  "musculosSecundarios": [
+    "ombros",
+    "core"
+  ],
   "medida": "repeticoes",
   "passos": [
     "Apoie as mãos no chão, um pouco mais abertas que os ombros.",
@@ -21,17 +28,67 @@
     "Descer só a cabeça, sem levar o peito.",
     "Prender a respiração."
   ],
-  "alternativas": ["supino-reto"],
+  "alternativas": [
+    "supino-reto"
+  ],
   "revisado": false,
   "animacao": {
     "modo": "ida-e-volta",
     "raiz": "pontaPeD",
-    "fixos": ["mao-esquerda", "mao-direita", "ponta-pe-esquerdo", "ponta-pe-direito"],
-    "apoios": { "mao-esquerda": [190, 280.4], "mao-direita": [190, 280.4] },
-    "poses": [
-      { "raiz": [60, 280.5], "angulos": { "tronco": -16.95, "torax": -16.95, "cabeca": -14, "coxa": 163.05, "canela": 163.05, "pe": 65, "braco": 90, "antebraco": 90, "mao": 0 } },
-      { "raiz": [60, 280.5], "angulos": { "tronco": -3.15, "torax": -3.15, "cabeca": 0, "coxa": 176.85, "canela": 176.85, "pe": 78.8 } }
+    "fixos": [
+      "mao-esquerda",
+      "mao-direita",
+      "ponta-pe-esquerdo",
+      "ponta-pe-direito"
     ],
-    "tempos": { "pausaInicial": 0.3, "descida": 1.2, "pausa": 0.2, "subida": 1.0 }
+    "apoios": {
+      "mao-esquerda": [
+        190,
+        280.4
+      ],
+      "mao-direita": [
+        190,
+        280.4
+      ]
+    },
+    "poses": [
+      {
+        "raiz": [
+          60,
+          280.5
+        ],
+        "angulos": {
+          "tronco": -16.95,
+          "torax": -16.95,
+          "cabeca": -14,
+          "coxa": 163.05,
+          "canela": 163.05,
+          "pe": 65,
+          "braco": 90,
+          "antebraco": 90,
+          "mao": 0
+        }
+      },
+      {
+        "raiz": [
+          60,
+          280.5
+        ],
+        "angulos": {
+          "tronco": -3.15,
+          "torax": -3.15,
+          "cabeca": 0,
+          "coxa": 176.85,
+          "canela": 176.85,
+          "pe": 78.8
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.2,
+      "subida": 1.0
+    }
   }
 }

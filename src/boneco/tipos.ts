@@ -102,9 +102,11 @@ export interface Exercicio {
   id: string
   nome: string
   modalidade: 'musculacao' | 'calistenia' | 'cardio' | 'hiit'
+  /** Para montar o treino: pernas, empurrar, puxar, abdômen ou cardio. */
+  grupo: 'inferior' | 'empurrar' | 'puxar' | 'core' | 'cardio'
   nivel: 'iniciante' | 'intermediario' | 'avancado'
   vista: Vista
-  equipamento: string[]
+  equipamento: ('barra' | 'banco' | 'halteres' | 'esteira')[]
   musculosPrincipais: Musculo[]
   musculosSecundarios: Musculo[]
   medida: 'repeticoes' | 'segundos'

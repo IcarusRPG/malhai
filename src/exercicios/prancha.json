@@ -2,6 +2,7 @@
   "id": "prancha",
   "nome": "Prancha",
   "modalidade": "calistenia",
+  "grupo": "core",
   "nivel": "iniciante",
   "vista": "lateral",
   "equipamento": [],

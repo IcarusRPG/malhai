@@ -2,6 +2,7 @@
   "id": "desenvolvimento-halteres",
   "nome": "Desenvolvimento com halteres",
   "modalidade": "musculacao",
+  "grupo": "empurrar",
   "nivel": "iniciante",
   "vista": "frontal",
   "equipamento": [
