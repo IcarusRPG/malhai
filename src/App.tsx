@@ -1,7 +1,7 @@
 // Escolhe a tela pela rota.
 import { useEffect, useMemo } from 'react'
 import { avisarVideos, videosParaGuardar } from './app/videosOffline'
-import { migrarPlano } from './app/migracao'
+import { migrarPlano, planoDesatualizado } from './app/migracao'
 import { useRota } from './app/rota'
 import { useDado } from './app/useDado'
 import { Atividade } from './telas/Atividade'
@@ -10,6 +10,9 @@ import { Biblioteca } from './telas/Biblioteca'
 import { Bloqueio } from './telas/Bloqueio'
 import { DetalheExercicio } from './telas/DetalheExercicio'
 import { Execucao } from './telas/Execucao'
+import { DetalheTipo, Escolha, Tipos } from './telas/Escolha'
+import { Montador, MontadorInicio } from './telas/Montador'
+import { Treinos } from './telas/Treinos'
 import { Formulario } from './telas/Formulario'
 import { Hiit } from './telas/Hiit'
 import { PerfilTela } from './telas/PerfilTela'
@@ -19,7 +22,6 @@ import { Semana } from './telas/Semana'
 import { Revisao } from './telas/Revisao'
 import { Progresso } from './telas/Progresso'
 import { TesteBoneco } from './telas/TesteBoneco'
-import { VERSAO_REGRAS } from './treino/config'
 import { Redirecionar } from './ui/componentes'
 
 export default function App() {
@@ -27,8 +29,9 @@ export default function App() {
   const plano = useDado('plano')
   const temPlano = !!plano
   const bloqueio = useDado('bloqueio')
+  const temPerfil = !!useDado('perfil')
   // Plano de uma versão antiga das regras (por exemplo, salvo por outra aba): refaz antes de mostrar.
-  const antigo = !!plano && plano.versao !== VERSAO_REGRAS
+  const antigo = planoDesatualizado(plano)
   useEffect(() => {
     if (antigo) migrarPlano()
   }, [antigo])
@@ -44,6 +47,8 @@ export default function App() {
     case undefined:
       if (temPlano) return <Redirecionar para="semana" />
       if (bloqueio) return <Redirecionar para="bloqueio" />
+      // Respondeu o formulário mas ainda não escolheu como montar o treino.
+      if (temPerfil) return <Redirecionar para="escolha" />
       return <BoasVindas />
     case 'formulario': return <Formulario etapa={Number(param) || 1} />
     case 'bloqueio': return <Bloqueio />
@@ -58,6 +63,10 @@ export default function App() {
     case 'revisao': return <Revisao />
     case 'atividade': return <Atividade />
     case 'progresso': return <Progresso />
+    case 'escolha': return <Escolha />
+    case 'tipos': return param ? <DetalheTipo key={param} id={param} /> : <Tipos />
+    case 'montar': return param ? <Montador id={param} /> : <MontadorInicio />
+    case 'treinos': return <Treinos />
     default: return <Redirecionar para="" />
   }
 }

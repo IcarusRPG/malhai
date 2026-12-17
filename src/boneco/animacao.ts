@@ -14,7 +14,7 @@ function anguloPadrao(vista: Vista): Record<string, number> {
   const base: Record<string, number> = { tronco: -90, torax: -90, cabeca: -90 }
   for (const l of LADOS) {
     // Na vista frontal o lado direito da pessoa fica à esquerda da tela.
-    const fora = vista === 'frontal' ? (l === 'D' ? 1 : -1) : 0
+    const fora = vista !== 'lateral' ? (l === 'D' ? 1 : -1) : 0
     base[`braco${l}`] = 90 + 5 * fora
     base[`antebraco${l}`] = 90 + 3 * fora
     base[`mao${l}`] = 90 + 3 * fora
@@ -127,7 +127,7 @@ export function juntasDoFixo(f: PontoFixo): Junta[] {
 
 /** Onde o equipamento fica preso, no referencial do tórax (ao longo, para a frente). */
 function posicaoNasCostas(vista: Vista, p: Posicoes, torax: number): Vec {
-  if (vista === 'frontal') return soma(p.pescoco, local(torax, -4, 0))
+  if (vista !== 'lateral') return soma(p.pescoco, local(torax, -4, 0))
   return soma(p.pescoco, local(torax, -3, -12))
 }
 

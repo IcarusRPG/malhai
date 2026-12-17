@@ -11,7 +11,8 @@ import {
   AVISO_MAXIMO, medidasDo, NOME_MEDIDA, pontos, recordes, sessoesDoExercicio, UNIDADE, valorNaSessao,
   type Medida, type Periodo,
 } from '../treino/evolucao'
-import { Alternar, Pagina, Redirecionar } from '../ui/componentes'
+import { Alternar, Botao, Pagina, Redirecionar } from '../ui/componentes'
+import { IconeEstrela } from '../ui/Icones'
 import { Grafico } from '../ui/Grafico'
 import { Instrucoes } from '../ui/Instrucoes'
 
@@ -48,9 +49,9 @@ export function DetalheExercicio({ id }: { id: string }) {
         {ehTecnico(ex.catalogo) && <p className="aviso-revisao">{AVISO_TECNICO}</p>}
         <AnimacaoExercicio key={ex.id} exercicio={ex} destacar={destacar} />
         {!ex.midia && <Alternar rotulo="Destacar músculos" ligado={destacar} aoMudar={setDestacar} />}
-        <button type="button" className="botao-texto favorito" aria-pressed={favorito} onClick={() => alternarFavorito(ex.id)}>
-          {favorito ? '★ Nos favoritos' : '☆ Adicionar aos favoritos'}
-        </button>
+        <Botao variante="secundario" className="favorito" aria-pressed={favorito} onClick={() => alternarFavorito(ex.id)}>
+          <IconeEstrela cheia={favorito} /> {favorito ? 'Nos favoritos' : 'Adicionar aos favoritos'}
+        </Botao>
       </section>
       <div className="abas" role="tablist" aria-label="Sobre o exercício">
         {ABAS.map((a, i) => (
@@ -140,6 +141,7 @@ function Resumo({ ex }: { ex: Exercicio }) {
           )}
           {medida === 'maximo' && <p className="texto-2 pequeno">{AVISO_MAXIMO} Conta só séries de até 10 repetições.</p>}
           {halter && medidas.includes('peso') && <p className="texto-2 pequeno">Os pesos são de um halter.</p>}
+          {medida === 'ajuda' && <p className="texto-2 pequeno">Na máquina assistida, menos ajuda é evolução.</p>}
           <h2 className="espaco-topo">Recordes pessoais</h2>
           <ul className="lista-resumo">
             {recordes(sessoes, medidas).map((r) => (

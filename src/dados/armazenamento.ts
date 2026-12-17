@@ -1,6 +1,6 @@
 // Único módulo que guarda dados. Hoje usa o localStorage do navegador; para trocar por
 // PocketBase, basta reimplementar estas funções mantendo a mesma interface.
-import type { Perfil, Plano, Preferencias, Progressao, RegistroAtividade, RegistroTreino, Revisao, Sessao } from '../treino/tipos'
+import type { Perfil, Plano, Preferencias, Progressao, RegistroAtividade, RegistroTreino, Revisao, SerieFeita, Sessao } from '../treino/tipos'
 
 const PREFIXO = 'malhai:v1:'
 
@@ -28,6 +28,10 @@ export interface Dados {
   atividades: RegistroAtividade[]
   /** Perguntas que aparecem uma vez só e já foram respondidas. */
   perguntas: Record<string, string>
+  /** Treinos salvos (até 5). O ativo também fica em "plano". */
+  treinos: Plano[]
+  /** Última mudança no montador, para o botão Desfazer. */
+  desfazer: Plano
 }
 type Chave = keyof Dados
 
@@ -73,7 +77,7 @@ export function remover(chave: Chave) {
   avisar()
 }
 
-const CHAVES: Chave[] = ['rascunho', 'perfil', 'plano', 'bloqueio', 'sessao', 'historico', 'preferencias', 'progressao', 'avisoNovoPlano', 'revisao', 'favoritos', 'abertos', 'atividades', 'perguntas']
+const CHAVES: Chave[] = ['rascunho', 'perfil', 'plano', 'bloqueio', 'sessao', 'historico', 'preferencias', 'progressao', 'avisoNovoPlano', 'revisao', 'favoritos', 'abertos', 'atividades', 'perguntas', 'treinos', 'desfazer']
 
 export function apagarTudo() {
   for (const c of CHAVES) armazem().removeItem(PREFIXO + c)
@@ -90,6 +94,16 @@ export function registrarTreino(r: RegistroTreino) {
 export function ultimaCarga(exercicioId: string, esquerda = false): number | undefined {
   const hist = ler('historico') ?? []
   const campo = esquerda ? 'cargaKgEsquerda' : 'cargaKg'
+  for (let i = hist.length - 1; i >= 0; i--) {
+    const series = hist[i].feitas.filter((f) => f.exercicioId === exercicioId && f[campo] !== undefined)
+    if (series.length) return series[series.length - 1][campo]
+  }
+  return undefined
+}
+
+/** Último valor registrado de um campo da série (elástico ou peso de ajuda), para começar a próxima com ele. */
+export function ultimoValor<C extends 'elastico' | 'ajudaKg'>(exercicioId: string, campo: C): SerieFeita[C] | undefined {
+  const hist = ler('historico') ?? []
   for (let i = hist.length - 1; i >= 0; i--) {
     const series = hist[i].feitas.filter((f) => f.exercicioId === exercicioId && f[campo] !== undefined)
     if (series.length) return series[series.length - 1][campo]

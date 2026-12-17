@@ -88,5 +88,6 @@
       "subida": 1.2
     }
   },
-  "revisado": false
+  "revisado": false,
+  "escondido": "O boneco não sobe os ombros, então o movimento quase não aparece."
 }

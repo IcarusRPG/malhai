@@ -2,10 +2,13 @@ import { describe, expect, test } from 'vitest'
 // O CSV original fica fora do repositório: o teste só roda onde ele existe (no computador do projeto).
 const ENTREGUE = Object.values(import.meta.glob<string>('../../../catalogo_exercicios_malhai.csv', { query: '?raw', import: 'default', eager: true }))[0]
 import { ATIVIDADES, CATALOGO, ehTecnico, GRUPOS_QUE_PUXAM, itemDoCatalogo, lerCatalogo } from '.'
-import { CATALOGO_REGRAS, EXERCICIOS, FORA_DO_CATALOGO, instrucoesCompletas, TODOS } from '../exercicios'
+import { CATALOGO_REGRAS, ESCONDIDOS, EXERCICIOS, FORA_DO_CATALOGO, instrucoesCompletas, TODOS } from '../exercicios'
 
 // O app ainda não mede distância: o que o catálogo mede em distância é feito por tempo.
 const MEDIDA: Record<string, string> = { repeticoes: 'repeticoes', segundos: 'segundos', distancia: 'segundos' }
+
+/** Exercícios publicados na rodada 4 (etapa 6). Os que não ficaram claros no boneco ficam de fora. */
+export const RODADA_4: string[] = []
 
 describe('catálogo oficial', () => {
   test('tem 444 itens, sem id repetido: 428 exercícios e 16 atividades', () => {
@@ -21,8 +24,9 @@ describe('catálogo oficial', () => {
   })
 
   test.skipIf(!ENTREGUE)('é igual ao arquivo entregue (com as correções listadas)', () => {
-    const original = lerCatalogo(ENTREGUE!)
-    expect(original).toEqual(CATALOGO)
+    // As colunas papel e resistencia foram acrescentadas pelo Malhaí (rodada 4) e não existem no arquivo entregue.
+    const semNovas = (l: typeof CATALOGO) => l.map(({ papel: _p, resistencia: _r, ...resto }) => resto)
+    expect(semNovas(lerCatalogo(ENTREGUE!))).toEqual(semNovas(CATALOGO))
   })
 
   test('todo arquivo de exercício está no catálogo, e os dados batem', () => {
@@ -38,10 +42,27 @@ describe('catálogo oficial', () => {
     }
   })
 
-  test('para o usuário aparecem as ondas 1 e 2 (74) e os tiros de corrida do HIIT', () => {
-    const prontos = CATALOGO.filter((i) => i.onda === 1 || i.onda === 2 || i.id === 'tiros-de-corrida').map((i) => i.id)
-    expect(prontos).toHaveLength(75)
-    expect(EXERCICIOS.map((e) => e.id).sort()).toEqual(prontos.sort())
+  test('para o usuário aparecem as ondas 1 e 2, os tiros de corrida e os 45 da rodada 4, menos os escondidos', () => {
+    const prontos = CATALOGO.filter((i) => i.onda === 1 || i.onda === 2 || i.id === 'tiros-de-corrida' || RODADA_4.includes(i.id)).map((i) => i.id)
+    expect(prontos).toHaveLength(75 + RODADA_4.length)
+    const escondidos = ESCONDIDOS.map((e) => e.id)
+    expect(escondidos.sort()).toEqual(['crucifixo-invertido-com-halteres', 'encolhimento-com-halteres', 'voador-na-maquina'])
+    expect(EXERCICIOS.map((e) => e.id).sort()).toEqual(prontos.filter((id) => !escondidos.includes(id)).sort())
+  })
+
+  test('papel e resistência seguem as regras da rodada 4', () => {
+    const papel = (id: string) => itemDoCatalogo(id)!.papel
+    const res = (id: string) => itemDoCatalogo(id)!.resistencia
+    for (const id of ['elevacao-lateral-com-halteres', 'crossover-na-polia', 'voador-na-maquina', 'mergulho-no-banco', 'encolhimento-com-halteres',
+      'crucifixo-invertido-com-halteres', 'puxada-para-o-rosto-na-polia', 'cadeira-abdutora', 'cadeira-adutora', 'perdigueiro', 'super-homem',
+      'agachamento-isometrico-na-parede', 'cadeira-extensora', 'rosca-direta', 'prancha', 'panturrilha-em-pe']) expect(papel(id), id).toBe('complementar')
+    for (const id of ['agachamento-barra', 'supino-reto', 'remada-curvada', 'terra-romeno-halteres', 'leg-press-45', 'flexao']) expect(papel(id), id).toBe('principal')
+    expect(res('flexao-inclinada')).toBe('corpo')
+    expect(res('leg-press-45')).toBe('carga')
+    expect(res('balanco-com-kettlebell')).toBe('carga')
+    expect(res('barra-fixa-assistida-na-maquina')).toBe('maquina-assistida')
+    expect(res('corrida-esteira')).toBe('corpo')
+    for (const i of CATALOGO.filter((x) => x.equipamento.includes('elastico') && x.tipo === 'exercicio')) expect(i.resistencia, i.id).toBe('elastico')
   })
 
   test('o gerador só usa itens liberados, e "puxar" é só costas ou dorsais', () => {

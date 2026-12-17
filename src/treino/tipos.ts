@@ -39,7 +39,14 @@ export interface Perfil {
   cardioMinutosSemana: number
   cardioOnde: LocalCardio[]
   triagem: Triagem
+  /** Como a pessoa quer montar o treino. Perfis antigos não têm: contam como ajuda do Malhaí. */
+  modo?: 'malhai' | 'proprio'
+  /** Tipo de treino escolhido. Sem escolha, vale o recomendado. */
+  tipoTreino?: TipoTreino
 }
+
+/** Tipos de treino que o Malhaí explica e monta. */
+export type TipoTreino = 'corpo-inteiro' | 'corpo-inteiro-cardio' | 'superior-inferior' | 'abc' | 'ppl-ul' | 'abcde'
 
 export interface ItemTreino {
   exercicioId: string
@@ -52,6 +59,8 @@ export interface ItemTreino {
   descanso: number
   /** Exercício com o peso do corpo: faixa própria e orientação de parar com 2 sobrando. */
   pesoDoCorpo?: boolean
+  /** Conjugado (bi-set) com o próximo exercício: alterna os dois e descansa só no fim da rodada. */
+  conjugado?: boolean
 }
 
 export interface BlocoHiit {
@@ -64,10 +73,14 @@ export interface BlocoHiit {
   rodadas: number
 }
 
-export type TipoDia = 'forca' | 'leve'
-export type FocoDia = 'corpo-inteiro' | 'superior' | 'inferior' | 'leve'
+/** "leve" só existe em registros antigos: os dias sem força agora são de cardio. */
+export type TipoDia = 'forca' | 'cardio' | 'leve'
+export type FocoForca = 'corpo-inteiro' | 'superior' | 'inferior' | 'empurrar' | 'puxar' | 'pernas' | 'peito' | 'costas' | 'ombros' | 'bracos' | 'livre'
+export type FocoDia = FocoForca | 'cardio' | 'leve'
 
 export interface DiaTreino {
+  /** Identificador fixo do dia. O histórico aponta para ele, então reordenar ou apagar dias não bagunça o que já foi feito. */
+  id: string
   nome: string
   tipo: TipoDia
   foco: FocoDia
@@ -84,7 +97,18 @@ export interface DiaTreino {
   caminhadaOpcional?: number
 }
 
+/** Quem montou o treino. Só o do Malhaí é refeito sozinho quando as regras mudam. */
+export type OrigemPlano = 'malhai' | 'proprio' | 'personal'
+
 export interface Plano {
+  /** Identificador do treino salvo. Planos antigos não têm. */
+  id?: string
+  /** Nome que a pessoa dá ao treino (montador). */
+  nomeTreino?: string
+  /** Planos antigos não têm: contam como do Malhaí. */
+  origem?: OrigemPlano
+  /** Tipo de treino usado na montagem (planos do Malhaí e modelos). */
+  tipo?: TipoTreino
   /** Versão das regras que montaram o plano. */
   versao: number
   criadoEm: string
@@ -110,11 +134,18 @@ export interface SerieFeita {
   cargaKg?: number
   /** Um lado de cada vez: a carga do lado esquerdo. */
   cargaKgEsquerda?: number
+  /** Exercícios com elástico: a força do elástico. */
+  elastico?: 'leve' | 'medio' | 'forte'
+  /** Máquina assistida: o peso de ajuda, em kg. Menos ajuda é evolução. */
+  ajudaKg?: number
 }
 
 /** Treino em andamento, salvo a cada passo para continuar depois de recarregar. */
 export interface Sessao {
-  diaIndice: number
+  /** Dia do plano (id fixo). Sessões antigas só tinham diaIndice: são convertidas ao abrir o app. */
+  diaId: string
+  /** Posição do dia quando a sessão começou. Só para consulta: o que vale é o diaId. */
+  diaIndice?: number
   iniciadaEm: number
   itens: ItemTreino[]
   itemAtual: number
@@ -129,11 +160,20 @@ export interface Sessao {
   aquecimento?: 'pendente' | 'feito'
   aquecimentoAte?: number
   hiitFeito?: boolean
+  /** Em bi-set: qual dos dois exercícios da dupla está na vez (0 ou 1). */
+  vezNaDupla?: number
+  /** Último timer que terminou, para a tela mostrar o fim com destaque. */
+  fimTimer?: { tipo: 'descanso' | 'aquecimento' | 'serie'; em: number; visto?: number }
+  /** Escolhas da execução que não são carga: força do elástico. */
+  elasticos?: Record<string, 'leve' | 'medio' | 'forte'>
 }
 
 export interface RegistroTreino {
   data: string
-  diaIndice: number
+  /** Dia do plano (id fixo). Registros antigos só tinham diaIndice: são convertidos ao abrir o app, sem perder nada. */
+  diaId?: string
+  /** Posição do dia quando o treino foi feito. Registros antigos usavam só isto. */
+  diaIndice?: number
   nomeDia: string
   /** Registros antigos não têm: contam como força. */
   tipo?: TipoDia
@@ -149,9 +189,17 @@ export interface Progressao {
   [familia: string]: { exercicioId: string; sensacao: Sensacao; data: string }
 }
 
+export type SomFim = 'sino' | 'apito' | 'buzina'
+export type Volume = 'baixo' | 'medio' | 'alto'
+
 export interface Preferencias {
   som: boolean
   vibracao: boolean
+  /** Os campos abaixo vieram depois: preferências antigas não têm e usam o padrão. */
+  somFim?: SomFim
+  volume?: Volume
+  contagem?: boolean
+  voz?: boolean
 }
 
 /** Revisão de um profissional: parecer por exercício e comentários sobre os limites. */

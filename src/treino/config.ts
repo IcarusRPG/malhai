@@ -1,9 +1,9 @@
 // Limites das regras de treino, todos num lugar só.
 // É uma proposta conservadora e será revisada por um profissional de Educação Física.
-import type { Nivel, Objetivo } from './tipos'
+import type { Nivel, Objetivo, TipoTreino } from './tipos'
 
 /** Sobe quando as regras mudam: planos salvos com outra versão são refeitos com aviso. */
-export const VERSAO_REGRAS = 3
+export const VERSAO_REGRAS = 4
 
 /** Versão das perguntas de saúde. Suba quando mudar uma pergunta: a triagem antiga continua válida, mas fica registrada. */
 export const VERSAO_TRIAGEM = 1
@@ -13,6 +13,8 @@ export const IDADE_MINIMA = 18
 /** Dias de força por semana e como eles se distribuem. */
 export const FORCA = {
   maxDias: { iniciante: 3, intermediario: 4, avancado: 5 } as Record<Nivel, number>,
+  /** Única exceção: o avançado faz 6 dias de força no A/B/Pernas duas vezes. */
+  maxDiasAbcDuasVezes: 6,
   /** Iniciante nunca faz força em dias seguidos. */
   permiteDiasSeguidos: { iniciante: false, intermediario: true, avancado: true } as Record<Nivel, boolean>,
   /** A partir de quantos dias de força o treino é dividido em superior e inferior. */
@@ -100,7 +102,6 @@ export const AQUECIMENTO = [
   'O primeiro exercício do treino com pouco peso, 1 minuto.',
 ]
 
-/** Dias leves: completam a semana quando a pessoa escolhe mais dias do que o limite de força. */
 /** Iniciante com tempo sobrando: caminhada leve opcional no fim, sem mais séries. */
 export const CAMINHADA_FINAL = {
   minutosMinimosDoTreino: 45,
@@ -108,7 +109,52 @@ export const CAMINHADA_FINAL = {
   maximo: 15,
 }
 
-export const DIA_LEVE = {
-  minutos: 20,
-  texto: 'Caminhada leve ou bicicleta em ritmo de conversa, e alongamento no final.',
+/** Dias de cardio: completam a semana nos tipos com cardio e quando a pessoa escolhe mais dias do que o limite de força. */
+export const DIA_CARDIO = {
+  minutos: { iniciante: 20, intermediario: 30, avancado: 30 } as Record<Nivel, number>,
+  ritmo: 'em ritmo moderado, em que ainda dá para falar frases curtas',
+}
+
+/**
+ * Tipo de treino recomendado por nível e dias por semana.
+ * "cardio" diz quantos dos dias são de cardio; os outros são de força.
+ */
+export const RECOMENDACAO: Record<Nivel, Record<number, { tipo: TipoTreino; cardio: number }>> = {
+  iniciante: {
+    2: { tipo: 'corpo-inteiro', cardio: 0 }, 3: { tipo: 'corpo-inteiro', cardio: 0 },
+    4: { tipo: 'corpo-inteiro-cardio', cardio: 1 }, 5: { tipo: 'corpo-inteiro-cardio', cardio: 2 }, 6: { tipo: 'corpo-inteiro-cardio', cardio: 3 },
+  },
+  intermediario: {
+    2: { tipo: 'corpo-inteiro', cardio: 0 }, 3: { tipo: 'corpo-inteiro', cardio: 0 },
+    4: { tipo: 'superior-inferior', cardio: 0 }, 5: { tipo: 'superior-inferior', cardio: 1 }, 6: { tipo: 'superior-inferior', cardio: 2 },
+  },
+  avancado: {
+    2: { tipo: 'corpo-inteiro', cardio: 0 }, 3: { tipo: 'corpo-inteiro', cardio: 0 },
+    4: { tipo: 'superior-inferior', cardio: 0 }, 5: { tipo: 'ppl-ul', cardio: 0 }, 6: { tipo: 'abc', cardio: 0 },
+  },
+}
+/** Objetivos que trocam um dia de força por cardio, com 4 dias ou mais, se sobrarem pelo menos 3 de força. */
+export const OBJETIVOS_COM_MAIS_CARDIO: Objetivo[] = ['perder-gordura', 'condicionamento']
+export const MIN_FORCA_DEPOIS_DA_TROCA = 3
+
+/** Limites do montador: só o que quebra o treino. */
+export const MONTADOR = {
+  series: [1, 10] as [number, number],
+  repeticoes: [1, 50] as [number, number],
+  segundos: [5, 600] as [number, number],
+  descanso: [0, 600] as [number, number],
+  maxExercicios: 15,
+  maxTreinosSalvos: 5,
+}
+
+/** Referências da "Ajuda do Malhaí" (séries por músculo na semana: 1 no principal, 0,5 no secundário). */
+export const AJUDA = {
+  seriesBomComeco: [4, 9] as [number, number],
+  seriesMetaMassa: 10,
+  seriesAvisoRecuperacao: 20,
+  /** Séries de um músculo, num dia, para chamar de "muitas" quando se repetem no dia seguinte. */
+  seriesMuitasNoDia: 6,
+  /** Tempo estimado acima disto (em relação ao que a pessoa disse ter) merece aviso. */
+  fracaoTempoAcima: 1.2,
+  maxObservacoes: 3,
 }

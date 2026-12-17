@@ -2,7 +2,8 @@
 import { navegar } from '../app/rota'
 import { useDado } from '../app/useDado'
 import { remover } from '../dados/armazenamento'
-import { ORIENTACAO_CARGA, ORIENTACAO_PESO_DO_CORPO } from '../treino/regras'
+import { AVISO_REPETICAO, ORIENTACAO_CARGA, ORIENTACAO_PESO_DO_CORPO } from '../treino/regras'
+import { infoTipo } from '../treino/tiposTreino'
 import { Botao, Pagina, Redirecionar } from '../ui/componentes'
 import { ConteudoDia, tituloDia } from '../ui/ItemExercicio'
 
@@ -28,6 +29,7 @@ export function PlanoTela() {
       <AvisoNovoPlano />
       <section className="cartao destaque-conquista">
         <p className="conquista-titulo">Pronto, {perfil.nome.split(' ')[0]}!</p>
+        {plano.tipo && <p className="texto-2">Tipo de treino: {infoTipo(plano.tipo).nome}</p>}
         <p>{plano.motivo}</p>
       </section>
       <section className="cartao">
@@ -41,17 +43,16 @@ export function PlanoTela() {
         {temCorpo && <p className="texto-2">Nos exercícios com o peso do corpo: {ORIENTACAO_PESO_DO_CORPO.toLowerCase()}</p>}
         <p className="texto-2">Se sentir dor, pare o exercício.</p>
       </section>
-      {plano.avisoRepeticao && (
-        <p className="aviso">A biblioteca ainda é pequena, então alguns exercícios se repetem entre os dias. Ela vai crescer.</p>
-      )}
+      {plano.avisoRepeticao && <p className="aviso">{AVISO_REPETICAO}</p>}
       {plano.dias.map((dia) => (
-        <section key={dia.diaSemana} className="cartao">
+        <section key={dia.id} className="cartao">
           <h2>{tituloDia(dia)} <span className="texto-2 fino">· cerca de {dia.minutosEstimados} min</span></h2>
           <ConteudoDia dia={dia} />
         </section>
       ))}
       {plano.cardio && <section className="cartao"><p>{plano.cardio}</p></section>}
       <Botao grande onClick={() => navegar('semana')}>Ver minha semana</Botao>
+      <Botao variante="secundario" onClick={() => navegar('escolha')}>Mudar meu treino</Botao>
     </Pagina>
   )
 }

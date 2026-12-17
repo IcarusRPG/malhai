@@ -90,7 +90,7 @@ const RAIOS = {
 } as const
 
 /** Contorno do tronco: [posição ao longo (0 = quadril, 1 = pescoço), frente, trás]. */
-const TRONCO: Record<Vista, [number, number, number][]> = {
+const TRONCO: Record<'lateral' | 'frontal', [number, number, number][]> = {
   lateral: [
     [0, 11, 14],
     [0.25, 11, 11],
@@ -147,7 +147,7 @@ function eixoTronco(q: Quadro, s: number): { p: Vec; n: Vec } {
 }
 
 function larguraTronco(vista: Vista, s: number): [number, number] {
-  const tab = TRONCO[vista]
+  const tab = TRONCO[vista === 'lateral' ? 'lateral' : 'frontal']
   if (s <= tab[0][0]) return [tab[0][1], tab[0][2]]
   for (let i = 1; i < tab.length; i++) {
     if (s <= tab[i][0]) {
@@ -170,16 +170,16 @@ function sombraTronco(q: Quadro, vista: Vista): string {
     const { p, n } = eixoTronco(q, s)
     const [fr, tr] = larguraTronco(vista, s)
     const kk = k(i)
-    return vista === 'frontal' ? soma(p, esc(n, kk * fr)) : sub(p, esc(n, kk * tr))
+    return vista !== 'lateral' ? soma(p, esc(n, kk * fr)) : sub(p, esc(n, kk * tr))
   })
-  const sinal = vista === 'frontal' ? -1 : 1
+  const sinal = vista !== 'lateral' ? -1 : 1
   const fora = lado(() => 0.98 * sinal)
   const dentro = lado((i) => (0.98 - 0.45 * fuso(i / (ss.length - 1))) * sinal)
   return curvaFechada([...fora, ...dentro.slice(1, -1).reverse()])
 }
 
 function troncoForma(q: Quadro, vista: Vista): string {
-  const ss = TRONCO[vista].map((x) => x[0])
+  const ss = TRONCO[vista === 'lateral' ? 'lateral' : 'frontal'].map((x) => x[0])
   const frente = ss.map((s) => { const { p, n } = eixoTronco(q, s); return soma(p, esc(n, larguraTronco(vista, s)[0])) })
   const tras = ss.map((s) => { const { p, n } = eixoTronco(q, s); return sub(p, esc(n, larguraTronco(vista, s)[1])) })
   return poligono([...frente, ...tras.reverse()])
@@ -235,7 +235,7 @@ function destaqueMembro(a: Vec, b: Vec, r1: number, r2: number, r: Regiao, vista
   // Nos membros, a frente fica a -90° da direção do osso (vista lateral, pessoa olhando para a direita).
   let n: Vec = [un[1], -un[0]]
   let lado = r.lado
-  if (vista === 'frontal') {
+  if (vista !== 'lateral') {
     if (lado === 'post') return null
     if (lado === 'ant') lado = 'centro'
     if (lado === 'externo') {
@@ -265,7 +265,7 @@ function sombraMembro(a: Vec, b: Vec, r1: number, r2: number, vista: Vista): str
   const len = Math.hypot(u[0], u[1]) || 1
   const un: Vec = [u[0] / len, u[1] / len]
   let n: Vec = [-un[1], un[0]]
-  if (vista === 'frontal' && n[0] < 0) n = esc(n, -1)
+  if (vista !== 'lateral' && n[0] < 0) n = esc(n, -1)
   if (vista === 'lateral' && n[1] < 0 && Math.abs(n[1]) > Math.abs(n[0])) n = esc(n, -1)
   const ss = amostras(0.04, 0.96, 10)
   const borda = (k: (i: number) => number) => ss.map((s, i) => soma(soma(a, esc(u, s)), esc(n, k(i) * (r1 + (r2 - r1) * s))))
@@ -282,7 +282,8 @@ interface Opcoes {
 }
 
 export function montarCena(ex: Exercicio, q: Quadro, opcoes: Opcoes): Cena {
-  const vista = ex.vista
+  // Sentado de frente desenha como frontal: só a coxa é mais curta (vem do esqueleto).
+  const vista: Vista = ex.vista === 'lateral' ? 'lateral' : 'frontal'
   const p = q.posicoes
   const camadas: Camada[] = []
   const centroX = p.quadril[0]

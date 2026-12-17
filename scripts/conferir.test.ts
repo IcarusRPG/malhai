@@ -15,7 +15,7 @@ test.skipIf(!process.env.CONF_IDS)('folha de conferência', () => {
     const prep = preparar(ex)
     const figs = Array.from({ length: 6 }, (_, i) => {
       const t = (prep.total * i) / 6
-      return cenaParaSvg(montarCena(ex, quadroNoTempo(prep, t), { destacar: true }), { tamanho: 190 })
+      return cenaParaSvg(montarCena(ex, quadroNoTempo(prep, t), { destacar: true }), { tamanho: Number(process.env.CONF_TAM ?? 190) })
     })
     return `<div class="l"><b>${id}</b>${figs.join('')}</div>`
   })

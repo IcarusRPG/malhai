@@ -1,5 +1,5 @@
 // Componentes visuais reaproveitados pelas telas.
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { navegar } from '../app/rota'
 import {
   IconeBiblioteca, IconeCalendario, IconeCronometro, IconeFechar, IconeMais, IconeMenos, IconePessoa, IconeVoltar,
@@ -107,21 +107,31 @@ export function Confirmar({ aberta, titulo, texto, confirmar, perigo, aoConfirma
   )
 }
 
-/** Campo numérico com botões de menos e mais. */
+/** Campo numérico com botões de menos e mais. Aceita digitar direto, com vírgula ou ponto (ex.: 12,5). */
 export function Contador({ rotulo, valor, aoMudar, passo = 1, min = 0, max = 999, unidade, grande }: {
   rotulo: string; valor: number; aoMudar: (v: number) => void
   passo?: number; min?: number; max?: number; unidade?: string; grande?: boolean
 }) {
   const id = useId()
   const ajustar = (v: number) => aoMudar(Math.min(max, Math.max(min, Math.round(v * 100) / 100)))
+  const mostrar = (v: number) => (Number.isFinite(v) ? String(v).replace('.', ',') : '')
+  // Texto digitado: fica como está enquanto o campo tem foco (para aceitar "12," no meio da digitação).
+  const [texto, setTexto] = useState<string | null>(null)
   return (
     <div className={`contador${grande ? ' contador-grande' : ''}`}>
       <label htmlFor={id}>{rotulo}</label>
       <div className="contador-linha">
         <button type="button" onClick={() => ajustar(valor - passo)} aria-label={`Diminuir ${rotulo.toLowerCase()}`}><IconeMenos /></button>
         <div className="contador-valor">
-          <input id={id} type="number" inputMode="decimal" value={Number.isFinite(valor) ? valor : ''} min={min} max={max} step={passo}
-            onChange={(e) => ajustar(Number(e.target.value.replace(',', '.')))} />
+          <input id={id} type="text" inputMode="decimal" autoComplete="off" value={texto ?? mostrar(valor)}
+            onFocus={() => setTexto(mostrar(valor))}
+            onBlur={() => { setTexto(null) }}
+            onChange={(e) => {
+              const t = e.target.value.replace(/[^0-9.,]/g, '')
+              setTexto(t)
+              const n = Number(t.replace(',', '.'))
+              if (t !== '' && Number.isFinite(n)) ajustar(n)
+            }} />
           {unidade && <span aria-hidden="true">{unidade}</span>}
         </div>
         <button type="button" onClick={() => ajustar(valor + passo)} aria-label={`Aumentar ${rotulo.toLowerCase()}`}><IconeMais /></button>

@@ -1,6 +1,6 @@
 // Exercícios prontos: cada um é um arquivo de dados com instruções e animação.
 // O catálogo (../catalogo) é a lista oficial; daqui sai só o que já pode aparecer para o usuário.
-import type { Exercicio, ExercicioBase } from '../boneco/tipos'
+import type { Exercicio, ExercicioBase, Padrao } from '../boneco/tipos'
 import { GRUPOS_QUE_PUXAM, itemDoCatalogo, type ItemCatalogo } from '../catalogo'
 
 const arquivos = import.meta.glob<Exercicio>('./*.json', { eager: true, import: 'default' })
@@ -17,19 +17,39 @@ export const temAnimacao = (e: Exercicio) => !!e.midia || e.animacao?.poses?.len
 /** Exercício completo, com o que vem do catálogo. */
 export type ExercicioPronto = Exercicio & { catalogo: ItemCatalogo }
 
+const PADRAO_DO_CATALOGO: Record<string, Padrao> = {
+  joelho: 'joelho', quadril: 'quadril', empurrar: 'empurrar', puxar: 'puxar', core: 'core', 'braços': 'bracos',
+  panturrilha: 'panturrilha', cardio: 'cardio',
+}
+
+/** Padrão de movimento para as regras. "Corpo inteiro" segue o grupo do exercício (o balanço com kettlebell é de quadril). */
+export function padraoDe(e: Pick<Exercicio, 'grupo'>, c: ItemCatalogo): Padrao {
+  const direto = PADRAO_DO_CATALOGO[c.padrao]
+  if (direto) return direto
+  if (c.padrao === 'corpo inteiro') return e.grupo === 'inferior' ? 'quadril' : e.grupo === 'cardio' ? 'cardio' : 'core'
+  return 'outro'
+}
+
 /** Todos os arquivos de exercício, prontos ou não (para a página de progresso). */
 export const TODOS: ExercicioPronto[] = Object.values(arquivos)
-  .map((e) => ({ ...e, catalogo: itemDoCatalogo(e.id)! }))
-  .filter((e) => e.catalogo)
+  .filter((e) => itemDoCatalogo(e.id))
+  .map((e) => {
+    const c = itemDoCatalogo(e.id)!
+    return { ...e, catalogo: c, padrao: padraoDe(e, c), papel: c.papel, resistencia: c.resistencia, regiao: c.grupoPrincipal }
+  })
   .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'))
 
-/** O que aparece para o usuário: está no catálogo, tem animação e instruções completas. */
-export const EXERCICIOS: ExercicioPronto[] = TODOS.filter((e) => e.catalogo.tipo === 'exercicio' && temAnimacao(e) && instrucoesCompletas(e))
+/** O que aparece para o usuário: está no catálogo, tem animação e instruções completas, e não foi escondido. */
+export const EXERCICIOS: ExercicioPronto[] = TODOS.filter((e) => e.catalogo.tipo === 'exercicio' && temAnimacao(e) && instrucoesCompletas(e) && !e.escondido)
 
 /** Arquivos de exercício que não estão no catálogo (deve ficar vazio). */
 export const FORA_DO_CATALOGO = Object.values(arquivos).filter((e) => !itemDoCatalogo(e.id)).map((e) => e.id)
 
-const POR_ID = new Map(EXERCICIOS.map((e) => [e.id, e]))
+/** Escondidos da biblioteca: o desenho confunde mais do que ensina. Continuam abrindo em históricos antigos. */
+export const ESCONDIDOS: ExercicioPronto[] = TODOS.filter((e) => e.escondido)
+
+const POR_ID = new Map([...ESCONDIDOS, ...EXERCICIOS].map((e) => [e.id, e]))
+/** Exercício pelo id: os publicados e, para registros antigos, os escondidos. */
 export const porId = (id: string) => POR_ID.get(id)
 
 /** Biblioteca do gerador: só o que o catálogo libera para sugestão. Puxar conta só costas e dorsais. */

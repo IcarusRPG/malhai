@@ -2,7 +2,7 @@
 import { test } from 'vitest'
 import { preparar, quadroNaFracao } from '../src/boneco/animacao'
 import { porId } from '../src/exercicios'
-test('sonda', () => {
+test.skipIf(!process.env.SONDA_EX)('sonda', () => {
   const prep = preparar(porId(process.env.SONDA_EX!)!)
   for (const u of [0, 0.25, 0.5, 0.75, 1]) {
     const q = quadroNaFracao(prep, u)

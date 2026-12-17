@@ -3,6 +3,7 @@ import { useState, type ReactNode } from 'react'
 import { navegar } from '../app/rota'
 import { gravar, ler, remover } from '../dados/armazenamento'
 import { CATALOGO_REGRAS } from '../exercicios'
+import { sincronizarAtivo } from '../app/treinos'
 import { avaliar, idadeEm, IDADE_MINIMA, montarPlano, triar } from '../treino/regras'
 import type { EquipamentoDisponivel, Local, LocalCardio, Nivel, Objetivo, Perfil, Saude } from '../treino/tipos'
 import { EQUIPAMENTO_ACADEMIA, EQUIPAMENTOS, GRUPOS_EQUIPAMENTO } from '../catalogo'
@@ -117,8 +118,17 @@ function concluir(perfil: Perfil) {
     return navegar('bloqueio')
   }
   remover('bloqueio')
+  const plano = ler('plano')
+  // Primeira vez: falta escolher como montar o treino (com a ajuda do Malhaí ou montando o seu).
+  if (!plano) return navegar('escolha')
+  // Treino montado pela pessoa ou pelo personal não muda sozinho.
+  if ((plano.origem ?? 'malhai') !== 'malhai') {
+    gravar('avisoNovoPlano', 'Suas respostas foram salvas. O seu treino continua como você montou.')
+    return navegar('semana')
+  }
   remover('sessao')
-  gravar('plano', montarPlano(perfil, CATALOGO_REGRAS))
+  gravar('plano', montarPlano(perfil, CATALOGO_REGRAS, new Date(), { favoritos: ler('favoritos') ?? [] }))
+  sincronizarAtivo()
   navegar('plano')
 }
 

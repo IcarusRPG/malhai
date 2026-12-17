@@ -4,7 +4,7 @@
   "modalidade": "musculacao",
   "grupo": "inferior",
   "nivel": "iniciante",
-  "vista": "frontal",
+  "vista": "frontal-sentado",
   "equipamento": [
     "maquina"
   ],
@@ -39,15 +39,27 @@
         "pecas": [
           {
             "de": [
-              118,
-              196
+              150,
+              118
             ],
-            "r": 5,
-            "cor": "claro",
             "ate": [
-              182,
-              196
-            ]
+              150,
+              182
+            ],
+            "r": 21,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              106,
+              200
+            ],
+            "ate": [
+              194,
+              200
+            ],
+            "r": 6,
+            "cor": "claro"
           },
           {
             "de": [
@@ -63,13 +75,13 @@
           },
           {
             "de": [
-              118,
+              112,
               282.5
             ],
             "r": 2.5,
             "cor": "escuro",
             "ate": [
-              182,
+              188,
               282.5
             ]
           },
@@ -108,6 +120,42 @@
               196,
               100
             ]
+          },
+          {
+            "de": {
+              "junta": "tornozeloD",
+              "desloc": [
+                -9,
+                11
+              ]
+            },
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": {
+              "junta": "tornozeloD",
+              "desloc": [
+                7,
+                11
+              ]
+            }
+          },
+          {
+            "de": {
+              "junta": "tornozeloE",
+              "desloc": [
+                -7,
+                11
+              ]
+            },
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": {
+              "junta": "tornozeloE",
+              "desloc": [
+                9,
+                11
+              ]
+            }
           }
         ]
       },
@@ -119,8 +167,8 @@
             "de": {
               "junta": "joelhoD",
               "desloc": [
-                8,
-                -10
+                7,
+                -6
               ]
             },
             "r": 5,
@@ -128,8 +176,8 @@
             "ate": {
               "junta": "joelhoD",
               "desloc": [
-                8,
-                8
+                7,
+                9
               ]
             }
           },
@@ -137,8 +185,8 @@
             "de": {
               "junta": "joelhoE",
               "desloc": [
-                -8,
-                -10
+                -7,
+                -6
               ]
             },
             "r": 5,
@@ -146,8 +194,8 @@
             "ate": {
               "junta": "joelhoE",
               "desloc": [
-                -8,
-                8
+                -7,
+                9
               ]
             }
           }
@@ -162,10 +210,10 @@
           182
         ],
         "angulos": {
-          "coxaD": 126,
-          "coxaE": 54,
-          "canelaD": 100,
-          "canelaE": 80,
+          "coxaD": 150,
+          "coxaE": 30,
+          "canelaD": 99,
+          "canelaE": 81,
           "peD": 150,
           "peE": 30,
           "bracoD": 104,
@@ -182,10 +230,10 @@
           182
         ],
         "angulos": {
-          "coxaD": 98,
-          "coxaE": 82,
-          "canelaD": 92,
-          "canelaE": 88
+          "coxaD": 108,
+          "coxaE": 72,
+          "canelaD": 93,
+          "canelaE": 87
         }
       }
     ],

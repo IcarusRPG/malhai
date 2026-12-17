@@ -1,7 +1,8 @@
 // Tipos do motor do boneco e do formato de dados dos exercícios.
 
 export type Vec = [number, number]
-export type Vista = 'lateral' | 'frontal'
+/** "frontal-sentado": de frente, sentado, com a coxa vindo na direção de quem olha (desenhada mais curta). */
+export type Vista = 'lateral' | 'frontal' | 'frontal-sentado'
 export type Lado = 'E' | 'D'
 
 /** Articulações do esqueleto. E = lado esquerdo da pessoa, D = lado direito. */
@@ -151,7 +152,19 @@ export interface ExercicioBase {
   unilateral?: boolean
   /** Cadastrado para as regras, mas ainda sem animação e instruções: não aparece para o usuário. */
   semAnimacao?: boolean
+  /** Padrão de movimento, papel e resistência: vêm do catálogo (preenchidos em exercicios/index.ts). */
+  padrao: Padrao
+  papel: Papel
+  resistencia: Resistencia
+  /** Grupo muscular principal do catálogo (Peito, Ombros, Costas...). */
+  regiao: string
 }
+
+/** Padrão de movimento usado na montagem. Os quatro principais são joelho, quadril, empurrar e puxar. */
+export type Padrao = 'joelho' | 'quadril' | 'empurrar' | 'puxar' | 'core' | 'bracos' | 'panturrilha' | 'cardio' | 'outro'
+export type Papel = 'principal' | 'complementar'
+/** De onde vem a resistência: decide a faixa de repetições e o campo de carga na execução. */
+export type Resistencia = 'corpo' | 'carga' | 'elastico' | 'maquina-assistida'
 
 export interface Exercicio extends ExercicioBase {
   vista: Vista
@@ -163,6 +176,8 @@ export interface Exercicio extends ExercicioBase {
   animacao: Animacao
   /** Vídeo 3D e imagem parada. Quando existe, substitui o boneco desenhado. */
   midia?: Midia
+  /** Escondido da biblioteca: o desenho ainda confunde mais do que ensina. Diz o motivo. */
+  escondido?: string
 }
 
 /** Vídeo 3D de um exercício. Os caminhos são relativos à pasta publicada. */

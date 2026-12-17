@@ -5,7 +5,7 @@ import type { RegistroTreino, SerieFeita } from './tipos'
 
 export interface SessaoDoExercicio { data: string; series: SerieFeita[] }
 
-export type Medida = 'peso' | 'volume' | 'maximo' | 'repeticoes' | 'totalRepeticoes' | 'segundos'
+export type Medida = 'peso' | 'volume' | 'maximo' | 'repeticoes' | 'totalRepeticoes' | 'segundos' | 'ajuda'
 export type Periodo = 30 | 90 | 365
 
 export const NOME_MEDIDA: Record<Medida, string> = {
@@ -15,9 +15,12 @@ export const NOME_MEDIDA: Record<Medida, string> = {
   repeticoes: 'Mais repetições',
   totalRepeticoes: 'Total de repetições',
   segundos: 'Maior tempo',
+  ajuda: 'Menor ajuda',
 }
+/** Na máquina assistida, menos ajuda é evolução: o recorde é o menor valor. */
+export const MENOR_E_MELHOR: Medida[] = ['ajuda']
 export const UNIDADE: Record<Medida, string> = {
-  peso: 'kg', volume: 'kg', maximo: 'kg', repeticoes: 'rep.', totalRepeticoes: 'rep.', segundos: 's',
+  peso: 'kg', volume: 'kg', maximo: 'kg', repeticoes: 'rep.', totalRepeticoes: 'rep.', segundos: 's', ajuda: 'kg',
 }
 /** O máximo estimado só usa séries de até 10 repetições, onde a estimativa é mais confiável. */
 export const MAX_REPS_ESTIMATIVA = 10
@@ -57,14 +60,19 @@ export function valorNaSessao(s: SessaoDoExercicio, m: Medida): number | undefin
       return t > 0 ? t : undefined
     }
     case 'segundos': return max(series.map((f) => f.segundos ?? 0).filter((x) => x > 0))
+    case 'ajuda': {
+      const ajudas = series.map((f) => f.ajudaKg).filter((x): x is number => x !== undefined)
+      return ajudas.length ? arred(Math.min(...ajudas)) : undefined
+    }
   }
 }
 
-/** Medidas que fazem sentido para o exercício: com carga, com o peso do corpo ou por tempo. */
-export function medidasDo(ex: ExercicioBase): Medida[] {
-  if (ex.medida === 'segundos') return ['segundos']
-  const temCarga = ex.equipamento.some((e) => e === 'barra' || e === 'halteres' || e === 'polia')
-  return temCarga ? ['peso', 'volume', 'maximo'] : ['repeticoes', 'totalRepeticoes']
+/** Medidas que fazem sentido para o exercício. Saem do campo "resistencia" do catálogo. */
+export function medidasDo(ex: Pick<ExercicioBase, 'medida' | 'resistencia'>): Medida[] {
+  if (ex.medida === 'segundos') return ex.resistencia === 'carga' ? ['segundos', 'peso'] : ['segundos']
+  if (ex.resistencia === 'carga') return ['peso', 'volume', 'maximo']
+  if (ex.resistencia === 'maquina-assistida') return ['ajuda', 'repeticoes', 'totalRepeticoes']
+  return ['repeticoes', 'totalRepeticoes']
 }
 
 export interface Ponto { data: string; valor: number }
@@ -87,7 +95,8 @@ export function recordes(sessoes: SessaoDoExercicio[], medidas: Medida[]): Recor
     let melhor: Recorde | undefined
     for (const s of sessoes) {
       const v = valorNaSessao(s, m)
-      if (v !== undefined && (!melhor || v > melhor.valor)) melhor = { medida: m, valor: v, data: s.data }
+      const melhorou = melhor && (MENOR_E_MELHOR.includes(m) ? v! < melhor.valor : v! > melhor.valor)
+      if (v !== undefined && (!melhor || melhorou)) melhor = { medida: m, valor: v, data: s.data }
     }
     if (melhor) out.push(melhor)
   }

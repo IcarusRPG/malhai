@@ -1,445 +1,445 @@
-id;nome;tipo;grupo_principal;padrao;equipamento;nivel;medida;um_lado;impacto;onda;no_gerador
-afundo;Afundo;exercício;Quadríceps;joelho;nenhum;iniciante;repetições;sim;baixo;1;sim
-agachamento-barra;Agachamento com barra;exercício;Quadríceps;joelho;barra;intermediario;repetições;não;baixo;1;sim
-agachamento-livre;Agachamento sem peso;exercício;Quadríceps;joelho;nenhum;iniciante;repetições;não;baixo;1;sim
-terra-romeno-halteres;Levantamento terra romeno com halteres;exercício;Posterior de coxa;quadril;halteres;intermediario;repetições;não;baixo;1;sim
-elevacao-quadril;Ponte de glúteos no solo;exercício;Glúteos;quadril;nenhum;iniciante;repetições;não;baixo;1;sim
-desenvolvimento-halteres;Desenvolvimento com halteres;exercício;Ombros;empurrar;halteres;iniciante;repetições;não;baixo;1;sim
-flexao-joelhos;Flexão com joelhos apoiados;exercício;Peito;empurrar;nenhum;iniciante;repetições;não;baixo;1;sim
-flexao;Flexão de braço;exercício;Peito;empurrar;nenhum;intermediario;repetições;não;baixo;1;sim
-flexao-parede;Flexão na parede;exercício;Peito;empurrar;nenhum;iniciante;repetições;não;baixo;1;sim
-supino-reto;Supino reto;exercício;Peito;empurrar;barra, banco;intermediario;repetições;não;baixo;1;sim
-puxada-polia;Puxada na polia;exercício;Dorsais;puxar;polia;iniciante;repetições;não;baixo;1;sim
-remada-curvada;Remada curvada;exercício;Costas;puxar;barra;intermediario;repetições;não;baixo;1;sim
-remada-unilateral-halter;Remada unilateral com halter;exercício;Dorsais;puxar;halteres;iniciante;repetições;sim;baixo;1;sim
-rosca-direta;Rosca direta;exercício;Bíceps;braços;barra;iniciante;repetições;não;baixo;1;sim
-abdominal-curto;Abdominal curto;exercício;Abdômen e core;core;nenhum;iniciante;repetições;não;baixo;1;sim
-prancha;Prancha;exercício;Abdômen e core;core;nenhum;iniciante;tempo;não;baixo;1;sim
-corrida-esteira;Corrida na esteira;exercício;Cardio;cardio;esteira;iniciante;tempo;não;alto;1;sim
-marcha-joelhos-altos;Marcha no lugar com joelhos altos;exercício;Cardio;cardio;nenhum;iniciante;tempo;não;baixo;1;sim
-polichinelo;Polichinelo;exercício;Cardio;cardio;nenhum;iniciante;repetições;não;alto;1;sim
-polichinelo-sem-salto;Polichinelo sem salto;exercício;Cardio;cardio;nenhum;iniciante;repetições;não;baixo;1;sim
-afundo-com-halteres;Afundo com halteres;exercício;Quadríceps;joelho;halteres;intermediario;repetições;sim;baixo;2;sim
-agachamento-bulgaro-com-halteres;Agachamento búlgaro com halteres;exercício;Quadríceps;joelho;halteres, banco;intermediario;repetições;sim;baixo;2;sim
-agachamento-goblet-com-halter;Agachamento goblet com halter;exercício;Quadríceps;joelho;halteres;iniciante;repetições;não;baixo;2;sim
-agachamento-isometrico-na-parede;Agachamento isométrico na parede;exercício;Quadríceps;joelho;nenhum;iniciante;tempo;não;baixo;2;sim
-cadeira-extensora;Cadeira extensora;exercício;Quadríceps;joelho;máquina;iniciante;repetições;não;baixo;2;sim
-leg-press-45;Leg press 45°;exercício;Quadríceps;joelho;máquina;intermediario;repetições;não;baixo;2;sim
-subida-no-banco;Subida no banco;exercício;Quadríceps;joelho;banco;iniciante;repetições;sim;baixo;2;sim
-cadeira-abdutora;Cadeira abdutora;exercício;Abdutores;quadril;máquina;iniciante;repetições;não;baixo;2;sim
-cadeira-adutora;Cadeira adutora;exercício;Adutores;quadril;máquina;iniciante;repetições;não;baixo;2;sim
-cadeira-flexora;Cadeira flexora;exercício;Posterior de coxa;quadril;máquina;iniciante;repetições;não;baixo;2;sim
-elevacao-pelvica-com-barra;Elevação pélvica com barra;exercício;Glúteos;quadril;barra;intermediario;repetições;não;baixo;2;sim
-gluteo-em-quatro-apoios;Glúteo em quatro apoios;exercício;Glúteos;quadril;nenhum;iniciante;repetições;sim;baixo;2;sim
-levantamento-terra-romeno-com-barra;Levantamento terra romeno com barra;exercício;Posterior de coxa;quadril;barra;intermediario;repetições;não;baixo;2;sim
-mesa-flexora;Mesa flexora;exercício;Posterior de coxa;quadril;máquina;iniciante;repetições;não;baixo;2;sim
-perdigueiro;Perdigueiro;exercício;Glúteos;quadril;nenhum;iniciante;repetições;sim;baixo;2;sim
-ponte-de-gluteos-unilateral;Ponte de glúteos unilateral;exercício;Glúteos;quadril;nenhum;intermediario;repetições;sim;baixo;2;sim
-super-homem;Super-homem;exercício;Lombar;quadril;nenhum;iniciante;repetições;não;baixo;2;sim
-panturrilha-em-pe;Panturrilha em pé;exercício;Panturrilha;panturrilha;nenhum;iniciante;repetições;não;baixo;2;sim
-panturrilha-em-pe-na-maquina;Panturrilha em pé na máquina;exercício;Panturrilha;panturrilha;máquina;iniciante;repetições;não;baixo;2;sim
-panturrilha-sentado-na-maquina;Panturrilha sentado na máquina;exercício;Panturrilha;panturrilha;máquina;iniciante;repetições;não;baixo;2;sim
-crossover-na-polia;Crossover na polia;exercício;Peito;empurrar;polia;intermediario;repetições;não;baixo;2;sim
-elevacao-lateral-com-halteres;Elevação lateral com halteres;exercício;Ombros;empurrar;halteres;iniciante;repetições;não;baixo;2;sim
-flexao-inclinada;Flexão inclinada;exercício;Peito;empurrar;banco;iniciante;repetições;não;baixo;2;sim
-mergulho-no-banco;Mergulho no banco;exercício;Tríceps;empurrar;banco;iniciante;repetições;não;baixo;2;sim
-supino-inclinado-com-barra;Supino inclinado com barra;exercício;Peito;empurrar;barra, banco;intermediario;repetições;não;baixo;2;sim
-supino-inclinado-com-halteres;Supino inclinado com halteres;exercício;Peito;empurrar;halteres, banco;intermediario;repetições;não;baixo;2;sim
-supino-reto-com-halteres;Supino reto com halteres;exercício;Peito;empurrar;halteres, banco;iniciante;repetições;não;baixo;2;sim
-voador-na-maquina;Voador na máquina;exercício;Peito;empurrar;máquina;iniciante;repetições;não;baixo;2;sim
-barra-fixa;Barra fixa;exercício;Dorsais;puxar;barra fixa;intermediario;repetições;não;baixo;2;sim
-barra-fixa-assistida-na-maquina;Barra fixa assistida na máquina;exercício;Dorsais;puxar;máquina;iniciante;repetições;não;baixo;2;sim
-crucifixo-invertido-com-halteres;Crucifixo invertido com halteres;exercício;Ombros;puxar;halteres;intermediario;repetições;não;baixo;2;sim
-encolhimento-com-halteres;Encolhimento com halteres;exercício;Trapézio;puxar;halteres;iniciante;repetições;não;baixo;2;sim
-puxada-na-maquina;Puxada na máquina;exercício;Dorsais;puxar;máquina;iniciante;repetições;não;baixo;2;sim
-puxada-para-o-rosto-na-polia;Puxada para o rosto na polia;exercício;Ombros;puxar;polia;intermediario;repetições;não;baixo;2;sim
-puxada-supinada;Puxada supinada;exercício;Dorsais;puxar;polia;intermediario;repetições;não;baixo;2;sim
-remada-curvada-com-halteres;Remada curvada com halteres;exercício;Costas;puxar;halteres;intermediario;repetições;não;baixo;2;sim
-remada-sentada-na-maquina;Remada sentada na máquina;exercício;Costas;puxar;máquina;iniciante;repetições;não;baixo;2;sim
-remada-sentada-na-polia-com-triangulo;Remada sentada na polia com triângulo;exercício;Costas;puxar;polia;intermediario;repetições;não;baixo;2;sim
-rosca-concentrada;Rosca concentrada;exercício;Bíceps;braços;halteres;intermediario;repetições;sim;baixo;2;sim
-rosca-direta-com-halteres;Rosca direta com halteres;exercício;Bíceps;braços;halteres;iniciante;repetições;não;baixo;2;sim
-rosca-martelo-com-halteres;Rosca martelo com halteres;exercício;Bíceps;braços;halteres;iniciante;repetições;não;baixo;2;sim
-triceps-frances-com-halter;Tríceps francês com halter;exercício;Tríceps;braços;halteres;intermediario;repetições;não;baixo;2;sim
-triceps-na-polia-com-barra;Tríceps na polia com barra;exercício;Tríceps;braços;polia;iniciante;repetições;não;baixo;2;sim
-triceps-na-polia-com-corda;Tríceps na polia com corda;exercício;Tríceps;braços;polia;iniciante;repetições;não;baixo;2;sim
-triceps-testa-com-barra;Tríceps testa com barra;exercício;Tríceps;braços;barra, banco;intermediario;repetições;não;baixo;2;sim
-abdominal-invertido;Abdominal invertido;exercício;Abdômen e core;core;nenhum;iniciante;repetições;não;baixo;2;sim
-inseto-morto;Inseto morto;exercício;Abdômen e core;core;nenhum;iniciante;repetições;não;baixo;2;sim
-prancha-lateral;Prancha lateral;exercício;Abdômen e core;core;nenhum;iniciante;tempo;sim;baixo;2;sim
-balanco-com-kettlebell;Balanço com kettlebell;exercício;Corpo inteiro;corpo inteiro;kettlebell;intermediario;repetições;não;baixo;2;sim
-caminhada-do-fazendeiro;Caminhada do fazendeiro;exercício;Corpo inteiro;corpo inteiro;halteres;iniciante;distância;não;baixo;2;sim
-escalador;Escalador;exercício;Corpo inteiro;corpo inteiro;nenhum;intermediario;repetições;não;baixo;2;sim
-bicicleta-reclinada;Bicicleta reclinada;exercício;Cardio;cardio;bicicleta;iniciante;tempo;não;baixo;2;sim
-eliptico;Elíptico;exercício;Cardio;cardio;máquina;iniciante;tempo;não;baixo;2;sim
-remo-ergometrico;Remo ergométrico;exercício;Cardio;cardio;remo;iniciante;tempo;não;baixo;2;sim
-afundo-lateral;Afundo lateral;exercício;Quadríceps;joelho;nenhum;intermediario;repetições;sim;baixo;3;sim
-afundo-para-tras;Afundo para trás;exercício;Quadríceps;joelho;nenhum;intermediario;repetições;sim;baixo;3;sim
-afundo-para-tras-com-halteres;Afundo para trás com halteres;exercício;Quadríceps;joelho;halteres;intermediario;repetições;sim;baixo;3;sim
-agachamento-bulgaro-com-barra;Agachamento búlgaro com barra;exercício;Quadríceps;joelho;barra, banco;intermediario;repetições;sim;baixo;3;sim
-agachamento-com-elastico;Agachamento com elástico;exercício;Quadríceps;joelho;elástico;intermediario;repetições;não;baixo;3;sim
-agachamento-com-salto;Agachamento com salto;exercício;Quadríceps;joelho;nenhum;intermediario;repetições;não;alto;3;sim
-agachamento-frontal-com-barra;Agachamento frontal com barra;exercício;Quadríceps;joelho;barra;intermediario;repetições;não;baixo;3;sim
-agachamento-goblet-com-kettlebell;Agachamento goblet com kettlebell;exercício;Quadríceps;joelho;kettlebell;iniciante;repetições;não;baixo;3;sim
-agachamento-hack-na-maquina;Agachamento hack na máquina;exercício;Quadríceps;joelho;máquina;intermediario;repetições;não;baixo;3;sim
-agachamento-lateral;Agachamento lateral;exercício;Quadríceps;joelho;nenhum;intermediario;repetições;sim;baixo;3;sim
-agachamento-na-caixa-com-barra;Agachamento na caixa com barra;exercício;Quadríceps;joelho;barra;intermediario;repetições;não;baixo;3;sim
-agachamento-no-smith;Agachamento no Smith;exercício;Quadríceps;joelho;Smith;intermediario;repetições;não;baixo;3;sim
-agachamento-sumo;Agachamento sumô;exercício;Quadríceps;joelho;nenhum;intermediario;repetições;não;baixo;3;sim
-agachamento-sumo-com-halteres;Agachamento sumô com halteres;exercício;Quadríceps;joelho;halteres;intermediario;repetições;não;baixo;3;sim
-agachamento-sumo-com-kettlebell;Agachamento sumô com kettlebell;exercício;Quadríceps;joelho;kettlebell;intermediario;repetições;não;baixo;3;sim
-passada-caminhando;Passada caminhando;exercício;Quadríceps;joelho;nenhum;intermediario;distância;sim;baixo;3;sim
-passada-caminhando-com-halteres;Passada caminhando com halteres;exercício;Quadríceps;joelho;halteres;intermediario;distância;sim;baixo;3;sim
-salto-na-caixa;Salto na caixa;exercício;Quadríceps;joelho;caixa;intermediario;repetições;não;alto;3;sim
-abducao-de-quadril-na-polia;Abdução de quadril na polia;exercício;Abdutores;quadril;polia;iniciante;repetições;sim;baixo;3;sim
-abducao-em-quatro-apoios;Abdução em quatro apoios;exercício;Glúteos;quadril;nenhum;iniciante;repetições;sim;baixo;3;sim
-aducao-de-quadril-na-polia;Adução de quadril na polia;exercício;Adutores;quadril;polia;iniciante;repetições;sim;baixo;3;sim
-bom-dia-com-barra;Bom dia com barra;exercício;Posterior de coxa;quadril;barra;avancado;repetições;não;baixo;3;não
-caminhada-lateral-com-elastico;Caminhada lateral com elástico;exercício;Glúteos;quadril;elástico;iniciante;distância;sim;baixo;3;sim
-elevacao-lateral-de-perna-deitado;Elevação lateral de perna deitado;exercício;Glúteos;quadril;nenhum;iniciante;repetições;sim;baixo;3;sim
-elevacao-pelvica-com-halteres;Elevação pélvica com halteres;exercício;Glúteos;quadril;halteres;intermediario;repetições;não;baixo;3;sim
-elevacao-pelvica-na-maquina;Elevação pélvica na máquina;exercício;Glúteos;quadril;máquina;intermediario;repetições;não;baixo;3;sim
-elevacao-pelvica-no-banco;Elevação pélvica no banco;exercício;Glúteos;quadril;banco;iniciante;repetições;não;baixo;3;sim
-elevacao-pelvica-unilateral-no-banco;Elevação pélvica unilateral no banco;exercício;Glúteos;quadril;banco;intermediario;repetições;sim;baixo;3;sim
-extensao-de-quadril-na-polia-entre-as-pernas;Extensão de quadril na polia entre as pernas;exercício;Glúteos;quadril;polia;intermediario;repetições;não;baixo;3;sim
-extensao-lombar-na-maquina;Extensão lombar na máquina;exercício;Lombar;quadril;máquina;iniciante;repetições;não;baixo;3;sim
-extensao-lombar-no-banco-romano;Extensão lombar no banco romano;exercício;Lombar;quadril;banco romano;intermediario;repetições;não;baixo;3;sim
-gluteo-em-pe-na-polia;Glúteo em pé na polia;exercício;Glúteos;quadril;polia;intermediario;repetições;sim;baixo;3;sim
-gluteo-na-maquina;Glúteo na máquina;exercício;Glúteos;quadril;máquina;iniciante;repetições;não;baixo;3;sim
-hiperextensao-reversa;Hiperextensão reversa;exercício;Glúteos;quadril;banco romano;intermediario;repetições;não;baixo;3;sim
-levantamento-terra-com-barra;Levantamento terra com barra;exercício;Glúteos;quadril;barra;intermediario;repetições;não;baixo;3;sim
-levantamento-terra-com-elastico;Levantamento terra com elástico;exercício;Glúteos;quadril;elástico;iniciante;repetições;não;baixo;3;sim
-levantamento-terra-romeno-unilateral-com-halter;Levantamento terra romeno unilateral com halter;exercício;Posterior de coxa;quadril;halteres;intermediario;repetições;sim;baixo;3;sim
-levantamento-terra-sumo;Levantamento terra sumô;exercício;Glúteos;quadril;barra;intermediario;repetições;não;baixo;3;sim
-ostra;Ostra;exercício;Glúteos;quadril;nenhum;iniciante;repetições;sim;baixo;3;sim
-panturrilha-em-pe-com-barra;Panturrilha em pé com barra;exercício;Panturrilha;panturrilha;barra;intermediario;repetições;não;baixo;3;sim
-panturrilha-em-pe-com-halteres;Panturrilha em pé com halteres;exercício;Panturrilha;panturrilha;halteres;intermediario;repetições;não;baixo;3;sim
-panturrilha-em-pe-no-smith;Panturrilha em pé no Smith;exercício;Panturrilha;panturrilha;Smith;intermediario;repetições;não;baixo;3;sim
-crossover-unilateral-na-polia;Crossover unilateral na polia;exercício;Peito;empurrar;polia;intermediario;repetições;sim;baixo;3;sim
-crucifixo-com-elastico;Crucifixo com elástico;exercício;Peito;empurrar;elástico;intermediario;repetições;não;baixo;3;sim
-crucifixo-inclinado-com-halteres;Crucifixo inclinado com halteres;exercício;Peito;empurrar;halteres, banco;intermediario;repetições;não;baixo;3;sim
-crucifixo-na-maquina;Crucifixo na máquina;exercício;Peito;empurrar;máquina;iniciante;repetições;não;baixo;3;sim
-crucifixo-na-polia-baixa;Crucifixo na polia baixa;exercício;Peito;empurrar;polia;intermediario;repetições;não;baixo;3;sim
-crucifixo-reto-com-halteres;Crucifixo reto com halteres;exercício;Peito;empurrar;halteres, banco;intermediario;repetições;não;baixo;3;sim
-crucifixo-sentado-na-polia;Crucifixo sentado na polia;exercício;Peito;empurrar;polia;intermediario;repetições;não;baixo;3;sim
-desenvolvimento-arnold;Desenvolvimento Arnold;exercício;Ombros;empurrar;halteres;intermediario;repetições;não;baixo;3;sim
-desenvolvimento-com-barra;Desenvolvimento com barra;exercício;Ombros;empurrar;barra;intermediario;repetições;não;baixo;3;sim
-desenvolvimento-com-kettlebell;Desenvolvimento com kettlebell;exercício;Ombros;empurrar;kettlebell;intermediario;repetições;não;baixo;3;sim
-desenvolvimento-em-pe-com-barra;Desenvolvimento em pé com barra;exercício;Ombros;empurrar;barra;intermediario;repetições;não;baixo;3;sim
-desenvolvimento-na-maquina;Desenvolvimento na máquina;exercício;Ombros;empurrar;máquina;iniciante;repetições;não;baixo;3;sim
-desenvolvimento-sentado-com-halteres;Desenvolvimento sentado com halteres;exercício;Ombros;empurrar;halteres;iniciante;repetições;não;baixo;3;sim
-elevacao-frontal-com-elastico;Elevação frontal com elástico;exercício;Ombros;empurrar;elástico;iniciante;repetições;não;baixo;3;sim
-elevacao-frontal-com-halteres;Elevação frontal com halteres;exercício;Ombros;empurrar;halteres;intermediario;repetições;não;baixo;3;sim
-elevacao-lateral-com-elastico;Elevação lateral com elástico;exercício;Ombros;empurrar;elástico;iniciante;repetições;não;baixo;3;sim
-elevacao-lateral-na-maquina;Elevação lateral na máquina;exercício;Ombros;empurrar;máquina;iniciante;repetições;não;baixo;3;sim
-elevacao-lateral-na-polia;Elevação lateral na polia;exercício;Ombros;empurrar;polia;intermediario;repetições;não;baixo;3;sim
-elevacao-lateral-sentado;Elevação lateral sentado;exercício;Ombros;empurrar;halteres;intermediario;repetições;não;baixo;3;sim
-flexao-com-maos-proximas;Flexão com mãos próximas;exercício;Peito;empurrar;nenhum;intermediario;repetições;não;baixo;3;sim
-flexao-declinada;Flexão declinada;exercício;Peito;empurrar;banco;intermediario;repetições;não;baixo;3;sim
-flexao-diamante;Flexão diamante;exercício;Tríceps;empurrar;nenhum;intermediario;repetições;não;baixo;3;sim
-mergulho-na-maquina;Mergulho na máquina;exercício;Tríceps;empurrar;máquina;intermediario;repetições;não;baixo;3;sim
-paralelas-assistidas-com-foco-no-triceps;Paralelas assistidas com foco no tríceps;exercício;Tríceps;empurrar;máquina;intermediario;repetições;não;baixo;3;sim
-paralelas-com-foco-no-triceps;Paralelas com foco no tríceps;exercício;Tríceps;empurrar;paralelas;intermediario;repetições;não;baixo;3;sim
-supino-com-elastico;Supino com elástico;exercício;Peito;empurrar;elástico;iniciante;repetições;não;baixo;3;sim
-supino-declinado-com-barra;Supino declinado com barra;exercício;Peito;empurrar;barra, banco;intermediario;repetições;não;baixo;3;sim
-supino-declinado-com-halteres;Supino declinado com halteres;exercício;Peito;empurrar;halteres, banco;intermediario;repetições;não;baixo;3;sim
-supino-fechado-com-barra;Supino fechado com barra;exercício;Tríceps;empurrar;barra, banco;intermediario;repetições;não;baixo;3;sim
-supino-inclinado-na-maquina;Supino inclinado na máquina;exercício;Peito;empurrar;máquina;iniciante;repetições;não;baixo;3;sim
-supino-reto-no-smith;Supino reto no Smith;exercício;Peito;empurrar;Smith, banco;intermediario;repetições;não;baixo;3;sim
-supino-sentado-na-maquina;Supino sentado na máquina;exercício;Peito;empurrar;máquina;iniciante;repetições;não;baixo;3;sim
-abertura-com-elastico;Abertura com elástico;exercício;Ombros;puxar;elástico;iniciante;repetições;não;baixo;3;sim
-ativacao-escapular-na-barra;Ativação escapular na barra;exercício;Costas;puxar;barra fixa;intermediario;repetições;não;baixo;3;sim
-barra-fixa-assistida-com-elastico;Barra fixa assistida com elástico;exercício;Dorsais;puxar;barra fixa, elástico;intermediario;repetições;não;baixo;3;sim
-barra-fixa-com-pegada-aberta;Barra fixa com pegada aberta;exercício;Dorsais;puxar;barra fixa;intermediario;repetições;não;baixo;3;sim
-barra-fixa-supinada;Barra fixa supinada;exercício;Dorsais;puxar;barra fixa;intermediario;repetições;não;baixo;3;sim
-crucifixo-invertido-na-maquina;Crucifixo invertido na máquina;exercício;Ombros;puxar;máquina;intermediario;repetições;não;baixo;3;sim
-crucifixo-invertido-no-banco-inclinado;Crucifixo invertido no banco inclinado;exercício;Ombros;puxar;halteres, banco;intermediario;repetições;não;baixo;3;sim
-crucifixo-invertido-unilateral-na-polia;Crucifixo invertido unilateral na polia;exercício;Ombros;puxar;polia;intermediario;repetições;sim;baixo;3;sim
-encolhimento-com-barra;Encolhimento com barra;exercício;Trapézio;puxar;barra;intermediario;repetições;não;baixo;3;sim
-pulldown-com-bracos-estendidos-na-polia;Pulldown com braços estendidos na polia;exercício;Dorsais;puxar;polia;intermediario;repetições;não;baixo;3;sim
-pulldown-com-corda-e-bracos-estendidos;Pulldown com corda e braços estendidos;exercício;Dorsais;puxar;polia;intermediario;repetições;não;baixo;3;sim
-pullover-com-halteres;Pullover com halteres;exercício;Dorsais;puxar;halteres, banco;intermediario;repetições;não;baixo;3;sim
-puxada-ajoelhada-com-elastico;Puxada ajoelhada com elástico;exercício;Dorsais;puxar;elástico;intermediario;repetições;não;baixo;3;sim
-puxada-alta-com-elastico;Puxada alta com elástico;exercício;Dorsais;puxar;elástico;iniciante;repetições;não;baixo;3;sim
-puxada-com-pegada-fechada;Puxada com pegada fechada;exercício;Dorsais;puxar;polia;iniciante;repetições;não;baixo;3;sim
-puxada-unilateral-na-polia;Puxada unilateral na polia;exercício;Dorsais;puxar;polia;intermediario;repetições;sim;baixo;3;sim
-remada-t-com-apoio-no-peito;Remada T com apoio no peito;exercício;Costas;puxar;máquina;intermediario;repetições;não;baixo;3;sim
-remada-cavalinho;Remada cavalinho;exercício;Costas;puxar;barra;intermediario;repetições;não;baixo;3;sim
-remada-com-halteres-no-banco-inclinado;Remada com halteres no banco inclinado;exercício;Costas;puxar;halteres, banco;intermediario;repetições;não;baixo;3;sim
-remada-curvada-com-elastico;Remada curvada com elástico;exercício;Costas;puxar;elástico;iniciante;repetições;não;baixo;3;sim
-remada-deitada-no-banco-com-halteres;Remada deitada no banco com halteres;exercício;Costas;puxar;halteres, banco;intermediario;repetições;não;baixo;3;sim
-remada-invertida-na-barra;Remada invertida na barra;exercício;Costas;puxar;barra;iniciante;repetições;não;baixo;3;sim
-remada-na-barra-t;Remada na barra T;exercício;Costas;puxar;barra;intermediario;repetições;não;baixo;3;sim
-remada-sentada-na-polia-com-pegada-aberta;Remada sentada na polia com pegada aberta;exercício;Costas;puxar;polia;intermediario;repetições;não;baixo;3;sim
-remada-unilateral-na-polia;Remada unilateral na polia;exercício;Costas;puxar;polia;intermediario;repetições;sim;baixo;3;sim
-suspensao-na-barra;Suspensão na barra;exercício;Costas;puxar;barra fixa;intermediario;tempo;não;baixo;3;sim
-extensao-de-punho-com-barra;Extensão de punho com barra;exercício;Antebraço;braços;barra;intermediario;repetições;não;baixo;3;sim
-extensao-de-punho-com-halteres;Extensão de punho com halteres;exercício;Antebraço;braços;halteres;intermediario;repetições;não;baixo;3;sim
-rolo-de-antebraco;Rolo de antebraço;exercício;Antebraço;braços;rolo de punho;intermediario;repetições;não;baixo;3;sim
-rosca-scott-com-barra;Rosca Scott com barra;exercício;Bíceps;braços;barra, banco;intermediario;repetições;não;baixo;3;sim
-rosca-scott-com-halter;Rosca Scott com halter;exercício;Bíceps;braços;halteres, banco;intermediario;repetições;não;baixo;3;sim
-rosca-scott-na-maquina;Rosca Scott na máquina;exercício;Bíceps;braços;máquina;iniciante;repetições;não;baixo;3;sim
-rosca-zottman;Rosca Zottman;exercício;Bíceps;braços;halteres;intermediario;repetições;não;baixo;3;sim
-rosca-de-punho-com-barra;Rosca de punho com barra;exercício;Antebraço;braços;barra;intermediario;repetições;não;baixo;3;sim
-rosca-de-punho-com-halteres;Rosca de punho com halteres;exercício;Antebraço;braços;halteres;intermediario;repetições;não;baixo;3;sim
-rosca-direta-com-barra-w;Rosca direta com barra W;exercício;Bíceps;braços;barra W;iniciante;repetições;não;baixo;3;sim
-rosca-direta-na-maquina;Rosca direta na máquina;exercício;Bíceps;braços;máquina;intermediario;repetições;não;baixo;3;sim
-rosca-direta-na-polia;Rosca direta na polia;exercício;Bíceps;braços;polia;intermediario;repetições;não;baixo;3;sim
-rosca-martelo-com-corda-na-polia;Rosca martelo com corda na polia;exercício;Bíceps;braços;polia;intermediario;repetições;não;baixo;3;sim
-rosca-martelo-com-elastico;Rosca martelo com elástico;exercício;Bíceps;braços;elástico;iniciante;repetições;não;baixo;3;sim
-rosca-martelo-no-banco-inclinado;Rosca martelo no banco inclinado;exercício;Bíceps;braços;halteres, banco;intermediario;repetições;não;baixo;3;sim
-rosca-no-banco-inclinado;Rosca no banco inclinado;exercício;Bíceps;braços;halteres, banco;intermediario;repetições;não;baixo;3;sim
-rosca-unilateral-na-polia;Rosca unilateral na polia;exercício;Bíceps;braços;polia;intermediario;repetições;sim;baixo;3;sim
-triceps-acima-da-cabeca-na-polia;Tríceps acima da cabeça na polia;exercício;Tríceps;braços;polia;intermediario;repetições;não;baixo;3;sim
-triceps-coice-com-halter;Tríceps coice com halter;exercício;Tríceps;braços;halteres;intermediario;repetições;sim;baixo;3;sim
-triceps-coice-na-polia;Tríceps coice na polia;exercício;Tríceps;braços;polia;intermediario;repetições;não;baixo;3;sim
-triceps-na-polia-com-pegada-inversa;Tríceps na polia com pegada inversa;exercício;Tríceps;braços;polia;intermediario;repetições;não;baixo;3;sim
-triceps-testa-com-halteres;Tríceps testa com halteres;exercício;Tríceps;braços;halteres, banco;intermediario;repetições;não;baixo;3;sim
-triceps-unilateral-na-polia;Tríceps unilateral na polia;exercício;Tríceps;braços;polia;intermediario;repetições;sim;baixo;3;sim
-abdominal-ajoelhado-na-polia;Abdominal ajoelhado na polia;exercício;Abdômen e core;core;polia;intermediario;repetições;não;baixo;3;sim
-abdominal-completo;Abdominal completo;exercício;Abdômen e core;core;nenhum;intermediario;repetições;não;baixo;3;sim
-abdominal-na-maquina;Abdominal na máquina;exercício;Abdômen e core;core;máquina;iniciante;repetições;não;baixo;3;sim
-abdominal-obliquo;Abdominal oblíquo;exercício;Abdômen e core;core;nenhum;iniciante;repetições;não;baixo;3;sim
-abdominal-toque-nos-calcanhares;Abdominal toque nos calcanhares;exercício;Abdômen e core;core;nenhum;iniciante;repetições;não;baixo;3;sim
-elevacao-de-joelhos-na-barra-fixa;Elevação de joelhos na barra fixa;exercício;Abdômen e core;core;barra fixa;intermediario;repetições;não;baixo;3;sim
-elevacao-de-joelhos-nas-paralelas;Elevação de joelhos nas paralelas;exercício;Abdômen e core;core;paralelas;intermediario;repetições;não;baixo;3;sim
-elevacao-de-pernas-deitado;Elevação de pernas deitado;exercício;Abdômen e core;core;nenhum;intermediario;repetições;não;baixo;3;sim
-giro-russo;Giro russo;exercício;Abdômen e core;core;nenhum;iniciante;repetições;não;baixo;3;sim
-giro-russo-com-peso;Giro russo com peso;exercício;Abdômen e core;core;anilha;intermediario;repetições;não;baixo;3;sim
-prancha-invertida;Prancha invertida;exercício;Abdômen e core;core;nenhum;iniciante;tempo;não;baixo;3;sim
-pressao-antirrotacao-na-polia;Pressão antirrotação na polia;exercício;Abdômen e core;core;polia;intermediario;repetições;não;baixo;3;sim
-roda-abdominal;Roda abdominal;exercício;Abdômen e core;core;roda abdominal;avancado;repetições;não;baixo;3;não
-burpee;Burpee;exercício;Corpo inteiro;corpo inteiro;nenhum;avancado;repetições;não;alto;3;não
-caminhada-com-peso-de-um-lado;Caminhada com peso de um lado;exercício;Corpo inteiro;corpo inteiro;halteres;intermediario;distância;sim;baixo;3;sim
-corrida-parada-com-joelhos-altos;Corrida parada com joelhos altos;exercício;Corpo inteiro;corpo inteiro;nenhum;intermediario;repetições;não;alto;3;sim
-empurrar-o-treno;Empurrar o trenó;exercício;Corpo inteiro;corpo inteiro;trenó;intermediario;distância;não;baixo;3;sim
-puxada-de-treno;Puxada de trenó;exercício;Corpo inteiro;corpo inteiro;trenó;intermediario;distância;não;baixo;3;sim
-bicicleta-com-bracos;Bicicleta com braços;exercício;Cardio;cardio;bicicleta;iniciante;tempo;não;baixo;3;sim
-corda-naval;Corda naval;exercício;Cardio;cardio;corda naval;intermediario;tempo;não;baixo;3;sim
-escada-ergometrica;Escada ergométrica;exercício;Cardio;cardio;máquina;iniciante;tempo;não;baixo;3;sim
-pular-corda;Pular corda;exercício;Cardio;cardio;corda;intermediario;tempo;não;baixo;3;sim
-afundo-com-barra;Afundo com barra;exercício;Quadríceps;joelho;barra;intermediario;repetições;sim;baixo;4;não
-afundo-com-halteres-acima-da-cabeca;Afundo com halteres acima da cabeça;exercício;Quadríceps;joelho;halteres;avancado;repetições;sim;baixo;4;não
-afundo-com-salto;Afundo com salto;exercício;Quadríceps;joelho;nenhum;intermediario;repetições;não;alto;4;não
-afundo-cruzado-com-halteres;Afundo cruzado com halteres;exercício;Quadríceps;joelho;halteres;intermediario;repetições;sim;baixo;4;não
-afundo-para-tras-com-barra;Afundo para trás com barra;exercício;Quadríceps;joelho;barra;intermediario;repetições;sim;baixo;4;não
-afundo-parado-com-halteres;Afundo parado com halteres;exercício;Quadríceps;joelho;halteres;intermediario;repetições;sim;baixo;4;não
-agachamento-zercher;Agachamento Zercher;exercício;Quadríceps;joelho;barra;avancado;repetições;não;baixo;4;não
-agachamento-com-cinturao;Agachamento com cinturão;exercício;Quadríceps;joelho;máquina;avancado;repetições;não;baixo;4;não
-agachamento-com-halteres;Agachamento com halteres;exercício;Quadríceps;joelho;halteres;intermediario;repetições;não;baixo;4;não
-agachamento-com-pausa;Agachamento com pausa;exercício;Quadríceps;joelho;barra;intermediario;repetições;não;baixo;4;não
-agachamento-completo-com-barra;Agachamento completo com barra;exercício;Quadríceps;joelho;barra;intermediario;repetições;não;baixo;4;não
-agachamento-hack-com-barra;Agachamento hack com barra;exercício;Quadríceps;joelho;barra;avancado;repetições;não;baixo;4;não
-agachamento-na-fita-de-suspensao;Agachamento na fita de suspensão;exercício;Quadríceps;joelho;fita de suspensão;intermediario;repetições;não;baixo;4;não
-agachamento-na-maquina;Agachamento na máquina;exercício;Quadríceps;joelho;máquina;intermediario;repetições;não;baixo;4;não
-agachamento-pistol;Agachamento pistol;exercício;Quadríceps;joelho;nenhum;avancado;repetições;sim;baixo;4;não
-agachamento-pistol-com-apoio;Agachamento pistol com apoio;exercício;Quadríceps;joelho;apoio fixo;avancado;repetições;sim;baixo;4;não
-agachamento-pendulo-na-maquina;Agachamento pêndulo na máquina;exercício;Quadríceps;joelho;máquina;intermediario;repetições;não;baixo;4;não
-agachamento-sissy-com-peso;Agachamento sissy com peso;exercício;Quadríceps;joelho;anilha;avancado;repetições;não;baixo;4;não
-agachamento-sumo-com-barra;Agachamento sumô com barra;exercício;Quadríceps;joelho;barra;intermediario;repetições;não;baixo;4;não
-cadeira-extensora-unilateral;Cadeira extensora unilateral;exercício;Quadríceps;joelho;máquina;intermediario;repetições;sim;baixo;4;não
-leg-press-horizontal;Leg press horizontal;exercício;Quadríceps;joelho;máquina;iniciante;repetições;não;baixo;4;não
-leg-press-unilateral;Leg press unilateral;exercício;Quadríceps;joelho;máquina;intermediario;repetições;sim;baixo;4;não
-passada-com-saco-de-areia;Passada com saco de areia;exercício;Quadríceps;joelho;saco de areia;intermediario;distância;sim;baixo;4;não
-salto-do-sapo;Salto do sapo;exercício;Quadríceps;joelho;nenhum;intermediario;repetições;não;alto;4;não
-salto-lateral-na-caixa;Salto lateral na caixa;exercício;Quadríceps;joelho;caixa;intermediario;repetições;não;alto;4;não
-subida-no-banco-com-halteres;Subida no banco com halteres;exercício;Quadríceps;joelho;halteres;intermediario;repetições;sim;baixo;4;não
-elevacao-pelvica-no-smith;Elevação pélvica no Smith;exercício;Glúteos;quadril;Smith;intermediario;repetições;não;baixo;4;não
-elevacao-pelvica-sapo-com-halter;Elevação pélvica sapo com halter;exercício;Glúteos;quadril;halteres;intermediario;repetições;não;baixo;4;não
-elevacao-pelvica-unilateral-com-halter;Elevação pélvica unilateral com halter;exercício;Glúteos;quadril;halteres, banco;intermediario;repetições;sim;baixo;4;não
-extensao-lombar-no-banco-romano-com-peso;Extensão lombar no banco romano com peso;exercício;Lombar;quadril;banco romano, anilha;intermediario;repetições;não;baixo;4;não
-flexora-em-pe-na-maquina;Flexora em pé na máquina;exercício;Posterior de coxa;quadril;máquina;intermediario;repetições;não;baixo;4;não
-flexao-de-joelhos-no-banco-ghd;Flexão de joelhos no banco GHD;exercício;Posterior de coxa;quadril;banco GHD;avancado;repetições;não;baixo;4;não
-flexao-nordica;Flexão nórdica;exercício;Posterior de coxa;quadril;apoio fixo;avancado;repetições;não;baixo;4;não
-levantamento-terra-com-barra-hexagonal;Levantamento terra com barra hexagonal;exercício;Glúteos;quadril;barra hexagonal;intermediario;repetições;não;baixo;4;não
-levantamento-terra-com-halteres;Levantamento terra com halteres;exercício;Glúteos;quadril;halteres;intermediario;repetições;não;baixo;4;não
-levantamento-terra-com-pernas-estendidas;Levantamento terra com pernas estendidas;exercício;Posterior de coxa;quadril;barra;intermediario;repetições;não;baixo;4;não
-levantamento-terra-no-smith;Levantamento terra no Smith;exercício;Glúteos;quadril;Smith;intermediario;repetições;não;baixo;4;não
-levantamento-terra-romeno-no-smith;Levantamento terra romeno no Smith;exercício;Posterior de coxa;quadril;Smith;intermediario;repetições;não;baixo;4;não
-levantamento-terra-romeno-unilateral-com-barra;Levantamento terra romeno unilateral com barra;exercício;Posterior de coxa;quadril;barra;avancado;repetições;sim;baixo;4;não
-ponte-de-gluteos-com-barra;Ponte de glúteos com barra;exercício;Glúteos;quadril;barra;intermediario;repetições;não;baixo;4;não
-ponte-de-gluteos-parcial-com-barra;Ponte de glúteos parcial com barra;exercício;Glúteos;quadril;barra;intermediario;repetições;não;baixo;4;não
-panturrilha-na-maquina;Panturrilha na máquina;exercício;Panturrilha;panturrilha;máquina;iniciante;repetições;não;baixo;4;não
-panturrilha-no-leg-press;Panturrilha no leg press;exercício;Panturrilha;panturrilha;máquina;intermediario;repetições;não;baixo;4;não
-panturrilha-unilateral-com-barra;Panturrilha unilateral com barra;exercício;Panturrilha;panturrilha;barra;intermediario;repetições;sim;baixo;4;não
-panturrilha-unilateral-com-halter;Panturrilha unilateral com halter;exercício;Panturrilha;panturrilha;halteres;intermediario;repetições;sim;baixo;4;não
-panturrilha-unilateral-em-pe;Panturrilha unilateral em pé;exercício;Panturrilha;panturrilha;nenhum;intermediario;repetições;sim;baixo;4;não
-panturrilha-unilateral-na-maquina;Panturrilha unilateral na máquina;exercício;Panturrilha;panturrilha;máquina;intermediario;repetições;sim;baixo;4;não
-compressao-de-anilha;Compressão de anilha;exercício;Peito;empurrar;anilha;intermediario;repetições;não;baixo;4;não
-crucifixo-declinado-com-halteres;Crucifixo declinado com halteres;exercício;Peito;empurrar;halteres, banco;intermediario;repetições;não;baixo;4;não
-crucifixo-na-fita-de-suspensao;Crucifixo na fita de suspensão;exercício;Peito;empurrar;fita de suspensão;intermediario;repetições;não;baixo;4;não
-desenvolvimento-com-impulso-das-pernas;Desenvolvimento com impulso das pernas;exercício;Ombros;empurrar;barra;intermediario;repetições;não;baixo;4;não
-desenvolvimento-em-pe-com-halteres;Desenvolvimento em pé com halteres;exercício;Ombros;empurrar;halteres;iniciante;repetições;não;baixo;4;não
-desenvolvimento-na-maquina-de-anilhas;Desenvolvimento na máquina de anilhas;exercício;Ombros;empurrar;máquina;intermediario;repetições;não;baixo;4;não
-desenvolvimento-no-smith;Desenvolvimento no Smith;exercício;Ombros;empurrar;Smith;intermediario;repetições;não;baixo;4;não
-desenvolvimento-unilateral-com-barra-no-apoio-de-chao;Desenvolvimento unilateral com barra no apoio de chão;exercício;Ombros;empurrar;barra;intermediario;repetições;sim;baixo;4;não
-elevacao-de-anilha-acima-da-cabeca;Elevação de anilha acima da cabeça;exercício;Ombros;empurrar;anilha;intermediario;repetições;não;baixo;4;não
-elevacao-frontal-com-anilha;Elevação frontal com anilha;exercício;Ombros;empurrar;anilha;intermediario;repetições;não;baixo;4;não
-elevacao-frontal-com-barra;Elevação frontal com barra;exercício;Ombros;empurrar;barra;intermediario;repetições;não;baixo;4;não
-elevacao-frontal-na-fita-de-suspensao;Elevação frontal na fita de suspensão;exercício;Ombros;empurrar;fita de suspensão;intermediario;repetições;não;baixo;4;não
-elevacao-frontal-na-polia;Elevação frontal na polia;exercício;Ombros;empurrar;polia;intermediario;repetições;não;baixo;4;não
-elevacao-lateral-unilateral-na-polia;Elevação lateral unilateral na polia;exercício;Ombros;empurrar;polia;intermediario;repetições;sim;baixo;4;não
-flexao-com-palmas;Flexão com palmas;exercício;Peito;empurrar;nenhum;avancado;repetições;não;baixo;4;não
-flexao-com-peso;Flexão com peso;exercício;Peito;empurrar;anilha;avancado;repetições;não;baixo;4;não
-flexao-com-um-braco;Flexão com um braço;exercício;Peito;empurrar;nenhum;avancado;repetições;sim;baixo;4;não
-flexao-em-parada-de-mao;Flexão em parada de mão;exercício;Ombros;empurrar;nenhum;avancado;repetições;não;baixo;4;não
-flexao-nas-argolas;Flexão nas argolas;exercício;Peito;empurrar;argolas;avancado;repetições;não;baixo;4;não
-flexao-pike;Flexão pike;exercício;Ombros;empurrar;nenhum;avancado;repetições;não;baixo;4;não
-mergulho-nas-argolas;Mergulho nas argolas;exercício;Peito;empurrar;argolas;avancado;repetições;não;baixo;4;não
-paralelas-assistidas-com-foco-no-peito;Paralelas assistidas com foco no peito;exercício;Peito;empurrar;máquina;intermediario;repetições;não;baixo;4;não
-paralelas-com-foco-no-peito;Paralelas com foco no peito;exercício;Peito;empurrar;paralelas;intermediario;repetições;não;baixo;4;não
-paralelas-com-peso-e-foco-no-peito;Paralelas com peso e foco no peito;exercício;Peito;empurrar;paralelas, anilha;avancado;repetições;não;baixo;4;não
-paralelas-com-peso-e-foco-no-triceps;Paralelas com peso e foco no tríceps;exercício;Tríceps;empurrar;paralelas, anilha;avancado;repetições;não;baixo;4;não
-prancha-com-extensao-dos-bracos;Prancha com extensão dos braços;exercício;Peito;empurrar;nenhum;avancado;repetições;não;baixo;4;não
-prancha-com-toque-no-ombro;Prancha com toque no ombro;exercício;Ombros;empurrar;nenhum;intermediario;repetições;não;baixo;4;não
-supino-articulado-na-maquina;Supino articulado na máquina;exercício;Peito;empurrar;máquina;intermediario;repetições;não;baixo;4;não
-supino-com-anilha;Supino com anilha;exercício;Peito;empurrar;anilha;intermediario;repetições;não;baixo;4;não
-supino-com-halteres-unidos;Supino com halteres unidos;exercício;Peito;empurrar;halteres, banco;intermediario;repetições;não;baixo;4;não
-supino-com-pegada-aberta;Supino com pegada aberta;exercício;Peito;empurrar;barra, banco;intermediario;repetições;não;baixo;4;não
-supino-com-pes-elevados;Supino com pés elevados;exercício;Peito;empurrar;barra, banco;intermediario;repetições;não;baixo;4;não
-supino-declinado-na-maquina;Supino declinado na máquina;exercício;Peito;empurrar;máquina;intermediario;repetições;não;baixo;4;não
-supino-declinado-no-smith;Supino declinado no Smith;exercício;Peito;empurrar;Smith, banco;intermediario;repetições;não;baixo;4;não
-supino-inclinado-no-smith;Supino inclinado no Smith;exercício;Peito;empurrar;Smith, banco;intermediario;repetições;não;baixo;4;não
-supino-no-chao-com-barra;Supino no chão com barra;exercício;Peito;empurrar;barra;intermediario;repetições;não;baixo;4;não
-supino-no-chao-com-halteres;Supino no chão com halteres;exercício;Peito;empurrar;halteres;intermediario;repetições;não;baixo;4;não
-supino-reto-na-polia;Supino reto na polia;exercício;Peito;empurrar;polia;intermediario;repetições;não;baixo;4;não
-volta-ao-corpo-com-kettlebell;Volta ao corpo com kettlebell;exercício;Ombros;empurrar;kettlebell;intermediario;repetições;não;baixo;4;não
-volta-na-cabeca-com-kettlebell;Volta na cabeça com kettlebell;exercício;Ombros;empurrar;kettlebell;intermediario;repetições;não;baixo;4;não
-barra-fixa-ate-o-peito;Barra fixa até o peito;exercício;Dorsais;puxar;barra fixa;avancado;repetições;não;baixo;4;não
-barra-fixa-com-impulso;Barra fixa com impulso;exercício;Dorsais;puxar;barra fixa;avancado;repetições;não;baixo;4;não
-barra-fixa-com-peso;Barra fixa com peso;exercício;Dorsais;puxar;barra fixa, anilha;avancado;repetições;não;baixo;4;não
-barra-fixa-nas-argolas;Barra fixa nas argolas;exercício;Dorsais;puxar;argolas;avancado;repetições;não;baixo;4;não
-barra-fixa-negativa;Barra fixa negativa;exercício;Dorsais;puxar;barra fixa;intermediario;repetições;não;baixo;4;não
-barra-fixa-supinada-assistida;Barra fixa supinada assistida;exercício;Dorsais;puxar;máquina;intermediario;repetições;não;baixo;4;não
-barra-fixa-supinada-com-peso;Barra fixa supinada com peso;exercício;Dorsais;puxar;barra fixa, anilha;avancado;repetições;não;baixo;4;não
-crucifixo-invertido-na-polia;Crucifixo invertido na polia;exercício;Ombros;puxar;polia;intermediario;repetições;não;baixo;4;não
-elevacao-em-y-na-polia;Elevação em Y na polia;exercício;Ombros;puxar;polia;intermediario;repetições;não;baixo;4;não
-elevacao-em-y-no-banco-inclinado;Elevação em Y no banco inclinado;exercício;Ombros;puxar;halteres, banco;intermediario;repetições;não;baixo;4;não
-encolhimento-na-maquina;Encolhimento na máquina;exercício;Trapézio;puxar;máquina;intermediario;repetições;não;baixo;4;não
-encolhimento-na-polia;Encolhimento na polia;exercício;Trapézio;puxar;polia;intermediario;repetições;não;baixo;4;não
-encolhimento-no-smith;Encolhimento no Smith;exercício;Trapézio;puxar;Smith;intermediario;repetições;não;baixo;4;não
-levantamento-terra-parcial;Levantamento terra parcial;exercício;Costas;puxar;barra;avancado;repetições;não;baixo;4;não
-pullover-na-maquina;Pullover na máquina;exercício;Dorsais;puxar;máquina;intermediario;repetições;não;baixo;4;não
-remada-meadows-com-barra;Remada Meadows com barra;exercício;Costas;puxar;barra;avancado;repetições;não;baixo;4;não
-remada-pendlay;Remada Pendlay;exercício;Costas;puxar;barra;avancado;repetições;não;baixo;4;não
-remada-alta-articulada-na-maquina;Remada alta articulada na máquina;exercício;Dorsais;puxar;máquina;intermediario;repetições;não;baixo;4;não
-remada-alta-com-barra;Remada alta com barra;exercício;Ombros;puxar;barra;intermediario;repetições;não;baixo;4;não
-remada-alta-com-halteres;Remada alta com halteres;exercício;Ombros;puxar;halteres;intermediario;repetições;não;baixo;4;não
-remada-alta-na-polia;Remada alta na polia;exercício;Ombros;puxar;polia;intermediario;repetições;não;baixo;4;não
-remada-articulada-na-maquina;Remada articulada na máquina;exercício;Costas;puxar;máquina;intermediario;repetições;não;baixo;4;não
-remada-baixa-articulada-na-maquina;Remada baixa articulada na máquina;exercício;Costas;puxar;máquina;intermediario;repetições;não;baixo;4;não
-remada-curvada-no-smith;Remada curvada no Smith;exercício;Costas;puxar;Smith;intermediario;repetições;não;baixo;4;não
-remada-deitada-no-banco-com-barra;Remada deitada no banco com barra;exercício;Costas;puxar;barra, banco;intermediario;repetições;não;baixo;4;não
-remada-em-prancha-com-halteres;Remada em prancha com halteres;exercício;Costas;puxar;halteres;avancado;repetições;não;baixo;4;não
-remada-gorila-com-kettlebell;Remada gorila com kettlebell;exercício;Costas;puxar;kettlebell;intermediario;repetições;não;baixo;4;não
-remada-na-fita-de-suspensao;Remada na fita de suspensão;exercício;Costas;puxar;fita de suspensão;intermediario;repetições;não;baixo;4;não
-remada-sentada-na-polia-com-barra-reta;Remada sentada na polia com barra reta;exercício;Costas;puxar;polia;intermediario;repetições;não;baixo;4;não
-tracao-vertical-na-maquina;Tração vertical na máquina;exercício;Dorsais;puxar;máquina;intermediario;repetições;não;baixo;4;não
-extensao-de-triceps-na-maquina;Extensão de tríceps na máquina;exercício;Tríceps;braços;máquina;intermediario;repetições;não;baixo;4;não
-rosca-arrastada;Rosca arrastada;exercício;Bíceps;braços;barra;intermediario;repetições;não;baixo;4;não
-rosca-com-anilha;Rosca com anilha;exercício;Bíceps;braços;anilha;intermediario;repetições;não;baixo;4;não
-rosca-com-kettlebell;Rosca com kettlebell;exercício;Bíceps;braços;kettlebell;intermediario;repetições;não;baixo;4;não
-rosca-concentrada-invertida;Rosca concentrada invertida;exercício;Bíceps;braços;halteres;intermediario;repetições;sim;baixo;4;não
-rosca-de-punho-com-barra-por-tras-do-corpo;Rosca de punho com barra por trás do corpo;exercício;Antebraço;braços;barra;intermediario;repetições;não;baixo;4;não
-rosca-direta-na-fita-de-suspensao;Rosca direta na fita de suspensão;exercício;Bíceps;braços;fita de suspensão;intermediario;repetições;não;baixo;4;não
-rosca-garcom-com-halter;Rosca garçom com halter;exercício;Bíceps;braços;halteres;intermediario;repetições;não;baixo;4;não
-rosca-invertida-com-barra;Rosca invertida com barra;exercício;Bíceps;braços;barra;intermediario;repetições;não;baixo;4;não
-rosca-invertida-com-halteres;Rosca invertida com halteres;exercício;Bíceps;braços;halteres;intermediario;repetições;não;baixo;4;não
-rosca-invertida-na-polia;Rosca invertida na polia;exercício;Bíceps;braços;polia;intermediario;repetições;não;baixo;4;não
-rosca-martelo-cruzada;Rosca martelo cruzada;exercício;Bíceps;braços;halteres;intermediario;repetições;não;baixo;4;não
-rosca-martelo-em-direcao-ao-peito;Rosca martelo em direção ao peito;exercício;Bíceps;braços;halteres;intermediario;repetições;não;baixo;4;não
-rosca-martelo-na-polia;Rosca martelo na polia;exercício;Bíceps;braços;polia;intermediario;repetições;não;baixo;4;não
-rosca-na-polia-alta;Rosca na polia alta;exercício;Bíceps;braços;polia;intermediario;repetições;não;baixo;4;não
-rosca-na-polia-por-tras-do-corpo;Rosca na polia por trás do corpo;exercício;Bíceps;braços;polia;intermediario;repetições;não;baixo;4;não
-rosca-spider-com-barra;Rosca spider com barra;exercício;Bíceps;braços;barra, banco;intermediario;repetições;não;baixo;4;não
-rosca-spider-com-halteres;Rosca spider com halteres;exercício;Bíceps;braços;halteres, banco;intermediario;repetições;não;baixo;4;não
-triceps-jm-com-barra;Tríceps JM com barra;exercício;Tríceps;braços;barra, banco;avancado;repetições;não;baixo;4;não
-triceps-tate-com-halteres;Tríceps Tate com halteres;exercício;Tríceps;braços;halteres;intermediario;repetições;não;baixo;4;não
-triceps-frances-com-barra;Tríceps francês com barra;exercício;Tríceps;braços;barra;intermediario;repetições;não;baixo;4;não
-triceps-frances-na-polia;Tríceps francês na polia;exercício;Tríceps;braços;polia;intermediario;repetições;não;baixo;4;não
-triceps-na-fita-de-suspensao;Tríceps na fita de suspensão;exercício;Tríceps;braços;fita de suspensão;intermediario;repetições;não;baixo;4;não
-triceps-no-solo;Tríceps no solo;exercício;Tríceps;braços;nenhum;intermediario;repetições;não;baixo;4;não
-triceps-sentado-na-maquina;Tríceps sentado na máquina;exercício;Tríceps;braços;máquina;iniciante;repetições;não;baixo;4;não
-triceps-unilateral-com-halter;Tríceps unilateral com halter;exercício;Tríceps;braços;halteres;intermediario;repetições;sim;baixo;4;não
-abdominal-bicicleta;Abdominal bicicleta;exercício;Abdômen e core;core;nenhum;iniciante;repetições;não;baixo;4;não
-abdominal-canivete;Abdominal canivete;exercício;Abdômen e core;core;nenhum;intermediario;repetições;não;baixo;4;não
-abdominal-completo-com-peso;Abdominal completo com peso;exercício;Abdômen e core;core;anilha;intermediario;repetições;não;baixo;4;não
-abdominal-cotovelo-ao-joelho;Abdominal cotovelo ao joelho;exercício;Abdômen e core;core;nenhum;iniciante;repetições;não;baixo;4;não
-abdominal-curto-com-peso;Abdominal curto com peso;exercício;Abdômen e core;core;anilha;intermediario;repetições;não;baixo;4;não
-abdominal-declinado;Abdominal declinado;exercício;Abdômen e core;core;banco;intermediario;repetições;não;baixo;4;não
-abdominal-declinado-com-peso;Abdominal declinado com peso;exercício;Abdômen e core;core;banco, anilha;intermediario;repetições;não;baixo;4;não
-abdominal-toque-nos-pes;Abdominal toque nos pés;exercício;Abdômen e core;core;nenhum;intermediario;repetições;não;baixo;4;não
-bandeira-do-dragao;Bandeira do dragão;exercício;Abdômen e core;core;banco;avancado;repetições;não;baixo;4;não
-bicicleta-com-pernas-elevadas;Bicicleta com pernas elevadas;exercício;Abdômen e core;core;nenhum;intermediario;repetições;não;baixo;4;não
-canivete-completo;Canivete completo;exercício;Abdômen e core;core;nenhum;avancado;repetições;não;baixo;4;não
-canivete-na-fita-de-suspensao;Canivete na fita de suspensão;exercício;Abdômen e core;core;fita de suspensão;intermediario;repetições;não;baixo;4;não
-canoa-com-balanco;Canoa com balanço;exercício;Abdômen e core;core;nenhum;intermediario;repetições;não;baixo;4;não
-elevacao-de-joelhos-deitado;Elevação de joelhos deitado;exercício;Abdômen e core;core;nenhum;iniciante;repetições;não;baixo;4;não
-elevacao-de-pernas-na-barra-fixa;Elevação de pernas na barra fixa;exercício;Abdômen e core;core;barra fixa;avancado;repetições;não;baixo;4;não
-elevacao-de-pernas-nas-paralelas;Elevação de pernas nas paralelas;exercício;Abdômen e core;core;paralelas;avancado;repetições;não;baixo;4;não
-flexao-lateral-do-tronco;Flexão lateral do tronco;exercício;Abdômen e core;core;nenhum;iniciante;repetições;não;baixo;4;não
-flexao-lateral-do-tronco-com-halter;Flexão lateral do tronco com halter;exercício;Abdômen e core;core;halteres;intermediario;repetições;sim;baixo;4;não
-pernada-alternada;Pernada alternada;exercício;Abdômen e core;core;nenhum;intermediario;repetições;não;baixo;4;não
-prancha-homem-aranha;Prancha homem-aranha;exercício;Abdômen e core;core;nenhum;intermediario;repetições;não;baixo;4;não
-pes-na-barra;Pés na barra;exercício;Abdômen e core;core;barra fixa;avancado;repetições;não;baixo;4;não
-rotacao-com-barra-no-apoio-de-chao;Rotação com barra no apoio de chão;exercício;Abdômen e core;core;barra;intermediario;repetições;não;baixo;4;não
-rotacao-de-tronco-na-maquina;Rotação de tronco na máquina;exercício;Abdômen e core;core;máquina;intermediario;repetições;não;baixo;4;não
-rotacao-na-polia-de-baixo-para-cima;Rotação na polia de baixo para cima;exercício;Abdômen e core;core;polia;intermediario;repetições;não;baixo;4;não
-rotacao-na-polia-de-cima-para-baixo;Rotação na polia de cima para baixo;exercício;Abdômen e core;core;polia;intermediario;repetições;não;baixo;4;não
-sustentacao-em-l;Sustentação em L;exercício;Abdômen e core;core;paralelas;avancado;tempo;não;baixo;4;não
-agachamento-com-barra-acima-da-cabeca;Agachamento com barra acima da cabeça;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não
-agachamento-com-desenvolvimento-e-barra;Agachamento com desenvolvimento e barra;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não
-agachamento-com-desenvolvimento-e-kettlebell;Agachamento com desenvolvimento e kettlebell;exercício;Corpo inteiro;corpo inteiro;kettlebell;avancado;repetições;não;baixo;4;não
-agachamento-com-remada-na-polia;Agachamento com remada na polia;exercício;Corpo inteiro;corpo inteiro;máquina;intermediario;repetições;não;baixo;4;não
-agachamento-e-desenvolvimento-com-barra-no-apoio-de-chao;Agachamento e desenvolvimento com barra no apoio de chão;exercício;Corpo inteiro;corpo inteiro;barra;intermediario;repetições;não;baixo;4;não
-arranque-com-barra;Arranque com barra;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não
-arranque-com-halter;Arranque com halter;exercício;Corpo inteiro;corpo inteiro;halteres;avancado;repetições;sim;baixo;4;não
-arranque-com-kettlebell;Arranque com kettlebell;exercício;Corpo inteiro;corpo inteiro;kettlebell;avancado;repetições;sim;baixo;4;não
-arranque-de-potencia;Arranque de potência;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não
-arranque-suspenso;Arranque suspenso;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não
-arremesso-com-pes-alternados;Arremesso com pés alternados;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não
-arremesso-de-bola-medicinal-no-chao;Arremesso de bola medicinal no chão;exercício;Corpo inteiro;corpo inteiro;bola medicinal;intermediario;repetições;não;baixo;4;não
-arremesso-de-bola-na-parede;Arremesso de bola na parede;exercício;Corpo inteiro;corpo inteiro;bola medicinal;intermediario;repetições;não;baixo;4;não
-arremesso-olimpico;Arremesso olímpico;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não
-burpee-com-salto-a-distancia;Burpee com salto à distância;exercício;Corpo inteiro;corpo inteiro;nenhum;avancado;repetições;não;alto;4;não
-burpee-sobre-a-barra;Burpee sobre a barra;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;alto;4;não
-cachorro-olhando-para-baixo;Cachorro olhando para baixo;exercício;Corpo inteiro;corpo inteiro;nenhum;intermediario;repetições;não;baixo;4;não
-caminhada-do-urso;Caminhada do urso;exercício;Corpo inteiro;corpo inteiro;nenhum;intermediario;distância;não;baixo;4;não
-elevacao-para-prancha-frontal-na-barra;Elevação para prancha frontal na barra;exercício;Corpo inteiro;corpo inteiro;barra fixa;avancado;repetições;não;baixo;4;não
-encolhimento-com-salto;Encolhimento com salto;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;alto;4;não
-entrada-sob-a-barra;Entrada sob a barra;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não
-levantamento-ao-peito;Levantamento ao peito;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não
-levantamento-ao-peito-com-desenvolvimento;Levantamento ao peito com desenvolvimento;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não
-levantamento-ao-peito-com-kettlebell;Levantamento ao peito com kettlebell;exercício;Corpo inteiro;corpo inteiro;kettlebell;avancado;repetições;não;baixo;4;não
-levantamento-ao-peito-de-potencia;Levantamento ao peito de potência;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não
-levantamento-ao-peito-suspenso;Levantamento ao peito suspenso;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não
-levantamento-terra-com-puxada-alta;Levantamento terra com puxada alta;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não
-levantamento-turco-com-kettlebell;Levantamento turco com kettlebell;exercício;Corpo inteiro;corpo inteiro;kettlebell;avancado;repetições;sim;baixo;4;não
-parada-de-mao;Parada de mão;exercício;Corpo inteiro;corpo inteiro;nenhum;avancado;tempo;não;baixo;4;não
-prancha-frontal-na-barra;Prancha frontal na barra;exercício;Corpo inteiro;corpo inteiro;barra fixa;avancado;tempo;não;baixo;4;não
-puxada-alta-com-kettlebell;Puxada alta com kettlebell;exercício;Corpo inteiro;corpo inteiro;kettlebell;avancado;repetições;não;baixo;4;não
-puxada-do-levantamento-ao-peito;Puxada do levantamento ao peito;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não
-saltito-com-joelhos-altos;Saltito com joelhos altos;exercício;Corpo inteiro;corpo inteiro;nenhum;intermediario;repetições;não;alto;4;não
-subida-na-barra;Subida na barra;exercício;Corpo inteiro;corpo inteiro;barra fixa;avancado;repetições;não;baixo;4;não
-simulador-de-esqui;Simulador de esqui;exercício;Cardio;cardio;máquina;intermediario;tempo;não;baixo;4;não
-tiros-de-corrida;Tiros de corrida;exercício;Cardio;cardio;nenhum;intermediario;tempo;não;alto;4;não
-extensao-de-pescoco-com-peso;Extensão de pescoço com peso;exercício;Pescoço;pescoço;anilha;intermediario;repetições;não;baixo;4;não
-extensao-de-pescoco-deitado;Extensão de pescoço deitado;exercício;Pescoço;pescoço;nenhum;intermediario;repetições;não;baixo;4;não
-flexao-de-pescoco-com-peso;Flexão de pescoço com peso;exercício;Pescoço;pescoço;anilha;intermediario;repetições;não;baixo;4;não
-flexao-de-pescoco-deitado;Flexão de pescoço deitado;exercício;Pescoço;pescoço;nenhum;intermediario;repetições;não;baixo;4;não
-boxe;Boxe;atividade;Cardio;cardio;nenhum;iniciante;tempo;não;alto;registro;não
-caminhada;Caminhada;atividade;Cardio;cardio;nenhum;iniciante;tempo;não;baixo;registro;não
-ciclismo;Ciclismo;atividade;Cardio;cardio;nenhum;iniciante;tempo;não;baixo;registro;não
-ciclismo-indoor;Ciclismo indoor;atividade;Cardio;cardio;nenhum;iniciante;tempo;não;baixo;registro;não
-corrida;Corrida;atividade;Cardio;cardio;nenhum;iniciante;tempo;não;alto;registro;não
-escalada;Escalada;atividade;Cardio;cardio;nenhum;iniciante;tempo;não;baixo;registro;não
-esqui;Esqui;atividade;Cardio;cardio;nenhum;iniciante;tempo;não;baixo;registro;não
-natacao;Natação;atividade;Cardio;cardio;nenhum;iniciante;tempo;não;baixo;registro;não
-patinacao;Patinação;atividade;Cardio;cardio;nenhum;iniciante;tempo;não;baixo;registro;não
-snowboard;Snowboard;atividade;Cardio;cardio;nenhum;iniciante;tempo;não;baixo;registro;não
-treino-intervalado;Treino intervalado;atividade;Cardio;cardio;nenhum;iniciante;tempo;não;baixo;registro;não
-trilha;Trilha;atividade;Cardio;cardio;nenhum;iniciante;tempo;não;baixo;registro;não
-alongamento;Alongamento;atividade;Corpo inteiro;livre;nenhum;iniciante;tempo;não;baixo;registro;não
-aquecimento;Aquecimento;atividade;Corpo inteiro;livre;nenhum;iniciante;tempo;não;baixo;registro;não
-pilates;Pilates;atividade;Corpo inteiro;livre;nenhum;iniciante;tempo;não;baixo;registro;não
-yoga;Yoga;atividade;Corpo inteiro;livre;nenhum;iniciante;tempo;não;baixo;registro;não
+id;nome;tipo;grupo_principal;padrao;equipamento;nivel;medida;um_lado;impacto;onda;no_gerador;papel;resistencia
+afundo;Afundo;exercício;Quadríceps;joelho;nenhum;iniciante;repetições;sim;baixo;1;sim;principal;corpo
+agachamento-barra;Agachamento com barra;exercício;Quadríceps;joelho;barra;intermediario;repetições;não;baixo;1;sim;principal;carga
+agachamento-livre;Agachamento sem peso;exercício;Quadríceps;joelho;nenhum;iniciante;repetições;não;baixo;1;sim;principal;corpo
+terra-romeno-halteres;Levantamento terra romeno com halteres;exercício;Posterior de coxa;quadril;halteres;intermediario;repetições;não;baixo;1;sim;principal;carga
+elevacao-quadril;Ponte de glúteos no solo;exercício;Glúteos;quadril;nenhum;iniciante;repetições;não;baixo;1;sim;principal;corpo
+desenvolvimento-halteres;Desenvolvimento com halteres;exercício;Ombros;empurrar;halteres;iniciante;repetições;não;baixo;1;sim;principal;carga
+flexao-joelhos;Flexão com joelhos apoiados;exercício;Peito;empurrar;nenhum;iniciante;repetições;não;baixo;1;sim;principal;corpo
+flexao;Flexão de braço;exercício;Peito;empurrar;nenhum;intermediario;repetições;não;baixo;1;sim;principal;corpo
+flexao-parede;Flexão na parede;exercício;Peito;empurrar;nenhum;iniciante;repetições;não;baixo;1;sim;principal;corpo
+supino-reto;Supino reto;exercício;Peito;empurrar;barra, banco;intermediario;repetições;não;baixo;1;sim;principal;carga
+puxada-polia;Puxada na polia;exercício;Dorsais;puxar;polia;iniciante;repetições;não;baixo;1;sim;principal;carga
+remada-curvada;Remada curvada;exercício;Costas;puxar;barra;intermediario;repetições;não;baixo;1;sim;principal;carga
+remada-unilateral-halter;Remada unilateral com halter;exercício;Dorsais;puxar;halteres;iniciante;repetições;sim;baixo;1;sim;principal;carga
+rosca-direta;Rosca direta;exercício;Bíceps;braços;barra;iniciante;repetições;não;baixo;1;sim;complementar;carga
+abdominal-curto;Abdominal curto;exercício;Abdômen e core;core;nenhum;iniciante;repetições;não;baixo;1;sim;complementar;corpo
+prancha;Prancha;exercício;Abdômen e core;core;nenhum;iniciante;tempo;não;baixo;1;sim;complementar;corpo
+corrida-esteira;Corrida na esteira;exercício;Cardio;cardio;esteira;iniciante;tempo;não;alto;1;sim;complementar;corpo
+marcha-joelhos-altos;Marcha no lugar com joelhos altos;exercício;Cardio;cardio;nenhum;iniciante;tempo;não;baixo;1;sim;complementar;corpo
+polichinelo;Polichinelo;exercício;Cardio;cardio;nenhum;iniciante;repetições;não;alto;1;sim;complementar;corpo
+polichinelo-sem-salto;Polichinelo sem salto;exercício;Cardio;cardio;nenhum;iniciante;repetições;não;baixo;1;sim;complementar;corpo
+afundo-com-halteres;Afundo com halteres;exercício;Quadríceps;joelho;halteres;intermediario;repetições;sim;baixo;2;sim;principal;carga
+agachamento-bulgaro-com-halteres;Agachamento búlgaro com halteres;exercício;Quadríceps;joelho;halteres, banco;intermediario;repetições;sim;baixo;2;sim;principal;carga
+agachamento-goblet-com-halter;Agachamento goblet com halter;exercício;Quadríceps;joelho;halteres;iniciante;repetições;não;baixo;2;sim;principal;carga
+agachamento-isometrico-na-parede;Agachamento isométrico na parede;exercício;Quadríceps;joelho;nenhum;iniciante;tempo;não;baixo;2;sim;complementar;corpo
+cadeira-extensora;Cadeira extensora;exercício;Quadríceps;joelho;máquina;iniciante;repetições;não;baixo;2;sim;complementar;carga
+leg-press-45;Leg press 45°;exercício;Quadríceps;joelho;máquina;intermediario;repetições;não;baixo;2;sim;principal;carga
+subida-no-banco;Subida no banco;exercício;Quadríceps;joelho;banco;iniciante;repetições;sim;baixo;2;sim;principal;corpo
+cadeira-abdutora;Cadeira abdutora;exercício;Abdutores;quadril;máquina;iniciante;repetições;não;baixo;2;sim;complementar;carga
+cadeira-adutora;Cadeira adutora;exercício;Adutores;quadril;máquina;iniciante;repetições;não;baixo;2;sim;complementar;carga
+cadeira-flexora;Cadeira flexora;exercício;Posterior de coxa;quadril;máquina;iniciante;repetições;não;baixo;2;sim;principal;carga
+elevacao-pelvica-com-barra;Elevação pélvica com barra;exercício;Glúteos;quadril;barra;intermediario;repetições;não;baixo;2;sim;principal;carga
+gluteo-em-quatro-apoios;Glúteo em quatro apoios;exercício;Glúteos;quadril;nenhum;iniciante;repetições;sim;baixo;2;sim;complementar;corpo
+levantamento-terra-romeno-com-barra;Levantamento terra romeno com barra;exercício;Posterior de coxa;quadril;barra;intermediario;repetições;não;baixo;2;sim;principal;carga
+mesa-flexora;Mesa flexora;exercício;Posterior de coxa;quadril;máquina;iniciante;repetições;não;baixo;2;sim;principal;carga
+perdigueiro;Perdigueiro;exercício;Glúteos;quadril;nenhum;iniciante;repetições;sim;baixo;2;sim;complementar;corpo
+ponte-de-gluteos-unilateral;Ponte de glúteos unilateral;exercício;Glúteos;quadril;nenhum;intermediario;repetições;sim;baixo;2;sim;principal;corpo
+super-homem;Super-homem;exercício;Lombar;quadril;nenhum;iniciante;repetições;não;baixo;2;sim;complementar;corpo
+panturrilha-em-pe;Panturrilha em pé;exercício;Panturrilha;panturrilha;nenhum;iniciante;repetições;não;baixo;2;sim;complementar;corpo
+panturrilha-em-pe-na-maquina;Panturrilha em pé na máquina;exercício;Panturrilha;panturrilha;máquina;iniciante;repetições;não;baixo;2;sim;complementar;carga
+panturrilha-sentado-na-maquina;Panturrilha sentado na máquina;exercício;Panturrilha;panturrilha;máquina;iniciante;repetições;não;baixo;2;sim;complementar;carga
+crossover-na-polia;Crossover na polia;exercício;Peito;empurrar;polia;intermediario;repetições;não;baixo;2;sim;complementar;carga
+elevacao-lateral-com-halteres;Elevação lateral com halteres;exercício;Ombros;empurrar;halteres;iniciante;repetições;não;baixo;2;sim;complementar;carga
+flexao-inclinada;Flexão inclinada;exercício;Peito;empurrar;banco;iniciante;repetições;não;baixo;2;sim;principal;corpo
+mergulho-no-banco;Mergulho no banco;exercício;Tríceps;empurrar;banco;iniciante;repetições;não;baixo;2;sim;complementar;corpo
+supino-inclinado-com-barra;Supino inclinado com barra;exercício;Peito;empurrar;barra, banco;intermediario;repetições;não;baixo;2;sim;principal;carga
+supino-inclinado-com-halteres;Supino inclinado com halteres;exercício;Peito;empurrar;halteres, banco;intermediario;repetições;não;baixo;2;sim;principal;carga
+supino-reto-com-halteres;Supino reto com halteres;exercício;Peito;empurrar;halteres, banco;iniciante;repetições;não;baixo;2;sim;principal;carga
+voador-na-maquina;Voador na máquina;exercício;Peito;empurrar;máquina;iniciante;repetições;não;baixo;2;sim;complementar;carga
+barra-fixa;Barra fixa;exercício;Dorsais;puxar;barra fixa;intermediario;repetições;não;baixo;2;sim;principal;corpo
+barra-fixa-assistida-na-maquina;Barra fixa assistida na máquina;exercício;Dorsais;puxar;máquina;iniciante;repetições;não;baixo;2;sim;principal;maquina-assistida
+crucifixo-invertido-com-halteres;Crucifixo invertido com halteres;exercício;Ombros;puxar;halteres;intermediario;repetições;não;baixo;2;sim;complementar;carga
+encolhimento-com-halteres;Encolhimento com halteres;exercício;Trapézio;puxar;halteres;iniciante;repetições;não;baixo;2;sim;complementar;carga
+puxada-na-maquina;Puxada na máquina;exercício;Dorsais;puxar;máquina;iniciante;repetições;não;baixo;2;sim;principal;carga
+puxada-para-o-rosto-na-polia;Puxada para o rosto na polia;exercício;Ombros;puxar;polia;intermediario;repetições;não;baixo;2;sim;complementar;carga
+puxada-supinada;Puxada supinada;exercício;Dorsais;puxar;polia;intermediario;repetições;não;baixo;2;sim;principal;carga
+remada-curvada-com-halteres;Remada curvada com halteres;exercício;Costas;puxar;halteres;intermediario;repetições;não;baixo;2;sim;principal;carga
+remada-sentada-na-maquina;Remada sentada na máquina;exercício;Costas;puxar;máquina;iniciante;repetições;não;baixo;2;sim;principal;carga
+remada-sentada-na-polia-com-triangulo;Remada sentada na polia com triângulo;exercício;Costas;puxar;polia;intermediario;repetições;não;baixo;2;sim;principal;carga
+rosca-concentrada;Rosca concentrada;exercício;Bíceps;braços;halteres;intermediario;repetições;sim;baixo;2;sim;complementar;carga
+rosca-direta-com-halteres;Rosca direta com halteres;exercício;Bíceps;braços;halteres;iniciante;repetições;não;baixo;2;sim;complementar;carga
+rosca-martelo-com-halteres;Rosca martelo com halteres;exercício;Bíceps;braços;halteres;iniciante;repetições;não;baixo;2;sim;complementar;carga
+triceps-frances-com-halter;Tríceps francês com halter;exercício;Tríceps;braços;halteres;intermediario;repetições;não;baixo;2;sim;complementar;carga
+triceps-na-polia-com-barra;Tríceps na polia com barra;exercício;Tríceps;braços;polia;iniciante;repetições;não;baixo;2;sim;complementar;carga
+triceps-na-polia-com-corda;Tríceps na polia com corda;exercício;Tríceps;braços;polia;iniciante;repetições;não;baixo;2;sim;complementar;carga
+triceps-testa-com-barra;Tríceps testa com barra;exercício;Tríceps;braços;barra, banco;intermediario;repetições;não;baixo;2;sim;complementar;carga
+abdominal-invertido;Abdominal invertido;exercício;Abdômen e core;core;nenhum;iniciante;repetições;não;baixo;2;sim;complementar;corpo
+inseto-morto;Inseto morto;exercício;Abdômen e core;core;nenhum;iniciante;repetições;não;baixo;2;sim;complementar;corpo
+prancha-lateral;Prancha lateral;exercício;Abdômen e core;core;nenhum;iniciante;tempo;sim;baixo;2;sim;complementar;corpo
+balanco-com-kettlebell;Balanço com kettlebell;exercício;Corpo inteiro;corpo inteiro;kettlebell;intermediario;repetições;não;baixo;2;sim;principal;carga
+caminhada-do-fazendeiro;Caminhada do fazendeiro;exercício;Corpo inteiro;corpo inteiro;halteres;iniciante;distância;não;baixo;2;sim;complementar;carga
+escalador;Escalador;exercício;Corpo inteiro;corpo inteiro;nenhum;intermediario;repetições;não;baixo;2;sim;complementar;corpo
+bicicleta-reclinada;Bicicleta reclinada;exercício;Cardio;cardio;bicicleta;iniciante;tempo;não;baixo;2;sim;complementar;corpo
+eliptico;Elíptico;exercício;Cardio;cardio;máquina;iniciante;tempo;não;baixo;2;sim;complementar;corpo
+remo-ergometrico;Remo ergométrico;exercício;Cardio;cardio;remo;iniciante;tempo;não;baixo;2;sim;complementar;corpo
+afundo-lateral;Afundo lateral;exercício;Quadríceps;joelho;nenhum;intermediario;repetições;sim;baixo;3;sim;principal;corpo
+afundo-para-tras;Afundo para trás;exercício;Quadríceps;joelho;nenhum;intermediario;repetições;sim;baixo;3;sim;principal;corpo
+afundo-para-tras-com-halteres;Afundo para trás com halteres;exercício;Quadríceps;joelho;halteres;intermediario;repetições;sim;baixo;3;sim;principal;carga
+agachamento-bulgaro-com-barra;Agachamento búlgaro com barra;exercício;Quadríceps;joelho;barra, banco;intermediario;repetições;sim;baixo;3;sim;principal;carga
+agachamento-com-elastico;Agachamento com elástico;exercício;Quadríceps;joelho;elástico;intermediario;repetições;não;baixo;3;sim;principal;elastico
+agachamento-com-salto;Agachamento com salto;exercício;Quadríceps;joelho;nenhum;intermediario;repetições;não;alto;3;sim;principal;corpo
+agachamento-frontal-com-barra;Agachamento frontal com barra;exercício;Quadríceps;joelho;barra;intermediario;repetições;não;baixo;3;sim;principal;carga
+agachamento-goblet-com-kettlebell;Agachamento goblet com kettlebell;exercício;Quadríceps;joelho;kettlebell;iniciante;repetições;não;baixo;3;sim;principal;carga
+agachamento-hack-na-maquina;Agachamento hack na máquina;exercício;Quadríceps;joelho;máquina;intermediario;repetições;não;baixo;3;sim;principal;carga
+agachamento-lateral;Agachamento lateral;exercício;Quadríceps;joelho;nenhum;intermediario;repetições;sim;baixo;3;sim;principal;corpo
+agachamento-na-caixa-com-barra;Agachamento na caixa com barra;exercício;Quadríceps;joelho;barra;intermediario;repetições;não;baixo;3;sim;principal;carga
+agachamento-no-smith;Agachamento no Smith;exercício;Quadríceps;joelho;Smith;intermediario;repetições;não;baixo;3;sim;principal;carga
+agachamento-sumo;Agachamento sumô;exercício;Quadríceps;joelho;nenhum;intermediario;repetições;não;baixo;3;sim;principal;corpo
+agachamento-sumo-com-halteres;Agachamento sumô com halteres;exercício;Quadríceps;joelho;halteres;intermediario;repetições;não;baixo;3;sim;principal;carga
+agachamento-sumo-com-kettlebell;Agachamento sumô com kettlebell;exercício;Quadríceps;joelho;kettlebell;intermediario;repetições;não;baixo;3;sim;principal;carga
+passada-caminhando;Passada caminhando;exercício;Quadríceps;joelho;nenhum;intermediario;distância;sim;baixo;3;sim;principal;corpo
+passada-caminhando-com-halteres;Passada caminhando com halteres;exercício;Quadríceps;joelho;halteres;intermediario;distância;sim;baixo;3;sim;principal;carga
+salto-na-caixa;Salto na caixa;exercício;Quadríceps;joelho;caixa;intermediario;repetições;não;alto;3;sim;principal;corpo
+abducao-de-quadril-na-polia;Abdução de quadril na polia;exercício;Abdutores;quadril;polia;iniciante;repetições;sim;baixo;3;sim;complementar;carga
+abducao-em-quatro-apoios;Abdução em quatro apoios;exercício;Glúteos;quadril;nenhum;iniciante;repetições;sim;baixo;3;sim;complementar;corpo
+aducao-de-quadril-na-polia;Adução de quadril na polia;exercício;Adutores;quadril;polia;iniciante;repetições;sim;baixo;3;sim;complementar;carga
+bom-dia-com-barra;Bom dia com barra;exercício;Posterior de coxa;quadril;barra;avancado;repetições;não;baixo;3;não;principal;carga
+caminhada-lateral-com-elastico;Caminhada lateral com elástico;exercício;Glúteos;quadril;elástico;iniciante;distância;sim;baixo;3;sim;complementar;elastico
+elevacao-lateral-de-perna-deitado;Elevação lateral de perna deitado;exercício;Glúteos;quadril;nenhum;iniciante;repetições;sim;baixo;3;sim;principal;corpo
+elevacao-pelvica-com-halteres;Elevação pélvica com halteres;exercício;Glúteos;quadril;halteres;intermediario;repetições;não;baixo;3;sim;principal;carga
+elevacao-pelvica-na-maquina;Elevação pélvica na máquina;exercício;Glúteos;quadril;máquina;intermediario;repetições;não;baixo;3;sim;principal;carga
+elevacao-pelvica-no-banco;Elevação pélvica no banco;exercício;Glúteos;quadril;banco;iniciante;repetições;não;baixo;3;sim;principal;corpo
+elevacao-pelvica-unilateral-no-banco;Elevação pélvica unilateral no banco;exercício;Glúteos;quadril;banco;intermediario;repetições;sim;baixo;3;sim;principal;corpo
+extensao-de-quadril-na-polia-entre-as-pernas;Extensão de quadril na polia entre as pernas;exercício;Glúteos;quadril;polia;intermediario;repetições;não;baixo;3;sim;principal;carga
+extensao-lombar-na-maquina;Extensão lombar na máquina;exercício;Lombar;quadril;máquina;iniciante;repetições;não;baixo;3;sim;complementar;carga
+extensao-lombar-no-banco-romano;Extensão lombar no banco romano;exercício;Lombar;quadril;banco romano;intermediario;repetições;não;baixo;3;sim;complementar;corpo
+gluteo-em-pe-na-polia;Glúteo em pé na polia;exercício;Glúteos;quadril;polia;intermediario;repetições;sim;baixo;3;sim;principal;carga
+gluteo-na-maquina;Glúteo na máquina;exercício;Glúteos;quadril;máquina;iniciante;repetições;não;baixo;3;sim;principal;carga
+hiperextensao-reversa;Hiperextensão reversa;exercício;Glúteos;quadril;banco romano;intermediario;repetições;não;baixo;3;sim;complementar;corpo
+levantamento-terra-com-barra;Levantamento terra com barra;exercício;Glúteos;quadril;barra;intermediario;repetições;não;baixo;3;sim;principal;carga
+levantamento-terra-com-elastico;Levantamento terra com elástico;exercício;Glúteos;quadril;elástico;iniciante;repetições;não;baixo;3;sim;principal;elastico
+levantamento-terra-romeno-unilateral-com-halter;Levantamento terra romeno unilateral com halter;exercício;Posterior de coxa;quadril;halteres;intermediario;repetições;sim;baixo;3;sim;principal;carga
+levantamento-terra-sumo;Levantamento terra sumô;exercício;Glúteos;quadril;barra;intermediario;repetições;não;baixo;3;sim;principal;carga
+ostra;Ostra;exercício;Glúteos;quadril;nenhum;iniciante;repetições;sim;baixo;3;sim;complementar;corpo
+panturrilha-em-pe-com-barra;Panturrilha em pé com barra;exercício;Panturrilha;panturrilha;barra;intermediario;repetições;não;baixo;3;sim;complementar;carga
+panturrilha-em-pe-com-halteres;Panturrilha em pé com halteres;exercício;Panturrilha;panturrilha;halteres;intermediario;repetições;não;baixo;3;sim;complementar;carga
+panturrilha-em-pe-no-smith;Panturrilha em pé no Smith;exercício;Panturrilha;panturrilha;Smith;intermediario;repetições;não;baixo;3;sim;complementar;carga
+crossover-unilateral-na-polia;Crossover unilateral na polia;exercício;Peito;empurrar;polia;intermediario;repetições;sim;baixo;3;sim;complementar;carga
+crucifixo-com-elastico;Crucifixo com elástico;exercício;Peito;empurrar;elástico;intermediario;repetições;não;baixo;3;sim;complementar;elastico
+crucifixo-inclinado-com-halteres;Crucifixo inclinado com halteres;exercício;Peito;empurrar;halteres, banco;intermediario;repetições;não;baixo;3;sim;complementar;carga
+crucifixo-na-maquina;Crucifixo na máquina;exercício;Peito;empurrar;máquina;iniciante;repetições;não;baixo;3;sim;complementar;carga
+crucifixo-na-polia-baixa;Crucifixo na polia baixa;exercício;Peito;empurrar;polia;intermediario;repetições;não;baixo;3;sim;complementar;carga
+crucifixo-reto-com-halteres;Crucifixo reto com halteres;exercício;Peito;empurrar;halteres, banco;intermediario;repetições;não;baixo;3;sim;complementar;carga
+crucifixo-sentado-na-polia;Crucifixo sentado na polia;exercício;Peito;empurrar;polia;intermediario;repetições;não;baixo;3;sim;complementar;carga
+desenvolvimento-arnold;Desenvolvimento Arnold;exercício;Ombros;empurrar;halteres;intermediario;repetições;não;baixo;3;sim;principal;carga
+desenvolvimento-com-barra;Desenvolvimento com barra;exercício;Ombros;empurrar;barra;intermediario;repetições;não;baixo;3;sim;principal;carga
+desenvolvimento-com-kettlebell;Desenvolvimento com kettlebell;exercício;Ombros;empurrar;kettlebell;intermediario;repetições;não;baixo;3;sim;principal;carga
+desenvolvimento-em-pe-com-barra;Desenvolvimento em pé com barra;exercício;Ombros;empurrar;barra;intermediario;repetições;não;baixo;3;sim;principal;carga
+desenvolvimento-na-maquina;Desenvolvimento na máquina;exercício;Ombros;empurrar;máquina;iniciante;repetições;não;baixo;3;sim;principal;carga
+desenvolvimento-sentado-com-halteres;Desenvolvimento sentado com halteres;exercício;Ombros;empurrar;halteres;iniciante;repetições;não;baixo;3;sim;principal;carga
+elevacao-frontal-com-elastico;Elevação frontal com elástico;exercício;Ombros;empurrar;elástico;iniciante;repetições;não;baixo;3;sim;complementar;elastico
+elevacao-frontal-com-halteres;Elevação frontal com halteres;exercício;Ombros;empurrar;halteres;intermediario;repetições;não;baixo;3;sim;complementar;carga
+elevacao-lateral-com-elastico;Elevação lateral com elástico;exercício;Ombros;empurrar;elástico;iniciante;repetições;não;baixo;3;sim;complementar;elastico
+elevacao-lateral-na-maquina;Elevação lateral na máquina;exercício;Ombros;empurrar;máquina;iniciante;repetições;não;baixo;3;sim;complementar;carga
+elevacao-lateral-na-polia;Elevação lateral na polia;exercício;Ombros;empurrar;polia;intermediario;repetições;não;baixo;3;sim;complementar;carga
+elevacao-lateral-sentado;Elevação lateral sentado;exercício;Ombros;empurrar;halteres;intermediario;repetições;não;baixo;3;sim;complementar;carga
+flexao-com-maos-proximas;Flexão com mãos próximas;exercício;Peito;empurrar;nenhum;intermediario;repetições;não;baixo;3;sim;principal;corpo
+flexao-declinada;Flexão declinada;exercício;Peito;empurrar;banco;intermediario;repetições;não;baixo;3;sim;principal;corpo
+flexao-diamante;Flexão diamante;exercício;Tríceps;empurrar;nenhum;intermediario;repetições;não;baixo;3;sim;principal;corpo
+mergulho-na-maquina;Mergulho na máquina;exercício;Tríceps;empurrar;máquina;intermediario;repetições;não;baixo;3;sim;principal;carga
+paralelas-assistidas-com-foco-no-triceps;Paralelas assistidas com foco no tríceps;exercício;Tríceps;empurrar;máquina;intermediario;repetições;não;baixo;3;sim;principal;maquina-assistida
+paralelas-com-foco-no-triceps;Paralelas com foco no tríceps;exercício;Tríceps;empurrar;paralelas;intermediario;repetições;não;baixo;3;sim;principal;corpo
+supino-com-elastico;Supino com elástico;exercício;Peito;empurrar;elástico;iniciante;repetições;não;baixo;3;sim;principal;elastico
+supino-declinado-com-barra;Supino declinado com barra;exercício;Peito;empurrar;barra, banco;intermediario;repetições;não;baixo;3;sim;principal;carga
+supino-declinado-com-halteres;Supino declinado com halteres;exercício;Peito;empurrar;halteres, banco;intermediario;repetições;não;baixo;3;sim;principal;carga
+supino-fechado-com-barra;Supino fechado com barra;exercício;Tríceps;empurrar;barra, banco;intermediario;repetições;não;baixo;3;sim;principal;carga
+supino-inclinado-na-maquina;Supino inclinado na máquina;exercício;Peito;empurrar;máquina;iniciante;repetições;não;baixo;3;sim;principal;carga
+supino-reto-no-smith;Supino reto no Smith;exercício;Peito;empurrar;Smith, banco;intermediario;repetições;não;baixo;3;sim;principal;carga
+supino-sentado-na-maquina;Supino sentado na máquina;exercício;Peito;empurrar;máquina;iniciante;repetições;não;baixo;3;sim;principal;carga
+abertura-com-elastico;Abertura com elástico;exercício;Ombros;puxar;elástico;iniciante;repetições;não;baixo;3;sim;complementar;elastico
+ativacao-escapular-na-barra;Ativação escapular na barra;exercício;Costas;puxar;barra fixa;intermediario;repetições;não;baixo;3;sim;principal;corpo
+barra-fixa-assistida-com-elastico;Barra fixa assistida com elástico;exercício;Dorsais;puxar;barra fixa, elástico;intermediario;repetições;não;baixo;3;sim;principal;elastico
+barra-fixa-com-pegada-aberta;Barra fixa com pegada aberta;exercício;Dorsais;puxar;barra fixa;intermediario;repetições;não;baixo;3;sim;principal;corpo
+barra-fixa-supinada;Barra fixa supinada;exercício;Dorsais;puxar;barra fixa;intermediario;repetições;não;baixo;3;sim;principal;corpo
+crucifixo-invertido-na-maquina;Crucifixo invertido na máquina;exercício;Ombros;puxar;máquina;intermediario;repetições;não;baixo;3;sim;complementar;carga
+crucifixo-invertido-no-banco-inclinado;Crucifixo invertido no banco inclinado;exercício;Ombros;puxar;halteres, banco;intermediario;repetições;não;baixo;3;sim;complementar;carga
+crucifixo-invertido-unilateral-na-polia;Crucifixo invertido unilateral na polia;exercício;Ombros;puxar;polia;intermediario;repetições;sim;baixo;3;sim;complementar;carga
+encolhimento-com-barra;Encolhimento com barra;exercício;Trapézio;puxar;barra;intermediario;repetições;não;baixo;3;sim;complementar;carga
+pulldown-com-bracos-estendidos-na-polia;Pulldown com braços estendidos na polia;exercício;Dorsais;puxar;polia;intermediario;repetições;não;baixo;3;sim;complementar;carga
+pulldown-com-corda-e-bracos-estendidos;Pulldown com corda e braços estendidos;exercício;Dorsais;puxar;polia;intermediario;repetições;não;baixo;3;sim;principal;carga
+pullover-com-halteres;Pullover com halteres;exercício;Dorsais;puxar;halteres, banco;intermediario;repetições;não;baixo;3;sim;principal;carga
+puxada-ajoelhada-com-elastico;Puxada ajoelhada com elástico;exercício;Dorsais;puxar;elástico;intermediario;repetições;não;baixo;3;sim;principal;elastico
+puxada-alta-com-elastico;Puxada alta com elástico;exercício;Dorsais;puxar;elástico;iniciante;repetições;não;baixo;3;sim;principal;elastico
+puxada-com-pegada-fechada;Puxada com pegada fechada;exercício;Dorsais;puxar;polia;iniciante;repetições;não;baixo;3;sim;principal;carga
+puxada-unilateral-na-polia;Puxada unilateral na polia;exercício;Dorsais;puxar;polia;intermediario;repetições;sim;baixo;3;sim;principal;carga
+remada-t-com-apoio-no-peito;Remada T com apoio no peito;exercício;Costas;puxar;máquina;intermediario;repetições;não;baixo;3;sim;principal;carga
+remada-cavalinho;Remada cavalinho;exercício;Costas;puxar;barra;intermediario;repetições;não;baixo;3;sim;principal;carga
+remada-com-halteres-no-banco-inclinado;Remada com halteres no banco inclinado;exercício;Costas;puxar;halteres, banco;intermediario;repetições;não;baixo;3;sim;principal;carga
+remada-curvada-com-elastico;Remada curvada com elástico;exercício;Costas;puxar;elástico;iniciante;repetições;não;baixo;3;sim;principal;elastico
+remada-deitada-no-banco-com-halteres;Remada deitada no banco com halteres;exercício;Costas;puxar;halteres, banco;intermediario;repetições;não;baixo;3;sim;principal;carga
+remada-invertida-na-barra;Remada invertida na barra;exercício;Costas;puxar;barra;iniciante;repetições;não;baixo;3;sim;principal;carga
+remada-na-barra-t;Remada na barra T;exercício;Costas;puxar;barra;intermediario;repetições;não;baixo;3;sim;principal;carga
+remada-sentada-na-polia-com-pegada-aberta;Remada sentada na polia com pegada aberta;exercício;Costas;puxar;polia;intermediario;repetições;não;baixo;3;sim;principal;carga
+remada-unilateral-na-polia;Remada unilateral na polia;exercício;Costas;puxar;polia;intermediario;repetições;sim;baixo;3;sim;principal;carga
+suspensao-na-barra;Suspensão na barra;exercício;Costas;puxar;barra fixa;intermediario;tempo;não;baixo;3;sim;complementar;corpo
+extensao-de-punho-com-barra;Extensão de punho com barra;exercício;Antebraço;braços;barra;intermediario;repetições;não;baixo;3;sim;complementar;carga
+extensao-de-punho-com-halteres;Extensão de punho com halteres;exercício;Antebraço;braços;halteres;intermediario;repetições;não;baixo;3;sim;complementar;carga
+rolo-de-antebraco;Rolo de antebraço;exercício;Antebraço;braços;rolo de punho;intermediario;repetições;não;baixo;3;sim;complementar;carga
+rosca-scott-com-barra;Rosca Scott com barra;exercício;Bíceps;braços;barra, banco;intermediario;repetições;não;baixo;3;sim;complementar;carga
+rosca-scott-com-halter;Rosca Scott com halter;exercício;Bíceps;braços;halteres, banco;intermediario;repetições;não;baixo;3;sim;complementar;carga
+rosca-scott-na-maquina;Rosca Scott na máquina;exercício;Bíceps;braços;máquina;iniciante;repetições;não;baixo;3;sim;complementar;carga
+rosca-zottman;Rosca Zottman;exercício;Bíceps;braços;halteres;intermediario;repetições;não;baixo;3;sim;complementar;carga
+rosca-de-punho-com-barra;Rosca de punho com barra;exercício;Antebraço;braços;barra;intermediario;repetições;não;baixo;3;sim;complementar;carga
+rosca-de-punho-com-halteres;Rosca de punho com halteres;exercício;Antebraço;braços;halteres;intermediario;repetições;não;baixo;3;sim;complementar;carga
+rosca-direta-com-barra-w;Rosca direta com barra W;exercício;Bíceps;braços;barra W;iniciante;repetições;não;baixo;3;sim;complementar;carga
+rosca-direta-na-maquina;Rosca direta na máquina;exercício;Bíceps;braços;máquina;intermediario;repetições;não;baixo;3;sim;complementar;carga
+rosca-direta-na-polia;Rosca direta na polia;exercício;Bíceps;braços;polia;intermediario;repetições;não;baixo;3;sim;complementar;carga
+rosca-martelo-com-corda-na-polia;Rosca martelo com corda na polia;exercício;Bíceps;braços;polia;intermediario;repetições;não;baixo;3;sim;complementar;carga
+rosca-martelo-com-elastico;Rosca martelo com elástico;exercício;Bíceps;braços;elástico;iniciante;repetições;não;baixo;3;sim;complementar;elastico
+rosca-martelo-no-banco-inclinado;Rosca martelo no banco inclinado;exercício;Bíceps;braços;halteres, banco;intermediario;repetições;não;baixo;3;sim;complementar;carga
+rosca-no-banco-inclinado;Rosca no banco inclinado;exercício;Bíceps;braços;halteres, banco;intermediario;repetições;não;baixo;3;sim;complementar;carga
+rosca-unilateral-na-polia;Rosca unilateral na polia;exercício;Bíceps;braços;polia;intermediario;repetições;sim;baixo;3;sim;complementar;carga
+triceps-acima-da-cabeca-na-polia;Tríceps acima da cabeça na polia;exercício;Tríceps;braços;polia;intermediario;repetições;não;baixo;3;sim;complementar;carga
+triceps-coice-com-halter;Tríceps coice com halter;exercício;Tríceps;braços;halteres;intermediario;repetições;sim;baixo;3;sim;complementar;carga
+triceps-coice-na-polia;Tríceps coice na polia;exercício;Tríceps;braços;polia;intermediario;repetições;não;baixo;3;sim;complementar;carga
+triceps-na-polia-com-pegada-inversa;Tríceps na polia com pegada inversa;exercício;Tríceps;braços;polia;intermediario;repetições;não;baixo;3;sim;complementar;carga
+triceps-testa-com-halteres;Tríceps testa com halteres;exercício;Tríceps;braços;halteres, banco;intermediario;repetições;não;baixo;3;sim;complementar;carga
+triceps-unilateral-na-polia;Tríceps unilateral na polia;exercício;Tríceps;braços;polia;intermediario;repetições;sim;baixo;3;sim;complementar;carga
+abdominal-ajoelhado-na-polia;Abdominal ajoelhado na polia;exercício;Abdômen e core;core;polia;intermediario;repetições;não;baixo;3;sim;complementar;carga
+abdominal-completo;Abdominal completo;exercício;Abdômen e core;core;nenhum;intermediario;repetições;não;baixo;3;sim;complementar;corpo
+abdominal-na-maquina;Abdominal na máquina;exercício;Abdômen e core;core;máquina;iniciante;repetições;não;baixo;3;sim;complementar;carga
+abdominal-obliquo;Abdominal oblíquo;exercício;Abdômen e core;core;nenhum;iniciante;repetições;não;baixo;3;sim;complementar;corpo
+abdominal-toque-nos-calcanhares;Abdominal toque nos calcanhares;exercício;Abdômen e core;core;nenhum;iniciante;repetições;não;baixo;3;sim;complementar;corpo
+elevacao-de-joelhos-na-barra-fixa;Elevação de joelhos na barra fixa;exercício;Abdômen e core;core;barra fixa;intermediario;repetições;não;baixo;3;sim;complementar;corpo
+elevacao-de-joelhos-nas-paralelas;Elevação de joelhos nas paralelas;exercício;Abdômen e core;core;paralelas;intermediario;repetições;não;baixo;3;sim;complementar;corpo
+elevacao-de-pernas-deitado;Elevação de pernas deitado;exercício;Abdômen e core;core;nenhum;intermediario;repetições;não;baixo;3;sim;complementar;corpo
+giro-russo;Giro russo;exercício;Abdômen e core;core;nenhum;iniciante;repetições;não;baixo;3;sim;complementar;corpo
+giro-russo-com-peso;Giro russo com peso;exercício;Abdômen e core;core;anilha;intermediario;repetições;não;baixo;3;sim;complementar;carga
+prancha-invertida;Prancha invertida;exercício;Abdômen e core;core;nenhum;iniciante;tempo;não;baixo;3;sim;complementar;corpo
+pressao-antirrotacao-na-polia;Pressão antirrotação na polia;exercício;Abdômen e core;core;polia;intermediario;repetições;não;baixo;3;sim;complementar;carga
+roda-abdominal;Roda abdominal;exercício;Abdômen e core;core;roda abdominal;avancado;repetições;não;baixo;3;não;complementar;corpo
+burpee;Burpee;exercício;Corpo inteiro;corpo inteiro;nenhum;avancado;repetições;não;alto;3;não;complementar;corpo
+caminhada-com-peso-de-um-lado;Caminhada com peso de um lado;exercício;Corpo inteiro;corpo inteiro;halteres;intermediario;distância;sim;baixo;3;sim;complementar;carga
+corrida-parada-com-joelhos-altos;Corrida parada com joelhos altos;exercício;Corpo inteiro;corpo inteiro;nenhum;intermediario;repetições;não;alto;3;sim;complementar;corpo
+empurrar-o-treno;Empurrar o trenó;exercício;Corpo inteiro;corpo inteiro;trenó;intermediario;distância;não;baixo;3;sim;complementar;carga
+puxada-de-treno;Puxada de trenó;exercício;Corpo inteiro;corpo inteiro;trenó;intermediario;distância;não;baixo;3;sim;complementar;carga
+bicicleta-com-bracos;Bicicleta com braços;exercício;Cardio;cardio;bicicleta;iniciante;tempo;não;baixo;3;sim;complementar;corpo
+corda-naval;Corda naval;exercício;Cardio;cardio;corda naval;intermediario;tempo;não;baixo;3;sim;complementar;corpo
+escada-ergometrica;Escada ergométrica;exercício;Cardio;cardio;máquina;iniciante;tempo;não;baixo;3;sim;complementar;corpo
+pular-corda;Pular corda;exercício;Cardio;cardio;corda;intermediario;tempo;não;baixo;3;sim;complementar;corpo
+afundo-com-barra;Afundo com barra;exercício;Quadríceps;joelho;barra;intermediario;repetições;sim;baixo;4;não;principal;carga
+afundo-com-halteres-acima-da-cabeca;Afundo com halteres acima da cabeça;exercício;Quadríceps;joelho;halteres;avancado;repetições;sim;baixo;4;não;principal;carga
+afundo-com-salto;Afundo com salto;exercício;Quadríceps;joelho;nenhum;intermediario;repetições;não;alto;4;não;principal;corpo
+afundo-cruzado-com-halteres;Afundo cruzado com halteres;exercício;Quadríceps;joelho;halteres;intermediario;repetições;sim;baixo;4;não;principal;carga
+afundo-para-tras-com-barra;Afundo para trás com barra;exercício;Quadríceps;joelho;barra;intermediario;repetições;sim;baixo;4;não;principal;carga
+afundo-parado-com-halteres;Afundo parado com halteres;exercício;Quadríceps;joelho;halteres;intermediario;repetições;sim;baixo;4;não;principal;carga
+agachamento-zercher;Agachamento Zercher;exercício;Quadríceps;joelho;barra;avancado;repetições;não;baixo;4;não;principal;carga
+agachamento-com-cinturao;Agachamento com cinturão;exercício;Quadríceps;joelho;máquina;avancado;repetições;não;baixo;4;não;principal;carga
+agachamento-com-halteres;Agachamento com halteres;exercício;Quadríceps;joelho;halteres;intermediario;repetições;não;baixo;4;não;principal;carga
+agachamento-com-pausa;Agachamento com pausa;exercício;Quadríceps;joelho;barra;intermediario;repetições;não;baixo;4;não;principal;carga
+agachamento-completo-com-barra;Agachamento completo com barra;exercício;Quadríceps;joelho;barra;intermediario;repetições;não;baixo;4;não;principal;carga
+agachamento-hack-com-barra;Agachamento hack com barra;exercício;Quadríceps;joelho;barra;avancado;repetições;não;baixo;4;não;principal;carga
+agachamento-na-fita-de-suspensao;Agachamento na fita de suspensão;exercício;Quadríceps;joelho;fita de suspensão;intermediario;repetições;não;baixo;4;não;principal;corpo
+agachamento-na-maquina;Agachamento na máquina;exercício;Quadríceps;joelho;máquina;intermediario;repetições;não;baixo;4;não;principal;carga
+agachamento-pistol;Agachamento pistol;exercício;Quadríceps;joelho;nenhum;avancado;repetições;sim;baixo;4;não;principal;corpo
+agachamento-pistol-com-apoio;Agachamento pistol com apoio;exercício;Quadríceps;joelho;apoio fixo;avancado;repetições;sim;baixo;4;não;principal;corpo
+agachamento-pendulo-na-maquina;Agachamento pêndulo na máquina;exercício;Quadríceps;joelho;máquina;intermediario;repetições;não;baixo;4;não;principal;carga
+agachamento-sissy-com-peso;Agachamento sissy com peso;exercício;Quadríceps;joelho;anilha;avancado;repetições;não;baixo;4;não;principal;carga
+agachamento-sumo-com-barra;Agachamento sumô com barra;exercício;Quadríceps;joelho;barra;intermediario;repetições;não;baixo;4;não;principal;carga
+cadeira-extensora-unilateral;Cadeira extensora unilateral;exercício;Quadríceps;joelho;máquina;intermediario;repetições;sim;baixo;4;não;complementar;carga
+leg-press-horizontal;Leg press horizontal;exercício;Quadríceps;joelho;máquina;iniciante;repetições;não;baixo;4;não;principal;carga
+leg-press-unilateral;Leg press unilateral;exercício;Quadríceps;joelho;máquina;intermediario;repetições;sim;baixo;4;não;principal;carga
+passada-com-saco-de-areia;Passada com saco de areia;exercício;Quadríceps;joelho;saco de areia;intermediario;distância;sim;baixo;4;não;principal;carga
+salto-do-sapo;Salto do sapo;exercício;Quadríceps;joelho;nenhum;intermediario;repetições;não;alto;4;não;principal;corpo
+salto-lateral-na-caixa;Salto lateral na caixa;exercício;Quadríceps;joelho;caixa;intermediario;repetições;não;alto;4;não;principal;corpo
+subida-no-banco-com-halteres;Subida no banco com halteres;exercício;Quadríceps;joelho;halteres;intermediario;repetições;sim;baixo;4;não;principal;carga
+elevacao-pelvica-no-smith;Elevação pélvica no Smith;exercício;Glúteos;quadril;Smith;intermediario;repetições;não;baixo;4;não;principal;carga
+elevacao-pelvica-sapo-com-halter;Elevação pélvica sapo com halter;exercício;Glúteos;quadril;halteres;intermediario;repetições;não;baixo;4;não;principal;carga
+elevacao-pelvica-unilateral-com-halter;Elevação pélvica unilateral com halter;exercício;Glúteos;quadril;halteres, banco;intermediario;repetições;sim;baixo;4;não;principal;carga
+extensao-lombar-no-banco-romano-com-peso;Extensão lombar no banco romano com peso;exercício;Lombar;quadril;banco romano, anilha;intermediario;repetições;não;baixo;4;não;complementar;carga
+flexora-em-pe-na-maquina;Flexora em pé na máquina;exercício;Posterior de coxa;quadril;máquina;intermediario;repetições;não;baixo;4;não;principal;carga
+flexao-de-joelhos-no-banco-ghd;Flexão de joelhos no banco GHD;exercício;Posterior de coxa;quadril;banco GHD;avancado;repetições;não;baixo;4;não;principal;corpo
+flexao-nordica;Flexão nórdica;exercício;Posterior de coxa;quadril;apoio fixo;avancado;repetições;não;baixo;4;não;principal;corpo
+levantamento-terra-com-barra-hexagonal;Levantamento terra com barra hexagonal;exercício;Glúteos;quadril;barra hexagonal;intermediario;repetições;não;baixo;4;não;principal;carga
+levantamento-terra-com-halteres;Levantamento terra com halteres;exercício;Glúteos;quadril;halteres;intermediario;repetições;não;baixo;4;não;principal;carga
+levantamento-terra-com-pernas-estendidas;Levantamento terra com pernas estendidas;exercício;Posterior de coxa;quadril;barra;intermediario;repetições;não;baixo;4;não;principal;carga
+levantamento-terra-no-smith;Levantamento terra no Smith;exercício;Glúteos;quadril;Smith;intermediario;repetições;não;baixo;4;não;principal;carga
+levantamento-terra-romeno-no-smith;Levantamento terra romeno no Smith;exercício;Posterior de coxa;quadril;Smith;intermediario;repetições;não;baixo;4;não;principal;carga
+levantamento-terra-romeno-unilateral-com-barra;Levantamento terra romeno unilateral com barra;exercício;Posterior de coxa;quadril;barra;avancado;repetições;sim;baixo;4;não;principal;carga
+ponte-de-gluteos-com-barra;Ponte de glúteos com barra;exercício;Glúteos;quadril;barra;intermediario;repetições;não;baixo;4;não;principal;carga
+ponte-de-gluteos-parcial-com-barra;Ponte de glúteos parcial com barra;exercício;Glúteos;quadril;barra;intermediario;repetições;não;baixo;4;não;principal;carga
+panturrilha-na-maquina;Panturrilha na máquina;exercício;Panturrilha;panturrilha;máquina;iniciante;repetições;não;baixo;4;não;complementar;carga
+panturrilha-no-leg-press;Panturrilha no leg press;exercício;Panturrilha;panturrilha;máquina;intermediario;repetições;não;baixo;4;não;complementar;carga
+panturrilha-unilateral-com-barra;Panturrilha unilateral com barra;exercício;Panturrilha;panturrilha;barra;intermediario;repetições;sim;baixo;4;não;complementar;carga
+panturrilha-unilateral-com-halter;Panturrilha unilateral com halter;exercício;Panturrilha;panturrilha;halteres;intermediario;repetições;sim;baixo;4;não;complementar;carga
+panturrilha-unilateral-em-pe;Panturrilha unilateral em pé;exercício;Panturrilha;panturrilha;nenhum;intermediario;repetições;sim;baixo;4;não;complementar;corpo
+panturrilha-unilateral-na-maquina;Panturrilha unilateral na máquina;exercício;Panturrilha;panturrilha;máquina;intermediario;repetições;sim;baixo;4;não;complementar;carga
+compressao-de-anilha;Compressão de anilha;exercício;Peito;empurrar;anilha;intermediario;repetições;não;baixo;4;não;principal;carga
+crucifixo-declinado-com-halteres;Crucifixo declinado com halteres;exercício;Peito;empurrar;halteres, banco;intermediario;repetições;não;baixo;4;não;complementar;carga
+crucifixo-na-fita-de-suspensao;Crucifixo na fita de suspensão;exercício;Peito;empurrar;fita de suspensão;intermediario;repetições;não;baixo;4;não;complementar;corpo
+desenvolvimento-com-impulso-das-pernas;Desenvolvimento com impulso das pernas;exercício;Ombros;empurrar;barra;intermediario;repetições;não;baixo;4;não;principal;carga
+desenvolvimento-em-pe-com-halteres;Desenvolvimento em pé com halteres;exercício;Ombros;empurrar;halteres;iniciante;repetições;não;baixo;4;não;principal;carga
+desenvolvimento-na-maquina-de-anilhas;Desenvolvimento na máquina de anilhas;exercício;Ombros;empurrar;máquina;intermediario;repetições;não;baixo;4;não;principal;carga
+desenvolvimento-no-smith;Desenvolvimento no Smith;exercício;Ombros;empurrar;Smith;intermediario;repetições;não;baixo;4;não;principal;carga
+desenvolvimento-unilateral-com-barra-no-apoio-de-chao;Desenvolvimento unilateral com barra no apoio de chão;exercício;Ombros;empurrar;barra;intermediario;repetições;sim;baixo;4;não;principal;carga
+elevacao-de-anilha-acima-da-cabeca;Elevação de anilha acima da cabeça;exercício;Ombros;empurrar;anilha;intermediario;repetições;não;baixo;4;não;principal;carga
+elevacao-frontal-com-anilha;Elevação frontal com anilha;exercício;Ombros;empurrar;anilha;intermediario;repetições;não;baixo;4;não;complementar;carga
+elevacao-frontal-com-barra;Elevação frontal com barra;exercício;Ombros;empurrar;barra;intermediario;repetições;não;baixo;4;não;complementar;carga
+elevacao-frontal-na-fita-de-suspensao;Elevação frontal na fita de suspensão;exercício;Ombros;empurrar;fita de suspensão;intermediario;repetições;não;baixo;4;não;complementar;corpo
+elevacao-frontal-na-polia;Elevação frontal na polia;exercício;Ombros;empurrar;polia;intermediario;repetições;não;baixo;4;não;complementar;carga
+elevacao-lateral-unilateral-na-polia;Elevação lateral unilateral na polia;exercício;Ombros;empurrar;polia;intermediario;repetições;sim;baixo;4;não;complementar;carga
+flexao-com-palmas;Flexão com palmas;exercício;Peito;empurrar;nenhum;avancado;repetições;não;baixo;4;não;principal;corpo
+flexao-com-peso;Flexão com peso;exercício;Peito;empurrar;anilha;avancado;repetições;não;baixo;4;não;principal;carga
+flexao-com-um-braco;Flexão com um braço;exercício;Peito;empurrar;nenhum;avancado;repetições;sim;baixo;4;não;principal;corpo
+flexao-em-parada-de-mao;Flexão em parada de mão;exercício;Ombros;empurrar;nenhum;avancado;repetições;não;baixo;4;não;principal;corpo
+flexao-nas-argolas;Flexão nas argolas;exercício;Peito;empurrar;argolas;avancado;repetições;não;baixo;4;não;principal;corpo
+flexao-pike;Flexão pike;exercício;Ombros;empurrar;nenhum;avancado;repetições;não;baixo;4;não;principal;corpo
+mergulho-nas-argolas;Mergulho nas argolas;exercício;Peito;empurrar;argolas;avancado;repetições;não;baixo;4;não;principal;corpo
+paralelas-assistidas-com-foco-no-peito;Paralelas assistidas com foco no peito;exercício;Peito;empurrar;máquina;intermediario;repetições;não;baixo;4;não;principal;maquina-assistida
+paralelas-com-foco-no-peito;Paralelas com foco no peito;exercício;Peito;empurrar;paralelas;intermediario;repetições;não;baixo;4;não;principal;corpo
+paralelas-com-peso-e-foco-no-peito;Paralelas com peso e foco no peito;exercício;Peito;empurrar;paralelas, anilha;avancado;repetições;não;baixo;4;não;principal;carga
+paralelas-com-peso-e-foco-no-triceps;Paralelas com peso e foco no tríceps;exercício;Tríceps;empurrar;paralelas, anilha;avancado;repetições;não;baixo;4;não;principal;carga
+prancha-com-extensao-dos-bracos;Prancha com extensão dos braços;exercício;Peito;empurrar;nenhum;avancado;repetições;não;baixo;4;não;principal;corpo
+prancha-com-toque-no-ombro;Prancha com toque no ombro;exercício;Ombros;empurrar;nenhum;intermediario;repetições;não;baixo;4;não;principal;corpo
+supino-articulado-na-maquina;Supino articulado na máquina;exercício;Peito;empurrar;máquina;intermediario;repetições;não;baixo;4;não;principal;carga
+supino-com-anilha;Supino com anilha;exercício;Peito;empurrar;anilha;intermediario;repetições;não;baixo;4;não;principal;carga
+supino-com-halteres-unidos;Supino com halteres unidos;exercício;Peito;empurrar;halteres, banco;intermediario;repetições;não;baixo;4;não;principal;carga
+supino-com-pegada-aberta;Supino com pegada aberta;exercício;Peito;empurrar;barra, banco;intermediario;repetições;não;baixo;4;não;principal;carga
+supino-com-pes-elevados;Supino com pés elevados;exercício;Peito;empurrar;barra, banco;intermediario;repetições;não;baixo;4;não;principal;carga
+supino-declinado-na-maquina;Supino declinado na máquina;exercício;Peito;empurrar;máquina;intermediario;repetições;não;baixo;4;não;principal;carga
+supino-declinado-no-smith;Supino declinado no Smith;exercício;Peito;empurrar;Smith, banco;intermediario;repetições;não;baixo;4;não;principal;carga
+supino-inclinado-no-smith;Supino inclinado no Smith;exercício;Peito;empurrar;Smith, banco;intermediario;repetições;não;baixo;4;não;principal;carga
+supino-no-chao-com-barra;Supino no chão com barra;exercício;Peito;empurrar;barra;intermediario;repetições;não;baixo;4;não;principal;carga
+supino-no-chao-com-halteres;Supino no chão com halteres;exercício;Peito;empurrar;halteres;intermediario;repetições;não;baixo;4;não;principal;carga
+supino-reto-na-polia;Supino reto na polia;exercício;Peito;empurrar;polia;intermediario;repetições;não;baixo;4;não;principal;carga
+volta-ao-corpo-com-kettlebell;Volta ao corpo com kettlebell;exercício;Ombros;empurrar;kettlebell;intermediario;repetições;não;baixo;4;não;principal;carga
+volta-na-cabeca-com-kettlebell;Volta na cabeça com kettlebell;exercício;Ombros;empurrar;kettlebell;intermediario;repetições;não;baixo;4;não;principal;carga
+barra-fixa-ate-o-peito;Barra fixa até o peito;exercício;Dorsais;puxar;barra fixa;avancado;repetições;não;baixo;4;não;principal;corpo
+barra-fixa-com-impulso;Barra fixa com impulso;exercício;Dorsais;puxar;barra fixa;avancado;repetições;não;baixo;4;não;principal;corpo
+barra-fixa-com-peso;Barra fixa com peso;exercício;Dorsais;puxar;barra fixa, anilha;avancado;repetições;não;baixo;4;não;principal;carga
+barra-fixa-nas-argolas;Barra fixa nas argolas;exercício;Dorsais;puxar;argolas;avancado;repetições;não;baixo;4;não;principal;corpo
+barra-fixa-negativa;Barra fixa negativa;exercício;Dorsais;puxar;barra fixa;intermediario;repetições;não;baixo;4;não;principal;corpo
+barra-fixa-supinada-assistida;Barra fixa supinada assistida;exercício;Dorsais;puxar;máquina;intermediario;repetições;não;baixo;4;não;principal;maquina-assistida
+barra-fixa-supinada-com-peso;Barra fixa supinada com peso;exercício;Dorsais;puxar;barra fixa, anilha;avancado;repetições;não;baixo;4;não;principal;carga
+crucifixo-invertido-na-polia;Crucifixo invertido na polia;exercício;Ombros;puxar;polia;intermediario;repetições;não;baixo;4;não;complementar;carga
+elevacao-em-y-na-polia;Elevação em Y na polia;exercício;Ombros;puxar;polia;intermediario;repetições;não;baixo;4;não;principal;carga
+elevacao-em-y-no-banco-inclinado;Elevação em Y no banco inclinado;exercício;Ombros;puxar;halteres, banco;intermediario;repetições;não;baixo;4;não;principal;carga
+encolhimento-na-maquina;Encolhimento na máquina;exercício;Trapézio;puxar;máquina;intermediario;repetições;não;baixo;4;não;complementar;carga
+encolhimento-na-polia;Encolhimento na polia;exercício;Trapézio;puxar;polia;intermediario;repetições;não;baixo;4;não;complementar;carga
+encolhimento-no-smith;Encolhimento no Smith;exercício;Trapézio;puxar;Smith;intermediario;repetições;não;baixo;4;não;complementar;carga
+levantamento-terra-parcial;Levantamento terra parcial;exercício;Costas;puxar;barra;avancado;repetições;não;baixo;4;não;principal;carga
+pullover-na-maquina;Pullover na máquina;exercício;Dorsais;puxar;máquina;intermediario;repetições;não;baixo;4;não;principal;carga
+remada-meadows-com-barra;Remada Meadows com barra;exercício;Costas;puxar;barra;avancado;repetições;não;baixo;4;não;principal;carga
+remada-pendlay;Remada Pendlay;exercício;Costas;puxar;barra;avancado;repetições;não;baixo;4;não;principal;carga
+remada-alta-articulada-na-maquina;Remada alta articulada na máquina;exercício;Dorsais;puxar;máquina;intermediario;repetições;não;baixo;4;não;principal;carga
+remada-alta-com-barra;Remada alta com barra;exercício;Ombros;puxar;barra;intermediario;repetições;não;baixo;4;não;principal;carga
+remada-alta-com-halteres;Remada alta com halteres;exercício;Ombros;puxar;halteres;intermediario;repetições;não;baixo;4;não;principal;carga
+remada-alta-na-polia;Remada alta na polia;exercício;Ombros;puxar;polia;intermediario;repetições;não;baixo;4;não;principal;carga
+remada-articulada-na-maquina;Remada articulada na máquina;exercício;Costas;puxar;máquina;intermediario;repetições;não;baixo;4;não;principal;carga
+remada-baixa-articulada-na-maquina;Remada baixa articulada na máquina;exercício;Costas;puxar;máquina;intermediario;repetições;não;baixo;4;não;principal;carga
+remada-curvada-no-smith;Remada curvada no Smith;exercício;Costas;puxar;Smith;intermediario;repetições;não;baixo;4;não;principal;carga
+remada-deitada-no-banco-com-barra;Remada deitada no banco com barra;exercício;Costas;puxar;barra, banco;intermediario;repetições;não;baixo;4;não;principal;carga
+remada-em-prancha-com-halteres;Remada em prancha com halteres;exercício;Costas;puxar;halteres;avancado;repetições;não;baixo;4;não;principal;carga
+remada-gorila-com-kettlebell;Remada gorila com kettlebell;exercício;Costas;puxar;kettlebell;intermediario;repetições;não;baixo;4;não;principal;carga
+remada-na-fita-de-suspensao;Remada na fita de suspensão;exercício;Costas;puxar;fita de suspensão;intermediario;repetições;não;baixo;4;não;complementar;corpo
+remada-sentada-na-polia-com-barra-reta;Remada sentada na polia com barra reta;exercício;Costas;puxar;polia;intermediario;repetições;não;baixo;4;não;principal;carga
+tracao-vertical-na-maquina;Tração vertical na máquina;exercício;Dorsais;puxar;máquina;intermediario;repetições;não;baixo;4;não;principal;carga
+extensao-de-triceps-na-maquina;Extensão de tríceps na máquina;exercício;Tríceps;braços;máquina;intermediario;repetições;não;baixo;4;não;complementar;carga
+rosca-arrastada;Rosca arrastada;exercício;Bíceps;braços;barra;intermediario;repetições;não;baixo;4;não;complementar;carga
+rosca-com-anilha;Rosca com anilha;exercício;Bíceps;braços;anilha;intermediario;repetições;não;baixo;4;não;complementar;carga
+rosca-com-kettlebell;Rosca com kettlebell;exercício;Bíceps;braços;kettlebell;intermediario;repetições;não;baixo;4;não;complementar;carga
+rosca-concentrada-invertida;Rosca concentrada invertida;exercício;Bíceps;braços;halteres;intermediario;repetições;sim;baixo;4;não;complementar;carga
+rosca-de-punho-com-barra-por-tras-do-corpo;Rosca de punho com barra por trás do corpo;exercício;Antebraço;braços;barra;intermediario;repetições;não;baixo;4;não;complementar;carga
+rosca-direta-na-fita-de-suspensao;Rosca direta na fita de suspensão;exercício;Bíceps;braços;fita de suspensão;intermediario;repetições;não;baixo;4;não;complementar;corpo
+rosca-garcom-com-halter;Rosca garçom com halter;exercício;Bíceps;braços;halteres;intermediario;repetições;não;baixo;4;não;complementar;carga
+rosca-invertida-com-barra;Rosca invertida com barra;exercício;Bíceps;braços;barra;intermediario;repetições;não;baixo;4;não;complementar;carga
+rosca-invertida-com-halteres;Rosca invertida com halteres;exercício;Bíceps;braços;halteres;intermediario;repetições;não;baixo;4;não;complementar;carga
+rosca-invertida-na-polia;Rosca invertida na polia;exercício;Bíceps;braços;polia;intermediario;repetições;não;baixo;4;não;complementar;carga
+rosca-martelo-cruzada;Rosca martelo cruzada;exercício;Bíceps;braços;halteres;intermediario;repetições;não;baixo;4;não;complementar;carga
+rosca-martelo-em-direcao-ao-peito;Rosca martelo em direção ao peito;exercício;Bíceps;braços;halteres;intermediario;repetições;não;baixo;4;não;complementar;carga
+rosca-martelo-na-polia;Rosca martelo na polia;exercício;Bíceps;braços;polia;intermediario;repetições;não;baixo;4;não;complementar;carga
+rosca-na-polia-alta;Rosca na polia alta;exercício;Bíceps;braços;polia;intermediario;repetições;não;baixo;4;não;complementar;carga
+rosca-na-polia-por-tras-do-corpo;Rosca na polia por trás do corpo;exercício;Bíceps;braços;polia;intermediario;repetições;não;baixo;4;não;complementar;carga
+rosca-spider-com-barra;Rosca spider com barra;exercício;Bíceps;braços;barra, banco;intermediario;repetições;não;baixo;4;não;complementar;carga
+rosca-spider-com-halteres;Rosca spider com halteres;exercício;Bíceps;braços;halteres, banco;intermediario;repetições;não;baixo;4;não;complementar;carga
+triceps-jm-com-barra;Tríceps JM com barra;exercício;Tríceps;braços;barra, banco;avancado;repetições;não;baixo;4;não;complementar;carga
+triceps-tate-com-halteres;Tríceps Tate com halteres;exercício;Tríceps;braços;halteres;intermediario;repetições;não;baixo;4;não;complementar;carga
+triceps-frances-com-barra;Tríceps francês com barra;exercício;Tríceps;braços;barra;intermediario;repetições;não;baixo;4;não;complementar;carga
+triceps-frances-na-polia;Tríceps francês na polia;exercício;Tríceps;braços;polia;intermediario;repetições;não;baixo;4;não;complementar;carga
+triceps-na-fita-de-suspensao;Tríceps na fita de suspensão;exercício;Tríceps;braços;fita de suspensão;intermediario;repetições;não;baixo;4;não;complementar;corpo
+triceps-no-solo;Tríceps no solo;exercício;Tríceps;braços;nenhum;intermediario;repetições;não;baixo;4;não;complementar;corpo
+triceps-sentado-na-maquina;Tríceps sentado na máquina;exercício;Tríceps;braços;máquina;iniciante;repetições;não;baixo;4;não;complementar;carga
+triceps-unilateral-com-halter;Tríceps unilateral com halter;exercício;Tríceps;braços;halteres;intermediario;repetições;sim;baixo;4;não;complementar;carga
+abdominal-bicicleta;Abdominal bicicleta;exercício;Abdômen e core;core;nenhum;iniciante;repetições;não;baixo;4;não;complementar;corpo
+abdominal-canivete;Abdominal canivete;exercício;Abdômen e core;core;nenhum;intermediario;repetições;não;baixo;4;não;complementar;corpo
+abdominal-completo-com-peso;Abdominal completo com peso;exercício;Abdômen e core;core;anilha;intermediario;repetições;não;baixo;4;não;complementar;carga
+abdominal-cotovelo-ao-joelho;Abdominal cotovelo ao joelho;exercício;Abdômen e core;core;nenhum;iniciante;repetições;não;baixo;4;não;complementar;corpo
+abdominal-curto-com-peso;Abdominal curto com peso;exercício;Abdômen e core;core;anilha;intermediario;repetições;não;baixo;4;não;complementar;carga
+abdominal-declinado;Abdominal declinado;exercício;Abdômen e core;core;banco;intermediario;repetições;não;baixo;4;não;complementar;corpo
+abdominal-declinado-com-peso;Abdominal declinado com peso;exercício;Abdômen e core;core;banco, anilha;intermediario;repetições;não;baixo;4;não;complementar;carga
+abdominal-toque-nos-pes;Abdominal toque nos pés;exercício;Abdômen e core;core;nenhum;intermediario;repetições;não;baixo;4;não;complementar;corpo
+bandeira-do-dragao;Bandeira do dragão;exercício;Abdômen e core;core;banco;avancado;repetições;não;baixo;4;não;complementar;corpo
+bicicleta-com-pernas-elevadas;Bicicleta com pernas elevadas;exercício;Abdômen e core;core;nenhum;intermediario;repetições;não;baixo;4;não;complementar;corpo
+canivete-completo;Canivete completo;exercício;Abdômen e core;core;nenhum;avancado;repetições;não;baixo;4;não;complementar;corpo
+canivete-na-fita-de-suspensao;Canivete na fita de suspensão;exercício;Abdômen e core;core;fita de suspensão;intermediario;repetições;não;baixo;4;não;complementar;corpo
+canoa-com-balanco;Canoa com balanço;exercício;Abdômen e core;core;nenhum;intermediario;repetições;não;baixo;4;não;complementar;corpo
+elevacao-de-joelhos-deitado;Elevação de joelhos deitado;exercício;Abdômen e core;core;nenhum;iniciante;repetições;não;baixo;4;não;complementar;corpo
+elevacao-de-pernas-na-barra-fixa;Elevação de pernas na barra fixa;exercício;Abdômen e core;core;barra fixa;avancado;repetições;não;baixo;4;não;complementar;corpo
+elevacao-de-pernas-nas-paralelas;Elevação de pernas nas paralelas;exercício;Abdômen e core;core;paralelas;avancado;repetições;não;baixo;4;não;complementar;corpo
+flexao-lateral-do-tronco;Flexão lateral do tronco;exercício;Abdômen e core;core;nenhum;iniciante;repetições;não;baixo;4;não;complementar;corpo
+flexao-lateral-do-tronco-com-halter;Flexão lateral do tronco com halter;exercício;Abdômen e core;core;halteres;intermediario;repetições;sim;baixo;4;não;complementar;carga
+pernada-alternada;Pernada alternada;exercício;Abdômen e core;core;nenhum;intermediario;repetições;não;baixo;4;não;complementar;corpo
+prancha-homem-aranha;Prancha homem-aranha;exercício;Abdômen e core;core;nenhum;intermediario;repetições;não;baixo;4;não;complementar;corpo
+pes-na-barra;Pés na barra;exercício;Abdômen e core;core;barra fixa;avancado;repetições;não;baixo;4;não;complementar;corpo
+rotacao-com-barra-no-apoio-de-chao;Rotação com barra no apoio de chão;exercício;Abdômen e core;core;barra;intermediario;repetições;não;baixo;4;não;complementar;carga
+rotacao-de-tronco-na-maquina;Rotação de tronco na máquina;exercício;Abdômen e core;core;máquina;intermediario;repetições;não;baixo;4;não;complementar;carga
+rotacao-na-polia-de-baixo-para-cima;Rotação na polia de baixo para cima;exercício;Abdômen e core;core;polia;intermediario;repetições;não;baixo;4;não;complementar;carga
+rotacao-na-polia-de-cima-para-baixo;Rotação na polia de cima para baixo;exercício;Abdômen e core;core;polia;intermediario;repetições;não;baixo;4;não;complementar;carga
+sustentacao-em-l;Sustentação em L;exercício;Abdômen e core;core;paralelas;avancado;tempo;não;baixo;4;não;complementar;corpo
+agachamento-com-barra-acima-da-cabeca;Agachamento com barra acima da cabeça;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não;principal;carga
+agachamento-com-desenvolvimento-e-barra;Agachamento com desenvolvimento e barra;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não;principal;carga
+agachamento-com-desenvolvimento-e-kettlebell;Agachamento com desenvolvimento e kettlebell;exercício;Corpo inteiro;corpo inteiro;kettlebell;avancado;repetições;não;baixo;4;não;principal;carga
+agachamento-com-remada-na-polia;Agachamento com remada na polia;exercício;Corpo inteiro;corpo inteiro;máquina;intermediario;repetições;não;baixo;4;não;principal;carga
+agachamento-e-desenvolvimento-com-barra-no-apoio-de-chao;Agachamento e desenvolvimento com barra no apoio de chão;exercício;Corpo inteiro;corpo inteiro;barra;intermediario;repetições;não;baixo;4;não;principal;carga
+arranque-com-barra;Arranque com barra;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não;complementar;carga
+arranque-com-halter;Arranque com halter;exercício;Corpo inteiro;corpo inteiro;halteres;avancado;repetições;sim;baixo;4;não;complementar;carga
+arranque-com-kettlebell;Arranque com kettlebell;exercício;Corpo inteiro;corpo inteiro;kettlebell;avancado;repetições;sim;baixo;4;não;complementar;carga
+arranque-de-potencia;Arranque de potência;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não;complementar;carga
+arranque-suspenso;Arranque suspenso;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não;complementar;carga
+arremesso-com-pes-alternados;Arremesso com pés alternados;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não;complementar;carga
+arremesso-de-bola-medicinal-no-chao;Arremesso de bola medicinal no chão;exercício;Corpo inteiro;corpo inteiro;bola medicinal;intermediario;repetições;não;baixo;4;não;complementar;carga
+arremesso-de-bola-na-parede;Arremesso de bola na parede;exercício;Corpo inteiro;corpo inteiro;bola medicinal;intermediario;repetições;não;baixo;4;não;complementar;carga
+arremesso-olimpico;Arremesso olímpico;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não;complementar;carga
+burpee-com-salto-a-distancia;Burpee com salto à distância;exercício;Corpo inteiro;corpo inteiro;nenhum;avancado;repetições;não;alto;4;não;complementar;corpo
+burpee-sobre-a-barra;Burpee sobre a barra;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;alto;4;não;complementar;carga
+cachorro-olhando-para-baixo;Cachorro olhando para baixo;exercício;Corpo inteiro;corpo inteiro;nenhum;intermediario;repetições;não;baixo;4;não;complementar;corpo
+caminhada-do-urso;Caminhada do urso;exercício;Corpo inteiro;corpo inteiro;nenhum;intermediario;distância;não;baixo;4;não;complementar;corpo
+elevacao-para-prancha-frontal-na-barra;Elevação para prancha frontal na barra;exercício;Corpo inteiro;corpo inteiro;barra fixa;avancado;repetições;não;baixo;4;não;complementar;corpo
+encolhimento-com-salto;Encolhimento com salto;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;alto;4;não;complementar;carga
+entrada-sob-a-barra;Entrada sob a barra;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não;complementar;carga
+levantamento-ao-peito;Levantamento ao peito;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não;principal;carga
+levantamento-ao-peito-com-desenvolvimento;Levantamento ao peito com desenvolvimento;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não;principal;carga
+levantamento-ao-peito-com-kettlebell;Levantamento ao peito com kettlebell;exercício;Corpo inteiro;corpo inteiro;kettlebell;avancado;repetições;não;baixo;4;não;principal;carga
+levantamento-ao-peito-de-potencia;Levantamento ao peito de potência;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não;principal;carga
+levantamento-ao-peito-suspenso;Levantamento ao peito suspenso;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não;principal;carga
+levantamento-terra-com-puxada-alta;Levantamento terra com puxada alta;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não;principal;carga
+levantamento-turco-com-kettlebell;Levantamento turco com kettlebell;exercício;Corpo inteiro;corpo inteiro;kettlebell;avancado;repetições;sim;baixo;4;não;principal;carga
+parada-de-mao;Parada de mão;exercício;Corpo inteiro;corpo inteiro;nenhum;avancado;tempo;não;baixo;4;não;complementar;corpo
+prancha-frontal-na-barra;Prancha frontal na barra;exercício;Corpo inteiro;corpo inteiro;barra fixa;avancado;tempo;não;baixo;4;não;complementar;corpo
+puxada-alta-com-kettlebell;Puxada alta com kettlebell;exercício;Corpo inteiro;corpo inteiro;kettlebell;avancado;repetições;não;baixo;4;não;complementar;carga
+puxada-do-levantamento-ao-peito;Puxada do levantamento ao peito;exercício;Corpo inteiro;corpo inteiro;barra;avancado;repetições;não;baixo;4;não;principal;carga
+saltito-com-joelhos-altos;Saltito com joelhos altos;exercício;Corpo inteiro;corpo inteiro;nenhum;intermediario;repetições;não;alto;4;não;complementar;corpo
+subida-na-barra;Subida na barra;exercício;Corpo inteiro;corpo inteiro;barra fixa;avancado;repetições;não;baixo;4;não;complementar;corpo
+simulador-de-esqui;Simulador de esqui;exercício;Cardio;cardio;máquina;intermediario;tempo;não;baixo;4;não;complementar;corpo
+tiros-de-corrida;Tiros de corrida;exercício;Cardio;cardio;nenhum;intermediario;tempo;não;alto;4;não;complementar;corpo
+extensao-de-pescoco-com-peso;Extensão de pescoço com peso;exercício;Pescoço;pescoço;anilha;intermediario;repetições;não;baixo;4;não;complementar;carga
+extensao-de-pescoco-deitado;Extensão de pescoço deitado;exercício;Pescoço;pescoço;nenhum;intermediario;repetições;não;baixo;4;não;complementar;corpo
+flexao-de-pescoco-com-peso;Flexão de pescoço com peso;exercício;Pescoço;pescoço;anilha;intermediario;repetições;não;baixo;4;não;complementar;carga
+flexao-de-pescoco-deitado;Flexão de pescoço deitado;exercício;Pescoço;pescoço;nenhum;intermediario;repetições;não;baixo;4;não;complementar;corpo
+boxe;Boxe;atividade;Cardio;cardio;nenhum;iniciante;tempo;não;alto;registro;não;complementar;corpo
+caminhada;Caminhada;atividade;Cardio;cardio;nenhum;iniciante;tempo;não;baixo;registro;não;complementar;corpo
+ciclismo;Ciclismo;atividade;Cardio;cardio;nenhum;iniciante;tempo;não;baixo;registro;não;complementar;corpo
+ciclismo-indoor;Ciclismo indoor;atividade;Cardio;cardio;nenhum;iniciante;tempo;não;baixo;registro;não;complementar;corpo
+corrida;Corrida;atividade;Cardio;cardio;nenhum;iniciante;tempo;não;alto;registro;não;complementar;corpo
+escalada;Escalada;atividade;Cardio;cardio;nenhum;iniciante;tempo;não;baixo;registro;não;complementar;corpo
+esqui;Esqui;atividade;Cardio;cardio;nenhum;iniciante;tempo;não;baixo;registro;não;complementar;corpo
+natacao;Natação;atividade;Cardio;cardio;nenhum;iniciante;tempo;não;baixo;registro;não;complementar;corpo
+patinacao;Patinação;atividade;Cardio;cardio;nenhum;iniciante;tempo;não;baixo;registro;não;complementar;corpo
+snowboard;Snowboard;atividade;Cardio;cardio;nenhum;iniciante;tempo;não;baixo;registro;não;complementar;corpo
+treino-intervalado;Treino intervalado;atividade;Cardio;cardio;nenhum;iniciante;tempo;não;baixo;registro;não;complementar;corpo
+trilha;Trilha;atividade;Cardio;cardio;nenhum;iniciante;tempo;não;baixo;registro;não;complementar;corpo
+alongamento;Alongamento;atividade;Corpo inteiro;livre;nenhum;iniciante;tempo;não;baixo;registro;não;complementar;corpo
+aquecimento;Aquecimento;atividade;Corpo inteiro;livre;nenhum;iniciante;tempo;não;baixo;registro;não;complementar;corpo
+pilates;Pilates;atividade;Corpo inteiro;livre;nenhum;iniciante;tempo;não;baixo;registro;não;complementar;corpo
+yoga;Yoga;atividade;Corpo inteiro;livre;nenhum;iniciante;tempo;não;baixo;registro;não;complementar;corpo

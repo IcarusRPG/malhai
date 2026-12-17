@@ -3,11 +3,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimacaoExercicio } from '../ui/Midia'
 import { finalizarSessao } from '../app/acoes'
-import { avisar, prepararSom } from '../app/som'
+import { avisar, eventosDoHiit, prepararSom, vibracaoSuportada } from '../app/som'
 import { useAgora, useDado, useTelaAcesa } from '../app/useDado'
 import { gravar, ler, PREFERENCIAS_PADRAO } from '../dados/armazenamento'
 import { EXERCICIOS, porId } from '../exercicios'
 import type { BlocoHiit } from '../treino/tipos'
+import { diaPorId } from '../treino/sessao'
 import { Alternar, Botao, Contador, formatarTempo, Pagina, Redirecionar } from '../ui/componentes'
 
 type Tipo = 'preparo' | 'esforco' | 'descanso'
@@ -54,7 +55,7 @@ const PADRAO: BlocoHiit = { exercicioId: 'polichinelo', preparo: 10, esforco: 30
 export function Hiit({ doTreino }: { doTreino: boolean }) {
   const plano = useDado('plano')
   const sessao = useDado('sessao')
-  const bloco = doTreino && plano && sessao ? plano.dias[sessao.diaIndice].hiit : undefined
+  const bloco = doTreino && plano && sessao ? diaPorId(plano, sessao.diaId)?.hiit : undefined
   if (doTreino && !bloco) return <Redirecionar para="execucao" />
   return <HiitTela inicial={bloco ?? PADRAO} doTreino={doTreino} />
 }
@@ -71,25 +72,16 @@ function HiitTela({ inicial, doTreino }: { inicial: BlocoHiit; doTreino: boolean
   const indice = fases.findIndex((f) => decorrido < f.fim)
   const acabou = !!rodando && indice === -1
   const fase = indice >= 0 ? fases[indice] : undefined
-  const ultimo = useRef({ indice: -1, segundo: -1 })
+  const antes = useRef<number | null>(null)
 
-  // Avisos de troca de fase e contagem dos 3 últimos segundos.
+  // Contagem 3, 2, 1, troca de fase (esforço sobe, descanso desce) e fim, pelo relógio do aparelho.
   useEffect(() => {
-    if (!rodando || rodando.pausadoEm !== undefined) return
-    if (acabou) {
-      if (ultimo.current.indice !== -2) { avisar('fim'); ultimo.current.indice = -2 }
-      return
-    }
-    if (indice !== ultimo.current.indice) {
-      if (ultimo.current.indice >= 0) avisar('troca')
-      ultimo.current = { indice, segundo: -1 }
-    }
-    const resta = Math.ceil(fase!.fim - decorrido)
-    if (resta <= 3 && resta >= 1 && resta !== ultimo.current.segundo) {
-      ultimo.current.segundo = resta
-      avisar('contagem')
-    }
-  }, [decorrido, indice, acabou, rodando, fase])
+    if (!rodando || rodando.pausadoEm !== undefined) { antes.current = null; return }
+    const agoraMs = decorrido * 1000
+    const anterior = antes.current ?? agoraMs - 1
+    antes.current = agoraMs
+    for (const e of eventosDoHiit(fases, anterior, agoraMs)) avisar(e)
+  }, [decorrido, rodando, fases])
 
   const ex = porId(config.exercicioId) ?? EXERCICIOS[0]
   // No treino, o HIIT feito conta no histórico mesmo num dia leve sem séries.
@@ -110,7 +102,7 @@ function HiitTela({ inicial, doTreino }: { inicial: BlocoHiit; doTreino: boolean
         </section>
         {doTreino
           ? <Botao grande onClick={finalizarSessao}>Ver resumo do treino</Botao>
-          : <Botao grande onClick={() => { setRodando(null); ultimo.current = { indice: -1, segundo: -1 } }}>Fazer de novo</Botao>}
+          : <Botao grande onClick={() => { setRodando(null); antes.current = null }}>Fazer de novo</Botao>}
       </Pagina>
     )
   }
@@ -169,12 +161,12 @@ function HiitTela({ inicial, doTreino }: { inicial: BlocoHiit; doTreino: boolean
       </section>
       <section className="cartao">
         <Alternar rotulo="Aviso sonoro" ligado={prefs.som} aoMudar={(v) => salvarPrefs({ som: v })} />
-        <Alternar rotulo="Vibração" ligado={prefs.vibracao} aoMudar={(v) => salvarPrefs({ vibracao: v })} />
+        {vibracaoSuportada() && <Alternar rotulo="Vibração" ligado={prefs.vibracao} aoMudar={(v) => salvarPrefs({ vibracao: v })} />}
         <p className="texto-2 pequeno">Duração total: {formatarTempo(total)}. Se sentir dor ou tontura, pare.</p>
       </section>
       <Botao grande className="botao-execucao" onClick={() => {
         prepararSom()
-        ultimo.current = { indice: -1, segundo: -1 }
+        antes.current = null
         setRodando({ inicio: Date.now(), pausas: 0 })
       }}>Começar</Botao>
     </Pagina>

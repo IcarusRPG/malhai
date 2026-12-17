@@ -1,10 +1,20 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ler, ouvir, type Dados } from '../dados/armazenamento'
 
 /** Lê um dado salvo e atualiza a tela quando ele muda. */
 export function useDado<K extends keyof Dados>(chave: K): Dados[K] | null {
   const [valor, setValor] = useState(() => ler(chave))
-  useEffect(() => ouvir(() => setValor(ler(chave))), [chave])
+  useEffect(() => {
+    const atualizar = () => setValor(ler(chave))
+    const parar = ouvir(atualizar)
+    // Algo pode ter sido gravado entre a primeira leitura e a inscrição (por exemplo, um timer que
+    // já tinha acabado ao reabrir o app grava no primeiro efeito da tela filha). Lê de novo.
+    const agora = JSON.stringify(ler(chave))
+    if (agora !== JSON.stringify(valorInicial.current)) atualizar()
+    return parar
+  }, [chave])
+  const valorInicial = useRef(valor)
+  valorInicial.current = valor
   return valor
 }
 

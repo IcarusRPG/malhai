@@ -75,6 +75,10 @@ export interface ItemCatalogo {
   impacto: 'alto' | 'baixo'
   onda: 1 | 2 | 3 | 4 | 'registro'
   noGerador: boolean
+  /** Principal ou complementar, para montar o treino por padrão de movimento. */
+  papel: 'principal' | 'complementar'
+  /** De onde vem a resistência: corpo, carga, elástico ou máquina assistida. */
+  resistencia: 'corpo' | 'carga' | 'elastico' | 'maquina-assistida'
 }
 
 const MEDIDA: Record<string, MedidaCatalogo> = { 'repetições': 'repeticoes', tempo: 'segundos', 'distância': 'distancia' }
@@ -102,6 +106,8 @@ export function lerCatalogo(csv: string): ItemCatalogo[] {
       impacto: c.impacto === 'alto' ? 'alto' : 'baixo',
       onda: c.onda === 'registro' ? 'registro' : (Number(c.onda) as 1 | 2 | 3 | 4),
       noGerador: c.no_gerador === 'sim',
+      papel: c.papel === 'principal' ? 'principal' : 'complementar',
+      resistencia: (['carga', 'elastico', 'maquina-assistida'].includes(c.resistencia) ? c.resistencia : 'corpo') as ItemCatalogo['resistencia'],
     }
   })
 }
