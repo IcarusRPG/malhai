@@ -498,6 +498,21 @@ def pose_em(poses, modo, fracao):
     return {k: (mistura(a[k], b[k], t) if k in b else a[k]) for k in a}
 
 
+BRACO, ANTEBRACO = 0.253, 0.267  # medidos no esqueleto (upperarm_l, lowerarm_l)
+
+
+def cotovelo_estimado(ombro, mao, polo):
+    d = mao - ombro
+    L = max(1e-6, min(d.length, BRACO + ANTEBRACO - 1e-4))
+    u = d.normalized()
+    a = (BRACO ** 2 - ANTEBRACO ** 2 + L ** 2) / (2 * L)
+    h = math.sqrt(max(0.0, BRACO ** 2 - a ** 2))
+    w = polo - ombro
+    w = w - u * w.dot(u)
+    w = w.normalized() if w.length > 1e-6 else Vector((0, 0, -1))
+    return ombro + u * a + w * h
+
+
 PALMA = 1  # sinal do eixo Z da mão em relação à palma (conferido na prévia da flexão)
 
 
@@ -576,7 +591,10 @@ def aplicar(rig, h, cfg, p, objs, pegadas, quadro):
         # ponto_<lado>: onde a mão segura, no espaço do objeto (pegadores de máquina, fora do pivô).
         ponto = b @ Vector(p.get(f'ponto_{lado}', (p[f'pega_{lado}'], 0, 0)))
         ombro = rig.matrix_world @ pb[f'upperarm_{lado}'].head
-        z = ombro - ponto
+        # Punho reto: a mão se alinha ao antebraço. O cotovelo sai dos tamanhos do braço e do antebraço,
+        # no plano que o polo do cotovelo define (o mesmo que a cinemática inversa vai usar).
+        cotovelo = cotovelo_estimado(ombro, ponto, bpy.data.objects[f'cotovelo_{lado}'].location)
+        z = cotovelo - ponto
         z = (z - eixo * z.dot(eixo)).normalized()
         dobra = math.radians(p.get(f'punho_{lado}', 0))
         z = (Matrix.Rotation(dobra, 3, eixo) @ z).normalized()

@@ -373,7 +373,8 @@ def preparar_ik(rig):
         cr.target = alvo_mao
         ik = pb[f'calf_{lado}'].constraints.new('IK')
         ik.target, ik.pole_target, ik.chain_count = alvo_pe, polo_joe, 2
-        ik.pole_angle = math.radians(-90)
+        # Calibrado (sonda polo.py): com -90 o joelho girava 38,5° para dentro do polo e "caía" para dentro.
+        ik.pole_angle = math.radians(-128.5 if lado == 'l' else -51.5)
         cr = pb[f'foot_{lado}'].constraints.new('COPY_ROTATION')
         cr.target = alvo_pe
     for b in rig.pose.bones:

@@ -32,14 +32,14 @@
   ],
   "camera": {
     "pos": [
-      -2.75,
-      -1.55,
-      1.2
+      -1.9,
+      -2.55,
+      1.3
     ],
     "alvo": [
       0,
       0.02,
-      0.82
+      0.86
     ],
     "lente": 50
   },
@@ -60,9 +60,9 @@
   },
   "angulos": {
     "pes": {
-      "largura": 0.2,
+      "largura": 0.27,
       "y": -0.02,
-      "abertura": 15
+      "abertura": 22
     },
     "equilibrio": "barra",
     "fases": [
@@ -70,30 +70,30 @@
         "joelho": 0,
         "quadril": 0,
         "olhar": 0,
-        "coluna": 0.12
+        "coluna": 0.08
       },
       {
-        "joelho": 118,
-        "quadril": 114,
-        "olhar": 18,
-        "coluna": 0.1
+        "joelho": 122,
+        "quadril": 108,
+        "olhar": 10,
+        "coluna": 0.06
       }
     ]
   },
   "poses": [
     {
       "cotovelo_l": [
-        0.7,
-        0.6,
-        1.0
+        0.45,
+        0.45,
+        0.75
       ],
       "cotovelo_r": [
-        -0.7,
-        0.6,
-        1.0
+        -0.45,
+        0.45,
+        0.75
       ],
-      "pega_l": 0.4,
-      "pega_r": -0.4,
+      "pega_l": 0.42,
+      "pega_r": -0.42,
       "sentido_l": 1,
       "sentido_r": -1
     }
