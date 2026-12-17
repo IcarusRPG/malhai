@@ -4,7 +4,7 @@
   "modalidade": "musculacao",
   "grupo": "puxar",
   "nivel": "iniciante",
-  "vista": "lateral",
+  "vista": "costas-ajoelhado",
   "equipamento": [
     "elastico"
   ],
@@ -46,11 +46,11 @@
         "pecas": [
           {
             "de": [
-              130,
+              100,
               22
             ],
             "ate": [
-              250,
+              200,
               22
             ],
             "r": 3,
@@ -58,7 +58,7 @@
           },
           {
             "de": [
-              190,
+              150,
               24
             ],
             "r": 4.5,
@@ -66,7 +66,18 @@
           },
           {
             "de": [
-              190,
+              150,
+              24
+            ],
+            "ate": {
+              "junta": "maoD"
+            },
+            "r": 2,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              150,
               24
             ],
             "ate": {
@@ -77,14 +88,15 @@
           },
           {
             "de": [
-              190,
-              24
+              104,
+              279
             ],
-            "ate": {
-              "junta": "maoD"
-            },
-            "r": 2,
-            "cor": "claro"
+            "ate": [
+              196,
+              279
+            ],
+            "r": 3.5,
+            "cor": "escuro"
           }
         ]
       }
@@ -92,48 +104,45 @@
     "poses": [
       {
         "raiz": [
-          130,
-          229
+          150,
+          209.5
         ],
         "angulos": {
-          "tronco": -98,
-          "torax": -98,
-          "cabeca": -92,
-          "coxa": 90,
-          "canela": 180,
-          "pe": 172,
-          "mao": -90
+          "tronco": -90,
+          "torax": -90,
+          "cabeca": -90,
+          "mao": -90,
+          "coxaD": 98,
+          "coxaE": 82,
+          "canelaD": 92,
+          "canelaE": 88,
+          "peD": 120,
+          "peE": 60
         },
         "alvos": {
-          "punhoE": [
-            144,
-            124
-          ],
           "punhoD": [
-            144,
-            124
+            104,
+            112
+          ],
+          "punhoE": [
+            196,
+            112
           ]
         }
       },
       {
         "raiz": [
-          130,
-          229
+          150,
+          209.5
         ],
-        "angulos": {
-          "tronco": -104,
-          "torax": -104,
-          "cabeca": -96,
-          "mao": -80
-        },
         "alvos": {
-          "punhoE": [
-            148,
-            166
-          ],
           "punhoD": [
-            148,
-            166
+            104,
+            150
+          ],
+          "punhoE": [
+            196,
+            150
           ]
         }
       }

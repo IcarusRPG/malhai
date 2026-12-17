@@ -4,7 +4,7 @@
   "modalidade": "musculacao",
   "grupo": "puxar",
   "nivel": "iniciante",
-  "vista": "lateral",
+  "vista": "costas-ajoelhado",
   "equipamento": [
     "maquina"
   ],
@@ -40,12 +40,12 @@
       "mao-direita"
     ],
     "apoios": {
-      "mao-esquerda": [
-        150,
+      "mao-direita": [
+        100,
         56
       ],
-      "mao-direita": [
-        150,
+      "mao-esquerda": [
+        200,
         56
       ]
     },
@@ -56,83 +56,84 @@
         "pecas": [
           {
             "de": [
-              150,
+              62,
               50
             ],
-            "r": 4.5,
+            "ate": [
+              238,
+              50
+            ],
+            "r": 3.5,
             "cor": "claro"
           },
           {
             "de": [
-              70,
+              62,
               50
             ],
-            "r": 3,
-            "cor": "escuro",
             "ate": [
-              232,
-              50
-            ]
-          },
-          {
-            "de": [
-              70,
-              50
+              62,
+              282.5
             ],
             "r": 4,
-            "cor": "escuro",
-            "ate": [
-              70,
-              282.5
-            ]
+            "cor": "escuro"
           },
           {
             "de": [
-              232,
+              238,
               50
             ],
-            "r": 4,
-            "cor": "escuro",
             "ate": [
-              232,
+              238,
               282.5
-            ]
-          },
-          {
-            "de": [
-              98,
-              60
             ],
-            "r": 3,
-            "cor": "escuro",
-            "ate": [
-              98,
-              282.5
-            ]
-          }
-        ]
-      },
-      {
-        "tipo": "maquina",
-        "presoEm": "chao",
-        "pecas": [
+            "r": 4,
+            "cor": "escuro"
+          },
           {
             "de": {
               "junta": "joelhoD",
               "desloc": [
-                -36,
-                8
+                -24,
+                6
               ]
             },
-            "r": 4.5,
-            "cor": "claro",
             "ate": {
+              "junta": "joelhoE",
+              "desloc": [
+                24,
+                6
+              ]
+            },
+            "r": 6,
+            "cor": "claro"
+          },
+          {
+            "de": {
               "junta": "joelhoD",
               "desloc": [
-                8,
-                8
+                11,
+                10
               ]
-            }
+            },
+            "ate": [
+              150,
+              282.5
+            ],
+            "r": 3.5,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              112,
+              282.5
+            ],
+            "ate": [
+              188,
+              282.5
+            ],
+            "r": 2.5,
+            "cor": "escuro"
           }
         ]
       }
@@ -140,33 +141,33 @@
     "poses": [
       {
         "raiz": [
-          146,
-          164
+          150,
+          155
         ],
         "angulos": {
-          "tronco": -88,
-          "torax": -88,
+          "tronco": -90,
+          "torax": -90,
           "cabeca": -90,
-          "braco": -86,
-          "antebraco": -88,
           "mao": -90,
-          "coxa": 86,
-          "canela": 176,
-          "pe": 176
+          "braco": -90,
+          "antebraco": -90,
+          "coxaD": 92,
+          "coxaE": 88,
+          "canela": 90,
+          "peD": 96,
+          "peE": 84
         }
       },
       {
         "raiz": [
-          134,
-          128
+          150,
+          121
         ],
         "angulos": {
-          "tronco": -80,
-          "torax": -78,
-          "cabeca": -72,
-          "coxa": 90,
-          "canela": 178,
-          "pe": 178
+          "tronco": -90,
+          "torax": -90,
+          "cabeca": -90,
+          "mao": -90
         }
       }
     ],

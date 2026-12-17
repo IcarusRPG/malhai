@@ -41,6 +41,8 @@ export interface Osso {
 export const PE_COMPRIMENTO = 18
 /** De frente e sentado, a coxa aponta para quem olha: aparece curta. */
 export const COXA_SENTADO = 20
+/** De costas e ajoelhado, a canela aponta para quem olha: aparece curta. */
+export const CANELA_AJOELHADO = 16
 export const PE_PLANO = grau(Math.asin(5.5 / PE_COMPRIMENTO))
 
 function offset(de: Junta, para: Junta, parametro: string, a: number, p: number): Osso {
@@ -70,8 +72,8 @@ function ossosDaVista(vista: Vista): Osso[] {
       osso(`ombro${l}`, `cotovelo${l}`, 31, `braco${l}`),
       osso(`cotovelo${l}`, `punho${l}`, 27, `antebraco${l}`),
       osso(`punho${l}`, `mao${l}`, 11, `mao${l}`),
-      osso(`quadril${l}`, `joelho${l}`, vista === 'frontal-sentado' ? COXA_SENTADO : 46, `coxa${l}`),
-      osso(`joelho${l}`, `tornozelo${l}`, 46, `canela${l}`),
+      osso(`quadril${l}`, `joelho${l}`, vista.endsWith('-sentado') ? COXA_SENTADO : 46, `coxa${l}`),
+      osso(`joelho${l}`, `tornozelo${l}`, vista === 'costas-ajoelhado' ? CANELA_AJOELHADO : 46, `canela${l}`),
       osso(`tornozelo${l}`, `pontaPe${l}`, lateral ? PE_COMPRIMENTO : 9, `pe${l}`),
     )
   }

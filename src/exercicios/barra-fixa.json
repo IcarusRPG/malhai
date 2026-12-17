@@ -4,7 +4,7 @@
   "modalidade": "calistenia",
   "grupo": "puxar",
   "nivel": "intermediario",
-  "vista": "lateral",
+  "vista": "costas",
   "equipamento": [
     "barra-fixa"
   ],
@@ -41,12 +41,12 @@
       "mao-direita"
     ],
     "apoios": {
-      "mao-esquerda": [
-        150,
+      "mao-direita": [
+        100,
         56
       ],
-      "mao-direita": [
-        150,
+      "mao-esquerda": [
+        200,
         56
       ]
     },
@@ -57,47 +57,39 @@
         "pecas": [
           {
             "de": [
-              150,
+              62,
               50
             ],
-            "r": 4.5,
+            "ate": [
+              238,
+              50
+            ],
+            "r": 3.5,
             "cor": "claro"
           },
           {
             "de": [
-              70,
+              62,
               50
             ],
-            "r": 3,
-            "cor": "escuro",
             "ate": [
-              232,
-              50
-            ]
+              62,
+              282.5
+            ],
+            "r": 4,
+            "cor": "escuro"
           },
           {
             "de": [
-              70,
+              238,
               50
             ],
-            "r": 4,
-            "cor": "escuro",
             "ate": [
-              70,
+              238,
               282.5
-            ]
-          },
-          {
-            "de": [
-              232,
-              50
             ],
             "r": 4,
-            "cor": "escuro",
-            "ate": [
-              232,
-              282.5
-            ]
+            "cor": "escuro"
           }
         ]
       }
@@ -105,33 +97,34 @@
     "poses": [
       {
         "raiz": [
-          146,
-          164
+          150,
+          155
         ],
         "angulos": {
-          "tronco": -88,
-          "torax": -88,
+          "tronco": -90,
+          "torax": -90,
           "cabeca": -90,
-          "braco": -86,
-          "antebraco": -88,
           "mao": -90,
-          "coxa": 96,
-          "canela": 118,
-          "pe": 60
+          "braco": -90,
+          "antebraco": -90,
+          "coxaD": 93,
+          "coxaE": 87,
+          "canelaD": 91,
+          "canelaE": 89,
+          "peD": 102,
+          "peE": 78
         }
       },
       {
         "raiz": [
-          134,
-          128
+          150,
+          119
         ],
         "angulos": {
-          "tronco": -80,
-          "torax": -78,
-          "cabeca": -72,
-          "coxa": 100,
-          "canela": 124,
-          "pe": 64
+          "tronco": -90,
+          "torax": -90,
+          "cabeca": -90,
+          "mao": -90
         }
       }
     ],

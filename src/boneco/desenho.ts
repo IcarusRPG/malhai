@@ -116,24 +116,26 @@ interface Regiao { parte: Parte; de: number; ate: number; lado: LadoDestaque }
 const R = (parte: Parte, de: number, ate: number, lado: LadoDestaque): Regiao => ({ parte, de, ate, lado })
 
 /** Onde cada músculo aparece em cada vista. */
-export const MUSCULOS: Record<Musculo, { nome: string; lateral: Regiao[]; frontal: Regiao[] }> = {
-  quadriceps: { nome: 'Quadríceps', lateral: [R('coxa', 0.12, 0.88, 'ant')], frontal: [R('coxa', 0.12, 0.88, 'centro')] },
-  'posterior-coxa': { nome: 'Posterior de coxa', lateral: [R('coxa', 0.15, 0.85, 'post')], frontal: [] },
-  gluteos: { nome: 'Glúteos', lateral: [R('bacia', 0, 1, 'post')], frontal: [R('tronco', 0, 0.12, 'externo')] },
-  panturrilha: { nome: 'Panturrilha', lateral: [R('canela', 0.08, 0.55, 'post')], frontal: [R('canela', 0.08, 0.5, 'externo')] },
-  core: { nome: 'Abdômen e core', lateral: [R('tronco', 0.06, 0.6, 'ant')], frontal: [R('tronco', 0.06, 0.6, 'centro')] },
-  lombar: { nome: 'Lombar', lateral: [R('tronco', 0.12, 0.45, 'post')], frontal: [] },
-  peitoral: { nome: 'Peitoral', lateral: [R('tronco', 0.66, 0.92, 'ant')], frontal: [R('tronco', 0.68, 0.92, 'centro')] },
-  dorsais: { nome: 'Dorsais', lateral: [R('tronco', 0.45, 0.85, 'post')], frontal: [R('tronco', 0.5, 0.82, 'externo')] },
-  trapezio: { nome: 'Trapézio', lateral: [R('tronco', 0.86, 1.02, 'post')], frontal: [R('tronco', 0.94, 1.03, 'centro')] },
-  ombros: { nome: 'Ombros', lateral: [R('braco', -0.05, 0.32, 'centro')], frontal: [R('braco', -0.05, 0.32, 'centro')] },
-  biceps: { nome: 'Bíceps', lateral: [R('braco', 0.25, 0.88, 'ant')], frontal: [R('braco', 0.3, 0.88, 'centro')] },
-  triceps: { nome: 'Tríceps', lateral: [R('braco', 0.25, 0.88, 'post')], frontal: [] },
-  antebraco: { nome: 'Antebraço', lateral: [R('antebraco', 0.08, 0.7, 'centro')], frontal: [R('antebraco', 0.08, 0.7, 'centro')] },
+type VistaDesenho = 'lateral' | 'frontal' | 'costas'
+export const MUSCULOS: Record<Musculo, { nome: string } & Record<VistaDesenho, Regiao[]>> = {
+  quadriceps: { nome: 'Quadríceps', lateral: [R('coxa', 0.12, 0.88, 'ant')], frontal: [R('coxa', 0.12, 0.88, 'centro')], costas: [] },
+  'posterior-coxa': { nome: 'Posterior de coxa', lateral: [R('coxa', 0.15, 0.85, 'post')], frontal: [], costas: [R('coxa', 0.15, 0.85, 'centro')] },
+  gluteos: { nome: 'Glúteos', lateral: [R('bacia', 0, 1, 'post')], frontal: [R('tronco', 0, 0.12, 'externo')], costas: [R('tronco', -0.02, 0.16, 'externo')] },
+  panturrilha: { nome: 'Panturrilha', lateral: [R('canela', 0.08, 0.55, 'post')], frontal: [R('canela', 0.08, 0.5, 'externo')], costas: [R('canela', 0.08, 0.55, 'centro')] },
+  core: { nome: 'Abdômen e core', lateral: [R('tronco', 0.06, 0.6, 'ant')], frontal: [R('tronco', 0.06, 0.6, 'centro')], costas: [] },
+  lombar: { nome: 'Lombar', lateral: [R('tronco', 0.12, 0.45, 'post')], frontal: [], costas: [R('tronco', 0.14, 0.42, 'centro')] },
+  peitoral: { nome: 'Peitoral', lateral: [R('tronco', 0.66, 0.92, 'ant')], frontal: [R('tronco', 0.68, 0.92, 'centro')], costas: [] },
+  // De costas, as dorsais ocupam as laterais do tronco, largas em cima e finas embaixo (o "V").
+  dorsais: { nome: 'Dorsais', lateral: [R('tronco', 0.45, 0.85, 'post')], frontal: [R('tronco', 0.5, 0.82, 'externo')], costas: [R('tronco', 0.3, 0.88, 'externo')] },
+  trapezio: { nome: 'Trapézio', lateral: [R('tronco', 0.86, 1.02, 'post')], frontal: [R('tronco', 0.94, 1.03, 'centro')], costas: [R('tronco', 0.72, 1.03, 'centro')] },
+  ombros: { nome: 'Ombros', lateral: [R('braco', -0.05, 0.32, 'centro')], frontal: [R('braco', -0.05, 0.32, 'centro')], costas: [R('braco', -0.05, 0.32, 'centro')] },
+  biceps: { nome: 'Bíceps', lateral: [R('braco', 0.25, 0.88, 'ant')], frontal: [R('braco', 0.3, 0.88, 'centro')], costas: [] },
+  triceps: { nome: 'Tríceps', lateral: [R('braco', 0.25, 0.88, 'post')], frontal: [], costas: [R('braco', 0.3, 0.88, 'centro')] },
+  antebraco: { nome: 'Antebraço', lateral: [R('antebraco', 0.08, 0.7, 'centro')], frontal: [R('antebraco', 0.08, 0.7, 'centro')], costas: [R('antebraco', 0.08, 0.7, 'centro')] },
   // Só nos vídeos 3D: o boneco desenhado não tem estas regiões.
-  adutores: { nome: 'Adutores', lateral: [], frontal: [R('coxa', 0.05, 0.6, 'centro')] },
-  abdutores: { nome: 'Abdutores', lateral: [R('coxa', -0.05, 0.3, 'centro')], frontal: [R('coxa', -0.05, 0.3, 'externo')] },
-  pescoco: { nome: 'Pescoço', lateral: [], frontal: [] },
+  adutores: { nome: 'Adutores', lateral: [], frontal: [R('coxa', 0.05, 0.6, 'centro')], costas: [] },
+  abdutores: { nome: 'Abdutores', lateral: [R('coxa', -0.05, 0.3, 'centro')], frontal: [R('coxa', -0.05, 0.3, 'externo')], costas: [R('coxa', -0.05, 0.3, 'externo')] },
+  pescoco: { nome: 'Pescoço', lateral: [], frontal: [], costas: [] },
 }
 
 /** Ponto e normal do tronco na posição s. A normal aponta para a frente (lateral) ou para a esquerda da pessoa (frontal). */
@@ -213,6 +215,13 @@ function destaqueTronco(q: Quadro, vista: Vista, r: Regiao): string[] {
   }
 }
 
+/** Linha da coluna, no meio das costas: mostra que o boneco está de costas. */
+function colunaVertebral(q: Quadro): string {
+  const a = eixoTronco(q, 0.14).p
+  const b = eixoTronco(q, 0.9).p
+  return capsula(a, b, 1.1, 1.1)
+}
+
 /** Glúteo na vista lateral: uma forma só, entre o fim do tronco e o alto da coxa, na parte de trás. */
 function destaqueGluteo(q: Quadro): string {
   const { p, n } = eixoTronco(q, 0.04)
@@ -283,7 +292,8 @@ interface Opcoes {
 
 export function montarCena(ex: Exercicio, q: Quadro, opcoes: Opcoes): Cena {
   // Sentado de frente desenha como frontal: só a coxa é mais curta (vem do esqueleto).
-  const vista: Vista = ex.vista === 'lateral' ? 'lateral' : 'frontal'
+  // De costas, o corpo é desenhado igual ao de frente; mudam os músculos e a linha da coluna.
+  const vista: VistaDesenho = ex.vista === 'lateral' ? 'lateral' : ex.vista.startsWith('costas') ? 'costas' : 'frontal'
   const p = q.posicoes
   const camadas: Camada[] = []
   const centroX = p.quadril[0]
@@ -375,7 +385,10 @@ export function montarCena(ex: Exercicio, q: Quadro, opcoes: Opcoes): Cena {
         { d: capsula(p.pescoco, p.cabeca, RAIOS.pescoco, RAIOS.pescoco), cor: CORES.corpo },
         { d: circulo(p.cabeca, RAIOS.cabeca), cor: CORES.corpo },
       ],
-      sombras: [{ d: sombraTronco(q, vista), cor: SOMBRA, opacidade: OPACIDADE_SOMBRA }],
+      sombras: [
+        { d: sombraTronco(q, vista), cor: SOMBRA, opacidade: OPACIDADE_SOMBRA },
+        ...(vista === 'costas' ? [{ d: colunaVertebral(q), cor: SOMBRA, opacidade: 0.35 }] : []),
+      ],
       destaques,
     }
   }
@@ -500,12 +513,15 @@ export function montarCena(ex: Exercicio, q: Quadro, opcoes: Opcoes): Cena {
       ...(atras ? [] : [braco('D', CORES.corpo)]),
     )
   } else {
+    // De costas com as mãos à frente do corpo, os braços ficam atrás do tronco.
+    const atras = vista === 'costas' && !!ex.animacao.bracoAtras
+    const bracos = [braco('E', CORES.corpo), braco('D', CORES.corpo)]
     camadas.push(
       ...camadaSe(parados),
       ...camadaSe(presos),
+      ...(atras ? bracos : []),
       juntar(perna('E', CORES.corpo), perna('D', CORES.corpo), tronco()),
-      braco('E', CORES.corpo),
-      braco('D', CORES.corpo),
+      ...(atras ? [] : bracos),
     )
   }
   return { camadas }

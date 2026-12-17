@@ -4,7 +4,7 @@
   "modalidade": "musculacao",
   "grupo": "puxar",
   "nivel": "intermediario",
-  "vista": "lateral",
+  "vista": "costas-sentado",
   "equipamento": [
     "polia"
   ],
@@ -38,67 +38,210 @@
     "fixos": [],
     "equipamentos": [
       {
-        "tipo": "polia",
+        "tipo": "maquina",
         "presoEm": "chao",
-        "pos": [
-          146,
-          40
-        ],
-        "assento": [
-          128,
-          243
-        ],
-        "apoioJoelhos": [
-          172,
-          212
+        "pecas": [
+          {
+            "de": [
+              150,
+              24
+            ],
+            "ate": [
+              150,
+              282.5
+            ],
+            "r": 4,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              118,
+              24
+            ],
+            "ate": [
+              182,
+              24
+            ],
+            "r": 3.5,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              150,
+              30
+            ],
+            "r": 6,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              150,
+              30
+            ],
+            "ate": {
+              "junta": "maoD",
+              "desloc": [
+                32.0,
+                0
+              ]
+            },
+            "r": 0.9,
+            "cor": "cabo"
+          },
+          {
+            "de": {
+              "junta": "maoD",
+              "desloc": [
+                -12,
+                0
+              ]
+            },
+            "ate": {
+              "junta": "maoE",
+              "desloc": [
+                12,
+                0
+              ]
+            },
+            "r": 2.5,
+            "cor": "claro"
+          },
+          {
+            "de": {
+              "junta": "maoD",
+              "desloc": [
+                -12,
+                0
+              ]
+            },
+            "ate": {
+              "junta": "maoD",
+              "desloc": [
+                -20,
+                7
+              ]
+            },
+            "r": 2.5,
+            "cor": "claro"
+          },
+          {
+            "de": {
+              "junta": "maoE",
+              "desloc": [
+                12,
+                0
+              ]
+            },
+            "ate": {
+              "junta": "maoE",
+              "desloc": [
+                20,
+                7
+              ]
+            },
+            "r": 2.5,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              150,
+              217
+            ],
+            "ate": [
+              150,
+              282.5
+            ],
+            "r": 3.5,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              124,
+              282.5
+            ],
+            "ate": [
+              176,
+              282.5
+            ],
+            "r": 2.5,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              108,
+              198
+            ],
+            "ate": [
+              192,
+              198
+            ],
+            "r": 5,
+            "cor": "claro"
+          }
+        ]
+      },
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "naFrente": true,
+        "pecas": [
+          {
+            "de": [
+              126,
+              215
+            ],
+            "ate": [
+              174,
+              215
+            ],
+            "r": 7,
+            "cor": "claro"
+          }
         ]
       }
     ],
     "poses": [
       {
         "raiz": [
-          130,
-          229
+          150,
+          200
         ],
         "angulos": {
-          "tronco": -98,
-          "torax": -98,
-          "cabeca": -92,
-          "coxa": 0,
-          "canela": 90,
-          "pe": 17.79,
-          "mao": -90
+          "tronco": -90,
+          "torax": -90,
+          "cabeca": -90,
+          "mao": -90,
+          "coxaD": 118,
+          "coxaE": 62,
+          "canelaD": 96,
+          "canelaE": 84,
+          "peD": 108,
+          "peE": 72
         },
         "alvos": {
-          "punhoE": [
-            144,
-            124
-          ],
           "punhoD": [
-            144,
-            124
+            118,
+            100
+          ],
+          "punhoE": [
+            182,
+            100
           ]
         }
       },
       {
         "raiz": [
-          130,
-          229
+          150,
+          200
         ],
-        "angulos": {
-          "tronco": -104,
-          "torax": -104,
-          "cabeca": -96,
-          "mao": -95
-        },
         "alvos": {
-          "punhoE": [
-            146,
-            170
-          ],
           "punhoD": [
-            146,
-            170
+            118,
+            130
+          ],
+          "punhoE": [
+            182,
+            130
           ]
         }
       }

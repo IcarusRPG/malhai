@@ -1,8 +1,14 @@
 // Tipos do motor do boneco e do formato de dados dos exercícios.
 
 export type Vec = [number, number]
-/** "frontal-sentado": de frente, sentado, com a coxa vindo na direção de quem olha (desenhada mais curta). */
-export type Vista = 'lateral' | 'frontal' | 'frontal-sentado'
+/**
+ * "frontal-sentado": de frente, sentado, com a coxa vindo na direção de quem olha (desenhada mais curta).
+ * "costas": visto por trás, com os músculos das costas. O desenho é o mesmo da frontal (o boneco é
+ * simétrico), só muda o que aparece destacado. Por isso o lado D continua à esquerda da tela.
+ * "costas-sentado": por trás e sentado, com a coxa indo para longe de quem olha (curta).
+ * "costas-ajoelhado": por trás e de joelhos, com a canela vindo na direção de quem olha (curta).
+ */
+export type Vista = 'lateral' | 'frontal' | 'frontal-sentado' | 'costas' | 'costas-sentado' | 'costas-ajoelhado'
 export type Lado = 'E' | 'D'
 
 /** Articulações do esqueleto. E = lado esquerdo da pessoa, D = lado direito. */
@@ -117,7 +123,10 @@ export interface Animacao {
   equipamentos?: Equipamento[]
   /** Altura (y) da superfície onde os pés pisam, se não for o chão (ex.: a lona da esteira). */
   superficie?: number
-  /** Vista lateral: desenha o braço da frente atrás do tronco (mãos afastadas na barra, como no agachamento). */
+  /**
+   * Vista lateral: desenha o braço da frente atrás do tronco (mãos afastadas na barra, como no agachamento).
+   * Vista de costas: desenha os dois braços atrás do tronco (mãos à frente do corpo, como na pegada fechada).
+   */
   bracoAtras?: boolean
   dobra?: Partial<Record<'cotoveloE' | 'cotoveloD' | 'joelhoE' | 'joelhoD', RegraDobra>>
 }
