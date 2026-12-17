@@ -1,0 +1,104 @@
+{
+  "id": "levantamento-terra-com-barra",
+  "nome": "Levantamento terra com barra",
+  "modalidade": "musculacao",
+  "grupo": "inferior",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "barra"
+  ],
+  "musculosPrincipais": [
+    "gluteos",
+    "posterior-coxa",
+    "lombar"
+  ],
+  "musculosSecundarios": [
+    "quadriceps",
+    "trapezio",
+    "core",
+    "antebraco"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Fique com o meio dos pés embaixo da barra, na largura do quadril.",
+    "Dobre os joelhos e segure a barra por fora das pernas, com os braços esticados.",
+    "Deixe as costas retas, o peito aberto e os ombros em cima da barra.",
+    "Firme o abdômen e puxe o ar.",
+    "Empurre o chão com os pés e suba, com a barra sempre encostada nas pernas.",
+    "No alto, fique em pé com o quadril estendido, sem jogar o tronco para trás.",
+    "Desça levando o quadril para trás e depois dobrando os joelhos, até a barra tocar o chão."
+  ],
+  "errosComuns": [
+    "Arredondar as costas para pegar a barra.",
+    "Afastar a barra do corpo.",
+    "Subir o quadril antes dos ombros.",
+    "Jogar o tronco para trás no alto."
+  ],
+  "dica": "Aprenda o movimento com pouco peso, ou só com a barra, antes de aumentar.",
+  "alternativas": [
+    "levantamento-terra-romeno-com-barra",
+    "terra-romeno-halteres"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        146,
+        275
+      ],
+      "pe-direito": [
+        146,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "barra",
+        "presoEm": "maos",
+        "raio": 20
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          110,
+          218
+        ],
+        "angulos": {
+          "tronco": -32,
+          "torax": -32,
+          "cabeca": -18,
+          "braco": 89,
+          "antebraco": 89,
+          "mao": 90
+        }
+      },
+      {
+        "raiz": [
+          146,
+          184
+        ],
+        "angulos": {
+          "tronco": -88,
+          "torax": -88,
+          "cabeca": -88,
+          "braco": 93,
+          "antebraco": 93,
+          "mao": 92
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.4,
+      "descida": 2.0,
+      "pausa": 0.4,
+      "subida": 2.4
+    }
+  }
+}

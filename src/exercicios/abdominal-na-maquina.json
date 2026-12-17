@@ -1,0 +1,204 @@
+{
+  "id": "abdominal-na-maquina",
+  "nome": "Abdominal na máquina",
+  "modalidade": "musculacao",
+  "grupo": "core",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "maquina"
+  ],
+  "musculosPrincipais": [
+    "core"
+  ],
+  "musculosSecundarios": [],
+  "medida": "repeticoes",
+  "passos": [
+    "Ajuste o banco e escolha uma carga leve para começar.",
+    "Sente com as costas no encosto e prenda os pés embaixo dos rolos.",
+    "Segure os pegadores perto dos ombros.",
+    "Solte o ar e enrole o tronco à frente, levando as costelas em direção ao quadril.",
+    "Pare um instante embaixo.",
+    "Puxe o ar e volte devagar, sem deixar a carga bater."
+  ],
+  "errosComuns": [
+    "Puxar com os braços em vez de usar o abdômen.",
+    "Usar carga demais e dar trancos.",
+    "Voltar de uma vez."
+  ],
+  "dica": "O movimento é de enrolar a coluna, não de dobrar o quadril.",
+  "alternativas": [
+    "abdominal-curto",
+    "abdominal-invertido"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        158,
+        275
+      ],
+      "pe-direito": [
+        158,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              90,
+              241
+            ],
+            "ate": [
+              130,
+              241
+            ],
+            "r": 4.5,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              92,
+              228
+            ],
+            "ate": [
+              86,
+              176
+            ],
+            "r": 5,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              110,
+              245
+            ],
+            "ate": [
+              110,
+              282.5
+            ],
+            "r": 3,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              76,
+              282.5
+            ],
+            "ate": [
+              190,
+              282.5
+            ],
+            "r": 2.5,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              76,
+              282.5
+            ],
+            "ate": [
+              76,
+              120
+            ],
+            "r": 3.5,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              76,
+              120
+            ],
+            "ate": {
+              "junta": "maoD"
+            },
+            "r": 2.5,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              176,
+              262
+            ],
+            "ate": [
+              176,
+              282.5
+            ],
+            "r": 3,
+            "cor": "escuro"
+          }
+        ]
+      },
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "naFrente": true,
+        "pecas": [
+          {
+            "de": {
+              "junta": "maoD"
+            },
+            "r": 4,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              170,
+              262
+            ],
+            "r": 5.5,
+            "cor": "claro"
+          }
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          110,
+          229
+        ],
+        "angulos": {
+          "tronco": -96,
+          "torax": -96,
+          "cabeca": -90,
+          "coxa": 0,
+          "canela": 90,
+          "pe": 17.79,
+          "braco": 82,
+          "antebraco": -64,
+          "mao": -64
+        }
+      },
+      {
+        "raiz": [
+          110,
+          229
+        ],
+        "angulos": {
+          "tronco": -80,
+          "torax": -46,
+          "cabeca": -36,
+          "braco": 112,
+          "antebraco": -34,
+          "mao": -34
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.4,
+      "subida": 1.6
+    }
+  }
+}

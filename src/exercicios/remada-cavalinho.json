@@ -1,0 +1,178 @@
+{
+  "id": "remada-cavalinho",
+  "nome": "Remada cavalinho",
+  "modalidade": "musculacao",
+  "grupo": "puxar",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "barra"
+  ],
+  "musculosPrincipais": [
+    "dorsais"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "trapezio",
+    "lombar"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Encaixe uma ponta da barra num canto ou suporte e coloque anilhas na outra ponta.",
+    "Fique com a barra entre os pés e segure o pegador perto das anilhas.",
+    "Dobre um pouco os joelhos e incline o tronco à frente, com as costas retas.",
+    "Firme o abdômen e deixe os braços esticados.",
+    "Solte o ar e puxe a barra em direção à barriga, levando os cotovelos para trás.",
+    "Aproxime as escápulas no alto.",
+    "Puxe o ar e desça devagar até esticar os braços."
+  ],
+  "errosComuns": [
+    "Arredondar as costas.",
+    "Levantar o tronco para puxar.",
+    "Soltar a barra de uma vez na descida."
+  ],
+  "dica": "Use anilhas menores. Assim a barra sobe mais antes de bater no peito.",
+  "alternativas": [
+    "remada-curvada",
+    "remada-curvada-com-halteres"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        158,
+        275
+      ],
+      "pe-direito": [
+        158,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              44,
+              280
+            ],
+            "ate": {
+              "junta": "maoD",
+              "desloc": [
+                6,
+                5
+              ]
+            },
+            "r": 2.5,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              44,
+              280
+            ],
+            "r": 4,
+            "cor": "escuro"
+          }
+        ]
+      },
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "naFrente": true,
+        "pecas": [
+          {
+            "de": {
+              "junta": "maoD",
+              "desloc": [
+                8,
+                6
+              ]
+            },
+            "r": 12,
+            "cor": "claro"
+          },
+          {
+            "de": {
+              "junta": "maoD",
+              "desloc": [
+                8,
+                6
+              ]
+            },
+            "r": 7,
+            "cor": "escuro"
+          },
+          {
+            "de": {
+              "junta": "maoD",
+              "desloc": [
+                8,
+                6
+              ]
+            },
+            "r": 2.5,
+            "cor": "vazio"
+          }
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          124,
+          192
+        ],
+        "angulos": {
+          "tronco": -30,
+          "torax": -30,
+          "cabeca": -24,
+          "mao": 90
+        },
+        "alvos": {
+          "punhoE": [
+            169.6,
+            225.5
+          ],
+          "punhoD": [
+            169.6,
+            225.5
+          ]
+        }
+      },
+      {
+        "raiz": [
+          124,
+          192
+        ],
+        "angulos": {
+          "mao": 100
+        },
+        "alvos": {
+          "punhoE": [
+            153.4,
+            191
+          ],
+          "punhoD": [
+            153.4,
+            191
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.0,
+      "pausa": 0.4,
+      "subida": 1.6
+    },
+    "bracoAtras": true
+  }
+}

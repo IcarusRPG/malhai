@@ -1,0 +1,237 @@
+{
+  "id": "desenvolvimento-na-maquina",
+  "nome": "Desenvolvimento na máquina",
+  "modalidade": "musculacao",
+  "grupo": "empurrar",
+  "nivel": "iniciante",
+  "vista": "frontal-sentado",
+  "equipamento": [
+    "maquina"
+  ],
+  "musculosPrincipais": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "triceps",
+    "trapezio"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Ajuste o banco para os pegadores ficarem na altura dos ombros.",
+    "Sente com as costas apoiadas e os pés firmes no chão.",
+    "Segure os pegadores com os cotovelos abaixo das mãos.",
+    "Firme o abdômen e mantenha a cabeça no encosto.",
+    "Solte o ar e empurre os pegadores para cima até quase esticar os braços.",
+    "Puxe o ar e desça devagar até as mãos voltarem à altura dos ombros."
+  ],
+  "errosComuns": [
+    "Arquear a lombar para empurrar.",
+    "Travar os cotovelos com força no alto.",
+    "Descer rápido, deixando o peso bater."
+  ],
+  "dica": "Se a lombar sair do encosto, a carga está pesada demais.",
+  "alternativas": [
+    "desenvolvimento-halteres",
+    "elevacao-lateral-com-halteres"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [],
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              150,
+              112
+            ],
+            "ate": [
+              150,
+              176
+            ],
+            "r": 21,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              108,
+              196
+            ],
+            "ate": [
+              192,
+              196
+            ],
+            "r": 6,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              150,
+              201
+            ],
+            "ate": [
+              150,
+              282.5
+            ],
+            "r": 3.5,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              112,
+              282.5
+            ],
+            "ate": [
+              188,
+              282.5
+            ],
+            "r": 2.5,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              96,
+              282.5
+            ],
+            "ate": [
+              96,
+              60
+            ],
+            "r": 3,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              204,
+              282.5
+            ],
+            "ate": [
+              204,
+              60
+            ],
+            "r": 3,
+            "cor": "escuro"
+          },
+          {
+            "de": {
+              "junta": "maoD",
+              "desloc": [
+                -2,
+                0
+              ]
+            },
+            "ate": [
+              96,
+              120
+            ],
+            "r": 2.5,
+            "cor": "escuro"
+          },
+          {
+            "de": {
+              "junta": "maoE",
+              "desloc": [
+                2,
+                0
+              ]
+            },
+            "ate": [
+              204,
+              120
+            ],
+            "r": 2.5,
+            "cor": "escuro"
+          }
+        ]
+      },
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "naFrente": true,
+        "pecas": [
+          {
+            "de": {
+              "junta": "maoD",
+              "desloc": [
+                0,
+                -7
+              ]
+            },
+            "ate": {
+              "junta": "maoD",
+              "desloc": [
+                0,
+                7
+              ]
+            },
+            "r": 3.5,
+            "cor": "claro"
+          },
+          {
+            "de": {
+              "junta": "maoE",
+              "desloc": [
+                0,
+                -7
+              ]
+            },
+            "ate": {
+              "junta": "maoE",
+              "desloc": [
+                0,
+                7
+              ]
+            },
+            "r": 3.5,
+            "cor": "claro"
+          }
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          150,
+          182
+        ],
+        "angulos": {
+          "coxaD": 100,
+          "coxaE": 80,
+          "canelaD": 92,
+          "canelaE": 88,
+          "peD": 150,
+          "peE": 30,
+          "bracoD": 170,
+          "antebracoD": 270,
+          "maoD": 270,
+          "bracoE": 10,
+          "antebracoE": -90,
+          "maoE": -90
+        }
+      },
+      {
+        "raiz": [
+          150,
+          182
+        ],
+        "angulos": {
+          "bracoD": 252,
+          "antebracoD": 266,
+          "maoD": 268,
+          "bracoE": -72,
+          "antebracoE": -86,
+          "maoE": -88
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.4,
+      "pausa": 0.3,
+      "subida": 1.4
+    }
+  }
+}

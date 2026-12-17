@@ -1,0 +1,187 @@
+{
+  "id": "agachamento-hack-na-maquina",
+  "nome": "Agachamento hack na máquina",
+  "modalidade": "musculacao",
+  "grupo": "inferior",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "maquina"
+  ],
+  "musculosPrincipais": [
+    "quadriceps",
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posterior-coxa"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Ajuste os apoios para ficarem bem encaixados em cima dos ombros.",
+    "Apoie as costas e a cabeça no encosto.",
+    "Coloque os pés na plataforma, na largura dos ombros e um pouco à frente.",
+    "Segure os pegadores, solte as travas e firme o abdômen.",
+    "Puxe o ar e desça dobrando os joelhos, até as coxas ficarem perto da linha dos joelhos.",
+    "Solte o ar e suba empurrando a plataforma com os pés inteiros.",
+    "No fim da série, prenda as travas antes de sair."
+  ],
+  "errosComuns": [
+    "Tirar os calcanhares da plataforma.",
+    "Descolar a lombar do encosto lá embaixo.",
+    "Travar os joelhos com força no alto."
+  ],
+  "dica": "Pés mais altos na plataforma trabalham mais os glúteos. Mais baixos, mais a frente da coxa.",
+  "alternativas": [
+    "leg-press-45",
+    "agachamento-no-smith"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        158,
+        266
+      ],
+      "pe-direito": [
+        158,
+        266
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              80,
+              128
+            ],
+            "ate": [
+              142,
+              282.5
+            ],
+            "r": 3.5,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              150,
+              279
+            ],
+            "ate": [
+              186,
+              268
+            ],
+            "r": 4.5,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              168,
+              278
+            ],
+            "ate": [
+              168,
+              282.5
+            ],
+            "r": 3,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              70,
+              282.5
+            ],
+            "ate": [
+              196,
+              282.5
+            ],
+            "r": 2.5,
+            "cor": "escuro"
+          },
+          {
+            "de": {
+              "junta": "quadril",
+              "desloc": [
+                -6,
+                15
+              ],
+              "eixo": "pescoco"
+            },
+            "ate": {
+              "junta": "quadril",
+              "desloc": [
+                70,
+                15
+              ],
+              "eixo": "pescoco"
+            },
+            "r": 5,
+            "cor": "claro"
+          }
+        ]
+      },
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "naFrente": true,
+        "pecas": [
+          {
+            "de": {
+              "junta": "ombroD",
+              "desloc": [
+                -4,
+                -7
+              ]
+            },
+            "ate": {
+              "junta": "ombroD",
+              "desloc": [
+                8,
+                -5
+              ]
+            },
+            "r": 4.5,
+            "cor": "claro"
+          }
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          120,
+          186
+        ],
+        "angulos": {
+          "tronco": -112,
+          "torax": -112,
+          "cabeca": -102,
+          "pe": -18,
+          "braco": 92,
+          "antebraco": 90,
+          "mao": 90
+        }
+      },
+      {
+        "raiz": [
+          135.0,
+          223.1
+        ],
+        "angulos": {}
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 2.0,
+      "pausa": 0.3,
+      "subida": 1.4
+    }
+  }
+}

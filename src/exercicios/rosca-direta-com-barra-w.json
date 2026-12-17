@@ -1,0 +1,93 @@
+{
+  "id": "rosca-direta-com-barra-w",
+  "nome": "Rosca direta com barra W",
+  "modalidade": "musculacao",
+  "grupo": "bracos",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "barra-w"
+  ],
+  "musculosPrincipais": [
+    "biceps"
+  ],
+  "musculosSecundarios": [
+    "antebraco"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Segure a barra W nas partes inclinadas, com as palmas para cima.",
+    "Fique em pé com os pés na largura do quadril e os braços esticados.",
+    "Deixe os cotovelos colados ao lado do corpo.",
+    "Firme o abdômen para não balançar.",
+    "Solte o ar e dobre os cotovelos, trazendo a barra até perto do peito.",
+    "Puxe o ar e desça devagar até quase esticar os braços."
+  ],
+  "errosComuns": [
+    "Jogar o tronco para trás para subir a barra.",
+    "Levar os cotovelos à frente.",
+    "Descer de uma vez, sem controle."
+  ],
+  "dica": "A barra W deixa os punhos numa posição mais confortável que a barra reta.",
+  "alternativas": [
+    "rosca-direta",
+    "rosca-direta-com-halteres"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        145,
+        275
+      ],
+      "pe-direito": [
+        145,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "barra",
+        "presoEm": "maos",
+        "raio": 12
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          146,
+          183.6
+        ],
+        "angulos": {
+          "tronco": -90,
+          "torax": -90,
+          "cabeca": -90,
+          "braco": 92,
+          "antebraco": 82,
+          "mao": 82
+        }
+      },
+      {
+        "raiz": [
+          146,
+          183.6
+        ],
+        "angulos": {
+          "antebraco": -60,
+          "mao": -60
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.3,
+      "subida": 1.8
+    }
+  }
+}

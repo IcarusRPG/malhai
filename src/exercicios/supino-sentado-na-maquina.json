@@ -1,0 +1,212 @@
+{
+  "id": "supino-sentado-na-maquina",
+  "nome": "Supino sentado na máquina",
+  "modalidade": "musculacao",
+  "grupo": "empurrar",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "maquina"
+  ],
+  "musculosPrincipais": [
+    "peitoral"
+  ],
+  "musculosSecundarios": [
+    "triceps",
+    "ombros"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Ajuste o banco para os pegadores ficarem na altura do meio do peito.",
+    "Sente com as costas apoiadas e os pés firmes no chão.",
+    "Segure os pegadores com os cotovelos um pouco abaixo dos ombros.",
+    "Firme o abdômen e mantenha as costas no encosto.",
+    "Solte o ar e empurre os pegadores à frente até quase esticar os braços.",
+    "Puxe o ar e volte devagar até as mãos ficarem perto do peito."
+  ],
+  "errosComuns": [
+    "Tirar as costas do encosto para empurrar.",
+    "Subir os ombros em direção às orelhas.",
+    "Travar os cotovelos com força no fim."
+  ],
+  "dica": "Comece com pouca carga. A máquina guia o caminho, então dá para focar no peito.",
+  "alternativas": [
+    "supino-reto-com-halteres",
+    "flexao-inclinada"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        158,
+        275
+      ],
+      "pe-direito": [
+        158,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              90,
+              241
+            ],
+            "ate": [
+              132,
+              241
+            ],
+            "r": 4.5,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              93,
+              232
+            ],
+            "ate": [
+              85,
+              150
+            ],
+            "r": 5,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              112,
+              245
+            ],
+            "ate": [
+              112,
+              282.5
+            ],
+            "r": 3,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              70,
+              282.5
+            ],
+            "ate": [
+              200,
+              282.5
+            ],
+            "r": 2.5,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              72,
+              58
+            ],
+            "ate": [
+              72,
+              282.5
+            ],
+            "r": 3.5,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              72,
+              58
+            ],
+            "ate": [
+              148,
+              58
+            ],
+            "r": 3,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              148,
+              58
+            ],
+            "ate": {
+              "junta": "maoD"
+            },
+            "r": 2.5,
+            "cor": "escuro"
+          }
+        ]
+      },
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "naFrente": true,
+        "pecas": [
+          {
+            "de": {
+              "junta": "maoD"
+            },
+            "r": 4,
+            "cor": "claro"
+          }
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          110,
+          229
+        ],
+        "angulos": {
+          "tronco": -98,
+          "torax": -98,
+          "cabeca": -92,
+          "coxa": 0,
+          "canela": 90,
+          "pe": 17.79,
+          "mao": -80
+        },
+        "alvos": {
+          "punhoE": [
+            134,
+            184
+          ],
+          "punhoD": [
+            134,
+            184
+          ]
+        }
+      },
+      {
+        "raiz": [
+          110,
+          229
+        ],
+        "angulos": {
+          "mao": -84
+        },
+        "alvos": {
+          "punhoE": [
+            162,
+            182
+          ],
+          "punhoD": [
+            162,
+            182
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.6,
+      "pausa": 0.3,
+      "subida": 1.2
+    }
+  }
+}

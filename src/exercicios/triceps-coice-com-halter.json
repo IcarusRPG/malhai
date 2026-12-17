@@ -1,0 +1,109 @@
+{
+  "id": "triceps-coice-com-halter",
+  "nome": "Tríceps coice com halter",
+  "modalidade": "musculacao",
+  "grupo": "bracos",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "halteres"
+  ],
+  "musculosPrincipais": [
+    "triceps"
+  ],
+  "musculosSecundarios": [
+    "ombros"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Apoie uma mão num banco e incline o tronco à frente, com as costas retas.",
+    "Segure o halter com a outra mão.",
+    "Leve o cotovelo para trás, até a parte de cima do braço ficar ao lado do tronco.",
+    "Deixe o antebraço pendurado, apontando para o chão.",
+    "Solte o ar e estique o braço para trás, até ele ficar reto.",
+    "Puxe o ar e volte devagar. Faça todas as repetições e troque de braço."
+  ],
+  "errosComuns": [
+    "Deixar o cotovelo cair durante a série.",
+    "Balançar o braço para jogar o halter.",
+    "Arredondar as costas."
+  ],
+  "dica": "Use um halter leve. Aqui o braço trabalha numa posição difícil.",
+  "alternativas": [
+    "triceps-frances-com-halter",
+    "triceps-na-polia-com-corda"
+  ],
+  "revisado": false,
+  "unilateral": true,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        86,
+        275
+      ],
+      "pe-direito": [
+        170,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "halteres",
+        "presoEm": "maos",
+        "raio": 9,
+        "lado": "D"
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          128,
+          200
+        ],
+        "angulos": {
+          "tronco": -28,
+          "torax": -28,
+          "cabeca": -20,
+          "mao": 90,
+          "bracoD": 160,
+          "antebracoD": 92,
+          "maoD": 92
+        },
+        "alvos": {
+          "punhoE": [
+            160,
+            226
+          ]
+        }
+      },
+      {
+        "raiz": [
+          128,
+          200
+        ],
+        "angulos": {
+          "mao": 95,
+          "antebracoD": 162,
+          "maoD": 162
+        },
+        "alvos": {
+          "punhoE": [
+            160,
+            226
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.0,
+      "pausa": 0.4,
+      "subida": 1.6
+    }
+  }
+}

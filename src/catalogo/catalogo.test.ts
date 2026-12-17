@@ -7,8 +7,56 @@ import { CATALOGO_REGRAS, ESCONDIDOS, EXERCICIOS, FORA_DO_CATALOGO, instrucoesCo
 // O app ainda não mede distância: o que o catálogo mede em distância é feito por tempo.
 const MEDIDA: Record<string, string> = { repeticoes: 'repeticoes', segundos: 'segundos', distancia: 'segundos' }
 
-/** Exercícios publicados na rodada 4 (etapa 6). Os que não ficaram claros no boneco ficam de fora. */
-export const RODADA_4: string[] = []
+/**
+ * Exercícios publicados na rodada 4 (etapa 6). Os que não ficaram claros no boneco 2D ficam de fora:
+ * ostra, abdução em quatro apoios, abertura com elástico, crucifixo reto e inclinado com halteres,
+ * giro russo e abdominal oblíquo (o movimento vai na direção de quem olha ou quase não aparece).
+ */
+export const RODADA_4: string[] = [
+  'elevacao-pelvica-no-banco',
+  'gluteo-na-maquina',
+  'levantamento-terra-com-elastico',
+  'remada-curvada-com-elastico',
+  'puxada-alta-com-elastico',
+  'remada-invertida-na-barra',
+  'puxada-com-pegada-fechada',
+  'supino-sentado-na-maquina',
+  'supino-com-elastico',
+  'desenvolvimento-na-maquina',
+  'desenvolvimento-sentado-com-halteres',
+  'agachamento-goblet-com-kettlebell',
+  'afundo-para-tras',
+  'passada-caminhando',
+  'agachamento-sumo-com-halteres',
+  'agachamento-no-smith',
+  'agachamento-hack-na-maquina',
+  'levantamento-terra-com-barra',
+  'elevacao-pelvica-na-maquina',
+  'desenvolvimento-com-barra',
+  'supino-declinado-com-barra',
+  'supino-fechado-com-barra',
+  'remada-cavalinho',
+  'remada-unilateral-na-polia',
+  'pulldown-com-bracos-estendidos-na-polia',
+  'barra-fixa-supinada',
+  'rosca-scott-na-maquina',
+  'triceps-testa-com-halteres',
+  'triceps-coice-com-halter',
+  'rosca-direta-na-polia',
+  'rosca-direta-com-barra-w',
+  'elevacao-lateral-na-polia',
+  'elevacao-frontal-com-halteres',
+  'elevacao-de-pernas-deitado',
+  'prancha-invertida',
+  'abdominal-na-maquina',
+  'panturrilha-em-pe-com-halteres',
+  'escada-ergometrica',
+]
+
+/** Correções feitas no catálogo entregue: a passada caminhando é contada por repetições (passos). */
+const CORRECOES: Record<string, Partial<(typeof CATALOGO)[number]>> = {
+  'passada-caminhando': { medida: 'repeticoes' },
+}
 
 describe('catálogo oficial', () => {
   test('tem 444 itens, sem id repetido: 428 exercícios e 16 atividades', () => {
@@ -26,7 +74,8 @@ describe('catálogo oficial', () => {
   test.skipIf(!ENTREGUE)('é igual ao arquivo entregue (com as correções listadas)', () => {
     // As colunas papel e resistencia foram acrescentadas pelo Malhaí (rodada 4) e não existem no arquivo entregue.
     const semNovas = (l: typeof CATALOGO) => l.map(({ papel: _p, resistencia: _r, ...resto }) => resto)
-    expect(semNovas(lerCatalogo(ENTREGUE!))).toEqual(semNovas(CATALOGO))
+    const corrigido = lerCatalogo(ENTREGUE!).map((i) => ({ ...i, ...CORRECOES[i.id] }))
+    expect(semNovas(corrigido)).toEqual(semNovas(CATALOGO))
   })
 
   test('todo arquivo de exercício está no catálogo, e os dados batem', () => {

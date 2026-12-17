@@ -1,0 +1,101 @@
+{
+  "id": "triceps-testa-com-halteres",
+  "nome": "Tríceps testa com halteres",
+  "modalidade": "musculacao",
+  "grupo": "bracos",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "halteres",
+    "banco"
+  ],
+  "musculosPrincipais": [
+    "triceps"
+  ],
+  "musculosSecundarios": [],
+  "medida": "repeticoes",
+  "passos": [
+    "Deite no banco com os pés firmes no chão.",
+    "Segure um halter em cada mão, com as palmas viradas uma para a outra.",
+    "Estique os braços acima do peito.",
+    "Puxe o ar e dobre os cotovelos, descendo os halteres ao lado da cabeça.",
+    "Mantenha os cotovelos apontando para cima, sem abrir.",
+    "Solte o ar e estique os braços de volta."
+  ],
+  "errosComuns": [
+    "Abrir os cotovelos para os lados.",
+    "Mexer os ombros junto, virando um supino.",
+    "Descer rápido demais perto da cabeça."
+  ],
+  "dica": "Só o antebraço se mexe. A parte de cima do braço fica parada.",
+  "alternativas": [
+    "triceps-testa-com-barra",
+    "triceps-frances-com-halter"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        238,
+        275
+      ],
+      "pe-direito": [
+        238,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "banco",
+        "presoEm": "chao",
+        "pos": [
+          150,
+          240
+        ]
+      },
+      {
+        "tipo": "halteres",
+        "presoEm": "maos",
+        "raio": 9
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          185,
+          226.5
+        ],
+        "angulos": {
+          "tronco": 180,
+          "torax": 180,
+          "cabeca": 180,
+          "braco": -98,
+          "antebraco": -98,
+          "mao": -98
+        }
+      },
+      {
+        "raiz": [
+          185,
+          226.5
+        ],
+        "angulos": {
+          "antebraco": -232,
+          "mao": -232
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.8,
+      "pausa": 0.3,
+      "subida": 1.2
+    },
+    "bracoAtras": true
+  }
+}

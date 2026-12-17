@@ -1,0 +1,205 @@
+{
+  "id": "gluteo-na-maquina",
+  "nome": "Glúteo na máquina",
+  "modalidade": "musculacao",
+  "grupo": "inferior",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "maquina"
+  ],
+  "musculosPrincipais": [
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posterior-coxa"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Ajuste a máquina e escolha uma carga leve para começar.",
+    "Apoie as mãos e um joelho nos apoios da máquina.",
+    "Encaixe a sola do outro pé na plataforma.",
+    "Firme o abdômen e deixe as costas retas.",
+    "Solte o ar e empurre a plataforma para trás e para cima com o calcanhar.",
+    "Pare quando a coxa ficar alinhada com o tronco. Aperte o glúteo.",
+    "Puxe o ar e volte devagar. Faça todas as repetições e troque de perna."
+  ],
+  "errosComuns": [
+    "Arquear a lombar para subir mais a perna.",
+    "Usar impulso e deixar a plataforma cair na volta.",
+    "Girar o quadril para o lado da perna que trabalha."
+  ],
+  "dica": "Subir menos com o quadril parado vale mais do que subir alto arqueando as costas.",
+  "alternativas": [
+    "gluteo-em-quatro-apoios",
+    "elevacao-quadril"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "mao-esquerda",
+      "mao-direita"
+    ],
+    "apoios": {
+      "mao-esquerda": [
+        158,
+        264
+      ],
+      "mao-direita": [
+        158,
+        264
+      ]
+    },
+    "poses": [
+      {
+        "raiz": [
+          108,
+          216
+        ],
+        "angulos": {
+          "tronco": -14,
+          "torax": -14,
+          "cabeca": -8,
+          "coxa": 90,
+          "canela": 180,
+          "pe": 180,
+          "braco": 92,
+          "antebraco": 88,
+          "mao": 0
+        }
+      },
+      {
+        "raiz": [
+          108,
+          215
+        ],
+        "angulos": {
+          "coxaD": 188,
+          "canelaD": 265,
+          "peD": 350
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.4,
+      "subida": 1.4
+    },
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              140,
+              274
+            ],
+            "ate": [
+              178,
+              274
+            ],
+            "r": 5,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              88,
+              274
+            ],
+            "ate": [
+              128,
+              274
+            ],
+            "r": 5,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              108,
+              279
+            ],
+            "ate": [
+              108,
+              282.5
+            ],
+            "r": 3,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              160,
+              279
+            ],
+            "ate": [
+              160,
+              282.5
+            ],
+            "r": 3,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              84,
+              282.5
+            ],
+            "ate": [
+              182,
+              282.5
+            ],
+            "r": 2.5,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              116,
+              214
+            ],
+            "ate": {
+              "junta": "tornozeloD"
+            },
+            "r": 2.5,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              116,
+              214
+            ],
+            "r": 4,
+            "cor": "escuro"
+          }
+        ]
+      },
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "naFrente": true,
+        "pecas": [
+          {
+            "de": {
+              "junta": "tornozeloD",
+              "desloc": [
+                -4,
+                -6
+              ],
+              "eixo": "pontaPeD"
+            },
+            "ate": {
+              "junta": "tornozeloD",
+              "desloc": [
+                20,
+                -6
+              ],
+              "eixo": "pontaPeD"
+            },
+            "r": 3.5,
+            "cor": "claro"
+          }
+        ]
+      }
+    ]
+  }
+}

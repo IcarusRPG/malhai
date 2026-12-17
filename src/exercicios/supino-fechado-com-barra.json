@@ -1,0 +1,105 @@
+{
+  "id": "supino-fechado-com-barra",
+  "nome": "Supino fechado com barra",
+  "modalidade": "musculacao",
+  "grupo": "empurrar",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "barra",
+    "banco"
+  ],
+  "musculosPrincipais": [
+    "triceps",
+    "peitoral"
+  ],
+  "musculosSecundarios": [
+    "ombros"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Deite no banco com os pés firmes no chão.",
+    "Segure a barra com as mãos na largura dos ombros, mais fechadas que no supino comum.",
+    "Tire a barra do suporte e deixe-a em cima do peito, com os braços esticados.",
+    "Firme o abdômen e aproxime as escápulas.",
+    "Puxe o ar e desça a barra até a parte de baixo do peito, com os cotovelos perto do corpo.",
+    "Solte o ar e empurre a barra para cima até quase esticar os braços."
+  ],
+  "errosComuns": [
+    "Fechar demais as mãos e forçar os punhos.",
+    "Abrir os cotovelos para os lados.",
+    "Bater a barra no peito."
+  ],
+  "dica": "As mãos ficam mais ou menos na linha dos ombros. Mais fechado que isso força os punhos.",
+  "alternativas": [
+    "supino-reto",
+    "triceps-testa-com-barra"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        238,
+        275
+      ],
+      "pe-direito": [
+        238,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "banco",
+        "presoEm": "chao",
+        "pos": [
+          150,
+          240
+        ]
+      },
+      {
+        "tipo": "barra",
+        "presoEm": "maos",
+        "raio": 16
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          185,
+          226.5
+        ],
+        "angulos": {
+          "tronco": 180,
+          "torax": 180,
+          "cabeca": 180,
+          "braco": -90,
+          "antebraco": -90,
+          "mao": -90
+        }
+      },
+      {
+        "raiz": [
+          185,
+          226.5
+        ],
+        "angulos": {
+          "braco": 62,
+          "antebraco": -90,
+          "mao": -90
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.8,
+      "pausa": 0.3,
+      "subida": 1.2
+    },
+    "bracoAtras": true
+  }
+}

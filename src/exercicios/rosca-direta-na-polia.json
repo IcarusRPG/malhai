@@ -1,0 +1,171 @@
+{
+  "id": "rosca-direta-na-polia",
+  "nome": "Rosca direta na polia",
+  "modalidade": "musculacao",
+  "grupo": "bracos",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "polia"
+  ],
+  "musculosPrincipais": [
+    "biceps"
+  ],
+  "musculosSecundarios": [
+    "antebraco"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Encaixe uma barra reta ou W na polia de baixo.",
+    "Fique de frente para a polia, a um passo dela, com os pés na largura do quadril.",
+    "Segure a barra com as palmas para cima e os braços esticados.",
+    "Deixe os cotovelos colados ao lado do corpo.",
+    "Solte o ar e dobre os cotovelos, trazendo a barra até perto do peito.",
+    "Puxe o ar e desça devagar até quase esticar os braços."
+  ],
+  "errosComuns": [
+    "Levar os cotovelos à frente para subir.",
+    "Balançar o tronco.",
+    "Deixar o cabo puxar a barra de volta de uma vez."
+  ],
+  "dica": "A polia puxa o tempo todo, até embaixo. Por isso a descida lenta conta muito.",
+  "alternativas": [
+    "rosca-direta",
+    "rosca-direta-com-halteres"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        145,
+        275
+      ],
+      "pe-direito": [
+        145,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              216,
+              282.5
+            ],
+            "ate": [
+              216,
+              140
+            ],
+            "r": 4,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              192,
+              282.5
+            ],
+            "ate": [
+              232,
+              282.5
+            ],
+            "r": 2.5,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              208,
+              268
+            ],
+            "ate": [
+              216,
+              268
+            ],
+            "r": 3,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              204,
+              268
+            ],
+            "ate": {
+              "junta": "maoD"
+            },
+            "r": 0.9,
+            "cor": "cabo"
+          },
+          {
+            "de": [
+              204,
+              268
+            ],
+            "r": 6,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              204,
+              268
+            ],
+            "r": 2,
+            "cor": "vazio"
+          }
+        ]
+      },
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "naFrente": true,
+        "pecas": [
+          {
+            "de": {
+              "junta": "maoD"
+            },
+            "r": 3.5,
+            "cor": "claro"
+          }
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          146,
+          183.6
+        ],
+        "angulos": {
+          "tronco": -90,
+          "torax": -90,
+          "cabeca": -90,
+          "braco": 92,
+          "antebraco": 82,
+          "mao": 82
+        }
+      },
+      {
+        "raiz": [
+          146,
+          183.6
+        ],
+        "angulos": {
+          "antebraco": -60,
+          "mao": -60
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.3,
+      "subida": 1.8
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "id": "agachamento-sumo-com-halteres",
+  "nome": "Agachamento sumô com halteres",
+  "modalidade": "musculacao",
+  "grupo": "inferior",
+  "nivel": "intermediario",
+  "vista": "frontal",
+  "equipamento": [
+    "halteres"
+  ],
+  "musculosPrincipais": [
+    "quadriceps",
+    "gluteos",
+    "adutores"
+  ],
+  "musculosSecundarios": [
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Fique em pé com os pés bem mais abertos que os ombros e as pontas viradas para fora.",
+    "Segure um halter com as duas mãos, pendurado entre as pernas.",
+    "Firme o abdômen e deixe o peito aberto.",
+    "Puxe o ar e desça dobrando os joelhos, abrindo-os na direção das pontas dos pés.",
+    "Desça até as coxas ficarem perto da linha dos joelhos.",
+    "Solte o ar e suba empurrando o chão com os pés inteiros."
+  ],
+  "errosComuns": [
+    "Deixar os joelhos caírem para dentro.",
+    "Inclinar o tronco à frente.",
+    "Tirar os calcanhares do chão."
+  ],
+  "dica": "Os joelhos apontam para o mesmo lado das pontas dos pés, do começo ao fim.",
+  "alternativas": [
+    "agachamento-goblet-com-halter",
+    "agachamento-livre"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        190,
+        270
+      ],
+      "pe-direito": [
+        110,
+        270
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "naFrente": true,
+        "pecas": [
+          {
+            "de": {
+              "junta": "maoD",
+              "desloc": [
+                5,
+                2
+              ]
+            },
+            "ate": {
+              "junta": "maoD",
+              "desloc": [
+                5,
+                26
+              ]
+            },
+            "r": 2.5,
+            "cor": "claro"
+          },
+          {
+            "de": {
+              "junta": "maoD",
+              "desloc": [
+                -5,
+                1
+              ]
+            },
+            "ate": {
+              "junta": "maoD",
+              "desloc": [
+                15,
+                1
+              ]
+            },
+            "r": 4.5,
+            "cor": "claro"
+          },
+          {
+            "de": {
+              "junta": "maoD",
+              "desloc": [
+                -5,
+                27
+              ]
+            },
+            "ate": {
+              "junta": "maoD",
+              "desloc": [
+                15,
+                27
+              ]
+            },
+            "r": 4.5,
+            "cor": "claro"
+          }
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          150,
+          183.5
+        ],
+        "angulos": {
+          "tronco": -90,
+          "torax": -90,
+          "cabeca": -90,
+          "peD": 128,
+          "peE": 52,
+          "maoD": 70,
+          "maoE": 110
+        },
+        "alvos": {
+          "punhoD": [
+            143,
+            186
+          ],
+          "punhoE": [
+            157,
+            186
+          ]
+        }
+      },
+      {
+        "raiz": [
+          150,
+          222
+        ],
+        "angulos": {
+          "tronco": -90
+        },
+        "alvos": {
+          "punhoD": [
+            143,
+            224
+          ],
+          "punhoE": [
+            157,
+            224
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 2.0,
+      "pausa": 0.3,
+      "subida": 1.4
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "id": "supino-declinado-com-barra",
+  "nome": "Supino declinado com barra",
+  "modalidade": "musculacao",
+  "grupo": "empurrar",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "barra",
+    "banco"
+  ],
+  "musculosPrincipais": [
+    "peitoral"
+  ],
+  "musculosSecundarios": [
+    "triceps",
+    "ombros"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Deite no banco declinado e prenda as pernas embaixo dos rolos.",
+    "Segure a barra com as mãos um pouco mais abertas que os ombros.",
+    "Peça ajuda para tirar a barra do suporte, ou use pouco peso.",
+    "Firme o abdômen e aproxime as escápulas.",
+    "Puxe o ar e desça a barra devagar até a parte de baixo do peito.",
+    "Solte o ar e empurre a barra para cima até quase esticar os braços."
+  ],
+  "errosComuns": [
+    "Deixar a barra cair rápido no peito.",
+    "Levar a barra até o pescoço.",
+    "Treinar pesado sem alguém por perto."
+  ],
+  "dica": "De cabeça para baixo o sangue sobe. Levante devagar ao terminar a série.",
+  "alternativas": [
+    "supino-reto",
+    "supino-reto-com-halteres"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [],
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              104,
+              246
+            ],
+            "ate": [
+              184,
+              225
+            ],
+            "r": 5,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              184,
+              225
+            ],
+            "ate": [
+              214,
+              196
+            ],
+            "r": 5,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              120,
+              250
+            ],
+            "ate": [
+              120,
+              282.5
+            ],
+            "r": 3,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              176,
+              232
+            ],
+            "ate": [
+              176,
+              282.5
+            ],
+            "r": 3,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              214,
+              200
+            ],
+            "ate": [
+              228,
+              282.5
+            ],
+            "r": 3,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              106,
+              282.5
+            ],
+            "ate": [
+              240,
+              282.5
+            ],
+            "r": 2.5,
+            "cor": "escuro"
+          },
+          {
+            "de": {
+              "junta": "tornozeloD",
+              "desloc": [
+                4,
+                9
+              ]
+            },
+            "r": 6,
+            "cor": "claro"
+          }
+        ]
+      },
+      {
+        "tipo": "barra",
+        "presoEm": "maos",
+        "raio": 16
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          182,
+          214
+        ],
+        "angulos": {
+          "tronco": 165,
+          "torax": 165,
+          "cabeca": 165,
+          "coxa": -38,
+          "canela": 72,
+          "pe": 0,
+          "braco": -96,
+          "antebraco": -96,
+          "mao": -96
+        }
+      },
+      {
+        "raiz": [
+          182,
+          214
+        ],
+        "angulos": {
+          "braco": 38,
+          "antebraco": -98,
+          "mao": -98
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.8,
+      "pausa": 0.3,
+      "subida": 1.2
+    },
+    "bracoAtras": true
+  }
+}

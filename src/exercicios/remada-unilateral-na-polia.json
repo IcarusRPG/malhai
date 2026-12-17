@@ -1,0 +1,114 @@
+{
+  "id": "remada-unilateral-na-polia",
+  "nome": "Remada unilateral na polia",
+  "modalidade": "musculacao",
+  "grupo": "puxar",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "polia"
+  ],
+  "musculosPrincipais": [
+    "dorsais"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "trapezio",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Ajuste a polia na altura do peito e encaixe um pegador de uma mão.",
+    "Fique de frente para a polia, com um pé à frente do outro.",
+    "Segure o pegador com o braço esticado à frente.",
+    "Firme o abdômen e deixe o tronco reto, sem girar.",
+    "Solte o ar e puxe o pegador até o lado da barriga, levando o cotovelo para trás.",
+    "Aproxime a escápula da coluna por um instante.",
+    "Puxe o ar e volte devagar. Faça todas as repetições e troque de braço."
+  ],
+  "errosComuns": [
+    "Girar o tronco para puxar mais.",
+    "Subir o ombro em direção à orelha.",
+    "Deixar o cabo puxar o braço de volta de uma vez."
+  ],
+  "dica": "Pense em levar o cotovelo até o bolso de trás da calça.",
+  "alternativas": [
+    "remada-unilateral-halter",
+    "remada-sentada-na-polia-com-triangulo"
+  ],
+  "revisado": false,
+  "unilateral": true,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        100,
+        275
+      ],
+      "pe-direito": [
+        140,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "polia",
+        "presoEm": "chao",
+        "pos": [
+          194,
+          156
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          116,
+          186
+        ],
+        "angulos": {
+          "tronco": -82,
+          "torax": -82,
+          "cabeca": -88,
+          "bracoE": 96,
+          "antebracoE": 84,
+          "maoE": 84,
+          "maoD": 0
+        },
+        "alvos": {
+          "punhoD": [
+            172,
+            158
+          ]
+        }
+      },
+      {
+        "raiz": [
+          116,
+          186
+        ],
+        "angulos": {
+          "tronco": -86,
+          "torax": -86,
+          "maoD": -10
+        },
+        "alvos": {
+          "punhoD": [
+            128,
+            166
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.4,
+      "subida": 1.6
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "panturrilha-em-pe-com-halteres",
+  "nome": "Panturrilha em pé com halteres",
+  "modalidade": "musculacao",
+  "grupo": "inferior",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "halteres"
+  ],
+  "musculosPrincipais": [
+    "panturrilha"
+  ],
+  "musculosSecundarios": [],
+  "medida": "repeticoes",
+  "passos": [
+    "Fique em pé com os pés na largura do quadril, segurando um halter em cada mão.",
+    "Deixe os braços esticados ao lado do corpo.",
+    "Firme o abdômen e olhe para a frente.",
+    "Solte o ar e suba na ponta dos pés o mais alto que puder.",
+    "Pare um instante no alto.",
+    "Puxe o ar e desça devagar até os calcanhares voltarem ao chão."
+  ],
+  "errosComuns": [
+    "Fazer rápido, quicando.",
+    "Deixar os tornozelos virarem para fora.",
+    "Dobrar os joelhos para ajudar."
+  ],
+  "dica": "Para subir mais, faça com a ponta dos pés num degrau e os calcanhares para fora.",
+  "alternativas": [
+    "panturrilha-em-pe",
+    "panturrilha-em-pe-na-maquina"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "ponta-pe-esquerdo",
+      "ponta-pe-direito"
+    ],
+    "apoios": {
+      "ponta-pe-esquerdo": [
+        163.8,
+        280.5
+      ],
+      "ponta-pe-direito": [
+        163.8,
+        280.5
+      ]
+    },
+    "poses": [
+      {
+        "raiz": [
+          146.7,
+          183.0
+        ],
+        "angulos": {
+          "tronco": -90,
+          "torax": -90,
+          "cabeca": -90,
+          "braco": 92,
+          "antebraco": 88,
+          "mao": 88,
+          "pe": 17.79
+        }
+      },
+      {
+        "raiz": [
+          154.4,
+          172.8
+        ],
+        "angulos": {
+          "pe": 58,
+          "tronco": -89
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.5,
+      "subida": 1.6
+    },
+    "equipamentos": [
+      {
+        "tipo": "halteres",
+        "presoEm": "maos",
+        "raio": 9
+      }
+    ]
+  }
+}

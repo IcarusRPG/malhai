@@ -1,0 +1,161 @@
+{
+  "id": "elevacao-pelvica-na-maquina",
+  "nome": "Elevação pélvica na máquina",
+  "modalidade": "musculacao",
+  "grupo": "inferior",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "maquina"
+  ],
+  "musculosPrincipais": [
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posterior-coxa",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Ajuste o encosto e escolha uma carga leve para começar.",
+    "Apoie a parte de baixo das escápulas no encosto.",
+    "Encaixe a almofada da máquina em cima do quadril.",
+    "Apoie os pés na plataforma, na largura do quadril, com os joelhos dobrados.",
+    "Solte o ar e suba o quadril empurrando com os calcanhares.",
+    "No alto, o tronco e as coxas formam uma linha reta. Aperte os glúteos.",
+    "Puxe o ar e desça devagar."
+  ],
+  "errosComuns": [
+    "Arquear a lombar no alto.",
+    "Empurrar com a ponta dos pés.",
+    "Deixar a carga bater ao descer."
+  ],
+  "dica": "A almofada fica no osso do quadril, não na barriga.",
+  "alternativas": [
+    "elevacao-pelvica-com-barra",
+    "elevacao-pelvica-no-banco"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "raiz": "pescoco",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        206,
+        275
+      ],
+      "pe-direito": [
+        206,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "banco",
+        "presoEm": "chao",
+        "pos": [
+          62,
+          236
+        ]
+      },
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              236,
+              200
+            ],
+            "ate": [
+              236,
+              282.5
+            ],
+            "r": 3.5,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              236,
+              222
+            ],
+            "ate": {
+              "junta": "quadril",
+              "desloc": [
+                8,
+                -14
+              ]
+            },
+            "r": 2.5,
+            "cor": "escuro"
+          }
+        ]
+      },
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "naFrente": true,
+        "pecas": [
+          {
+            "de": {
+              "junta": "quadril",
+              "desloc": [
+                -12,
+                -14
+              ]
+            },
+            "ate": {
+              "junta": "quadril",
+              "desloc": [
+                16,
+                -14
+              ]
+            },
+            "r": 5.5,
+            "cor": "claro"
+          }
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          112,
+          226
+        ],
+        "angulos": {
+          "tronco": -134,
+          "torax": -150,
+          "cabeca": 200,
+          "braco": 40,
+          "antebraco": -20,
+          "mao": -20
+        }
+      },
+      {
+        "raiz": [
+          112,
+          226
+        ],
+        "angulos": {
+          "tronco": -180,
+          "torax": -182,
+          "cabeca": 190,
+          "braco": 10,
+          "antebraco": -44,
+          "mao": -44
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.6,
+      "subida": 1.6
+    }
+  }
+}

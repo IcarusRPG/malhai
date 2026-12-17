@@ -1,0 +1,129 @@
+{
+  "id": "afundo-para-tras",
+  "nome": "Afundo para trás",
+  "modalidade": "calistenia",
+  "grupo": "inferior",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [],
+  "musculosPrincipais": [
+    "quadriceps",
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posterior-coxa",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Fique em pé com os pés na largura do quadril.",
+    "Firme o abdômen e deixe o tronco reto.",
+    "Dê um passo grande para trás com uma perna, apoiando a ponta do pé.",
+    "Desça dobrando os dois joelhos, até o joelho de trás ficar perto do chão.",
+    "O joelho da frente fica alinhado com o pé, sem passar muito dos dedos.",
+    "Solte o ar e empurre o chão com o pé da frente para voltar.",
+    "Junte os pés e troque de perna, ou faça todas de um lado."
+  ],
+  "errosComuns": [
+    "Dar um passo curto, que joga o joelho da frente muito à frente.",
+    "Inclinar o tronco à frente.",
+    "Bater o joelho de trás no chão."
+  ],
+  "dica": "Para trás é mais fácil de equilibrar do que para a frente. Bom para começar.",
+  "alternativas": [
+    "afundo",
+    "agachamento-livre"
+  ],
+  "revisado": false,
+  "unilateral": true,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        158.9,
+        275
+      ]
+    },
+    "poses": [
+      {
+        "raiz": [
+          165.6,
+          183.6
+        ],
+        "angulos": {
+          "tronco": -90,
+          "torax": -90,
+          "cabeca": -88,
+          "peE": 17.79,
+          "peD": 17.79,
+          "braco": 92,
+          "antebraco": 86,
+          "mao": 86
+        },
+        "alvos": {
+          "tornozeloD": [
+            158.9,
+            275
+          ]
+        }
+      },
+      {
+        "raiz": [
+          155,
+          190
+        ],
+        "angulos": {
+          "peD": 30,
+          "tronco": -89
+        },
+        "alvos": {
+          "tornozeloD": [
+            126,
+            258
+          ]
+        }
+      },
+      {
+        "raiz": [
+          140,
+          210
+        ],
+        "angulos": {
+          "peD": 46,
+          "tronco": -88
+        },
+        "alvos": {
+          "tornozeloD": [
+            82,
+            266
+          ]
+        }
+      },
+      {
+        "raiz": [
+          128,
+          226
+        ],
+        "angulos": {
+          "peD": 46,
+          "tronco": -88
+        },
+        "alvos": {
+          "tornozeloD": [
+            76,
+            267
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 2.0,
+      "pausa": 0.3,
+      "subida": 1.8
+    }
+  }
+}

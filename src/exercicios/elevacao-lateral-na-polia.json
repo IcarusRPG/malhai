@@ -1,0 +1,156 @@
+{
+  "id": "elevacao-lateral-na-polia",
+  "nome": "Elevação lateral na polia",
+  "modalidade": "musculacao",
+  "grupo": "empurrar",
+  "nivel": "intermediario",
+  "vista": "frontal",
+  "equipamento": [
+    "polia"
+  ],
+  "musculosPrincipais": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "trapezio"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Ajuste a polia embaixo e encaixe um pegador de uma mão.",
+    "Fique de lado para a polia e segure o pegador com a mão mais longe dela.",
+    "Deixe o braço quase esticado, com a mão na frente do quadril.",
+    "Firme o abdômen e deixe o tronco parado.",
+    "Solte o ar e suba o braço para o lado até a altura do ombro.",
+    "Puxe o ar e desça devagar. Faça todas as repetições e troque de lado."
+  ],
+  "errosComuns": [
+    "Subir acima da linha do ombro.",
+    "Inclinar o tronco para o lado para ajudar.",
+    "Subir o ombro em direção à orelha."
+  ],
+  "dica": "Pense em levar a mão para longe, não para cima.",
+  "alternativas": [
+    "elevacao-lateral-com-halteres",
+    "desenvolvimento-halteres"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              234,
+              282.5
+            ],
+            "ate": [
+              234,
+              120
+            ],
+            "r": 4,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              212,
+              282.5
+            ],
+            "ate": [
+              252,
+              282.5
+            ],
+            "r": 2.5,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              222,
+              270
+            ],
+            "r": 6,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              222,
+              270
+            ],
+            "r": 2,
+            "cor": "vazio"
+          }
+        ]
+      },
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "naFrente": true,
+        "pecas": [
+          {
+            "de": [
+              222,
+              270
+            ],
+            "ate": {
+              "junta": "maoD"
+            },
+            "r": 0.9,
+            "cor": "cabo"
+          },
+          {
+            "de": {
+              "junta": "maoD"
+            },
+            "r": 3.5,
+            "cor": "claro"
+          }
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          150,
+          178.2
+        ],
+        "angulos": {
+          "coxaE": 90,
+          "coxaD": 90,
+          "canelaE": 90,
+          "canelaD": 90,
+          "peE": 78,
+          "peD": 102,
+          "bracoD": 86,
+          "antebracoD": 84,
+          "maoD": 84,
+          "bracoE": 80,
+          "antebracoE": 78,
+          "maoE": 78
+        }
+      },
+      {
+        "raiz": [
+          150,
+          178.2
+        ],
+        "angulos": {
+          "bracoD": 178,
+          "antebracoD": 182,
+          "maoD": 182
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.3,
+      "subida": 1.8
+    }
+  }
+}

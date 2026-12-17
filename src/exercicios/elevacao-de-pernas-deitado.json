@@ -1,0 +1,77 @@
+{
+  "id": "elevacao-de-pernas-deitado",
+  "nome": "Elevação de pernas deitado",
+  "modalidade": "calistenia",
+  "grupo": "core",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [],
+  "musculosPrincipais": [
+    "core"
+  ],
+  "musculosSecundarios": [
+    "quadriceps"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Deite de barriga para cima no colchonete.",
+    "Deixe os braços ao lado do corpo, com as palmas no chão.",
+    "Estique as pernas juntas, um pouco acima do chão.",
+    "Firme o abdômen e encoste a lombar no chão.",
+    "Solte o ar e suba as pernas esticadas até apontarem para o teto.",
+    "Puxe o ar e desça devagar, sem deixar a lombar sair do chão."
+  ],
+  "errosComuns": [
+    "Arquear a lombar quando as pernas descem.",
+    "Descer as pernas de uma vez.",
+    "Usar impulso para subir."
+  ],
+  "dica": "Se a lombar sair do chão, dobre um pouco os joelhos ou não desça tanto.",
+  "alternativas": [
+    "abdominal-invertido",
+    "inseto-morto"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "raiz": "pescoco",
+    "fixos": [],
+    "poses": [
+      {
+        "raiz": [
+          92,
+          268
+        ],
+        "angulos": {
+          "tronco": 180,
+          "torax": 180,
+          "cabeca": 180,
+          "braco": 8,
+          "antebraco": 4,
+          "mao": 2,
+          "coxa": -6,
+          "canela": -6,
+          "pe": -70
+        }
+      },
+      {
+        "raiz": [
+          92,
+          268
+        ],
+        "angulos": {
+          "tronco": 180,
+          "coxa": -86,
+          "canela": -86,
+          "pe": -150
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.3,
+      "subida": 1.6
+    }
+  }
+}

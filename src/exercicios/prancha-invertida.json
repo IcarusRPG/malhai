@@ -1,0 +1,101 @@
+{
+  "id": "prancha-invertida",
+  "nome": "Prancha invertida",
+  "modalidade": "calistenia",
+  "grupo": "core",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [],
+  "musculosPrincipais": [
+    "core",
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "ombros",
+    "triceps",
+    "posterior-coxa"
+  ],
+  "medida": "segundos",
+  "passos": [
+    "Sente no chão com as pernas esticadas à frente.",
+    "Apoie as mãos no chão, um pouco atrás do quadril, com os dedos apontando para os pés.",
+    "Firme o abdômen e os glúteos.",
+    "Empurre o chão e suba o quadril até o corpo ficar reto, dos ombros aos calcanhares.",
+    "Olhe para o teto e respire devagar.",
+    "Fique parado pelo tempo combinado e desça com cuidado."
+  ],
+  "errosComuns": [
+    "Deixar o quadril cair.",
+    "Jogar a cabeça para trás.",
+    "Prender a respiração."
+  ],
+  "dica": "Se doer o punho, apoie as mãos num banco baixo ou faça com os joelhos dobrados.",
+  "alternativas": [
+    "prancha",
+    "elevacao-quadril"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito",
+      "mao-esquerda",
+      "mao-direita"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        250,
+        278
+      ],
+      "pe-direito": [
+        250,
+        278
+      ],
+      "mao-esquerda": [
+        120.0,
+        275.9
+      ],
+      "mao-direita": [
+        120.0,
+        275.9
+      ]
+    },
+    "poses": [
+      {
+        "raiz": [
+          165.8,
+          242.2
+        ],
+        "angulos": {
+          "tronco": -157,
+          "torax": -157,
+          "cabeca": -161,
+          "coxa": 23,
+          "canela": 23,
+          "pe": -40,
+          "braco": 90,
+          "antebraco": 90,
+          "mao": 18
+        }
+      },
+      {
+        "raiz": [
+          165.8,
+          240.7
+        ],
+        "angulos": {
+          "tronco": -158,
+          "torax": -156.5,
+          "cabeca": -160
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.2,
+      "descida": 1.8,
+      "pausa": 0.2,
+      "subida": 1.8
+    }
+  }
+}

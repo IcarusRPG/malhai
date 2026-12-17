@@ -1,0 +1,193 @@
+{
+  "id": "escada-ergometrica",
+  "nome": "Escada ergométrica",
+  "modalidade": "cardio",
+  "grupo": "cardio",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "maquina"
+  ],
+  "musculosPrincipais": [
+    "quadriceps",
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "panturrilha",
+    "posterior-coxa"
+  ],
+  "medida": "segundos",
+  "passos": [
+    "Suba na máquina segurando no corrimão.",
+    "Escolha uma velocidade baixa para começar.",
+    "Fique com o tronco reto e o olhar à frente.",
+    "Suba os degraus apoiando o pé inteiro em cada um.",
+    "Segure o corrimão de leve, só para o equilíbrio.",
+    "Ao terminar, diminua a velocidade aos poucos antes de descer."
+  ],
+  "errosComuns": [
+    "Debruçar no corrimão e apoiar o peso nos braços.",
+    "Pisar só com a ponta dos pés.",
+    "Começar rápido demais."
+  ],
+  "dica": "Mantenha um ritmo em que ainda dá para falar frases curtas.",
+  "alternativas": [
+    "eliptico",
+    "bicicleta-reclinada"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ciclo",
+    "fixos": [],
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              118,
+              277
+            ],
+            "ate": [
+              166,
+              277
+            ],
+            "r": 4.5,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              160,
+              250
+            ],
+            "ate": [
+              200,
+              250
+            ],
+            "r": 4.5,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              200,
+              252
+            ],
+            "ate": [
+              206,
+              282.5
+            ],
+            "r": 3,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              104,
+              282.5
+            ],
+            "ate": [
+              228,
+              282.5
+            ],
+            "r": 2.5,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              206,
+              282.5
+            ],
+            "ate": [
+              218,
+              150
+            ],
+            "r": 3,
+            "cor": "escuro"
+          },
+          {
+            "de": {
+              "junta": "maoD",
+              "desloc": [
+                -6,
+                0
+              ]
+            },
+            "ate": [
+              218,
+              150
+            ],
+            "r": 3,
+            "cor": "claro"
+          }
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          140,
+          170
+        ],
+        "angulos": {
+          "tronco": -84,
+          "torax": -84,
+          "cabeca": -86,
+          "braco": 52,
+          "antebraco": -4,
+          "mao": -4,
+          "coxaD": 30,
+          "canelaD": 105,
+          "peD": 8,
+          "coxaE": 92,
+          "canelaE": 92,
+          "peE": 17.79
+        }
+      },
+      {
+        "raiz": [
+          140,
+          168
+        ],
+        "angulos": {
+          "coxaD": 60,
+          "canelaD": 98,
+          "peD": 12,
+          "coxaE": 60,
+          "canelaE": 98,
+          "peE": 12
+        }
+      },
+      {
+        "raiz": [
+          140,
+          170
+        ],
+        "angulos": {
+          "coxaD": 92,
+          "canelaD": 92,
+          "peD": 17.79,
+          "coxaE": 30,
+          "canelaE": 105,
+          "peE": 8
+        }
+      },
+      {
+        "raiz": [
+          140,
+          168
+        ],
+        "angulos": {
+          "coxaD": 60,
+          "canelaD": 98,
+          "peD": 12,
+          "coxaE": 60,
+          "canelaE": 98,
+          "peE": 12
+        }
+      }
+    ],
+    "tempos": {
+      "ciclo": 1.6
+    }
+  }
+}

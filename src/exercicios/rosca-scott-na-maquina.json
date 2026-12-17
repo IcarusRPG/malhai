@@ -1,0 +1,171 @@
+{
+  "id": "rosca-scott-na-maquina",
+  "nome": "Rosca Scott na máquina",
+  "modalidade": "musculacao",
+  "grupo": "bracos",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "maquina"
+  ],
+  "musculosPrincipais": [
+    "biceps"
+  ],
+  "musculosSecundarios": [
+    "antebraco"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Ajuste o banco para a parte de cima dos braços ficar toda apoiada na almofada.",
+    "Sente e apoie os braços na almofada, com as axilas encostadas na borda.",
+    "Segure os pegadores com as palmas para cima e os braços quase esticados.",
+    "Solte o ar e dobre os cotovelos, trazendo as mãos em direção aos ombros.",
+    "Pare um instante no alto.",
+    "Puxe o ar e desça devagar até quase esticar os braços."
+  ],
+  "errosComuns": [
+    "Tirar os braços da almofada para subir.",
+    "Esticar os braços de uma vez lá embaixo.",
+    "Usar carga demais e balançar o tronco."
+  ],
+  "dica": "Embaixo, pare antes de esticar tudo. Isso protege o cotovelo.",
+  "alternativas": [
+    "rosca-direta-com-halteres",
+    "rosca-concentrada"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        158,
+        275
+      ],
+      "pe-direito": [
+        158,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              90,
+              241
+            ],
+            "ate": [
+              130,
+              241
+            ],
+            "r": 4.5,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              110,
+              245
+            ],
+            "ate": [
+              110,
+              282.5
+            ],
+            "r": 3,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              84,
+              282.5
+            ],
+            "ate": [
+              200,
+              282.5
+            ],
+            "r": 2.5,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              150,
+              220
+            ],
+            "ate": [
+              182,
+              282.5
+            ],
+            "r": 3,
+            "cor": "escuro"
+          }
+        ]
+      },
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "naFrente": true,
+        "pecas": [
+          {
+            "de": [
+              127,
+              199
+            ],
+            "ate": [
+              153,
+              227
+            ],
+            "r": 5.5,
+            "cor": "claro"
+          },
+          {
+            "de": {
+              "junta": "maoD"
+            },
+            "r": 4,
+            "cor": "claro"
+          }
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          110,
+          229
+        ],
+        "angulos": {
+          "tronco": -80,
+          "torax": -78,
+          "cabeca": -86,
+          "coxa": 0,
+          "canela": 90,
+          "pe": 17.79,
+          "braco": 46,
+          "antebraco": 38,
+          "mao": 30
+        }
+      },
+      {
+        "raiz": [
+          110,
+          229
+        ],
+        "angulos": {
+          "antebraco": -84,
+          "mao": -94
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.3,
+      "subida": 1.8
+    }
+  }
+}

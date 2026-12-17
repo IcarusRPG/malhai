@@ -1,0 +1,103 @@
+{
+  "id": "elevacao-pelvica-no-banco",
+  "nome": "Elevação pélvica no banco",
+  "modalidade": "musculacao",
+  "grupo": "inferior",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "banco"
+  ],
+  "musculosPrincipais": [
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posterior-coxa",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Sente no chão com as costas encostadas na lateral do banco.",
+    "Apoie a parte de baixo das escápulas na borda do banco.",
+    "Dobre os joelhos e apoie os pés no chão, na largura do quadril.",
+    "Firme o abdômen e mantenha o queixo levemente para baixo.",
+    "Solte o ar e empurre o chão com os calcanhares, subindo o quadril.",
+    "No alto, o tronco e as coxas formam uma linha reta. Aperte os glúteos.",
+    "Puxe o ar e desça o quadril devagar, sem encostar no chão."
+  ],
+  "errosComuns": [
+    "Arquear a lombar no alto em vez de usar os glúteos.",
+    "Deixar os joelhos abrirem ou fecharem.",
+    "Apoiar o pescoço no banco em vez das escápulas."
+  ],
+  "dica": "No alto, as canelas ficam quase na vertical. Se não ficarem, mude os pés de lugar.",
+  "alternativas": [
+    "elevacao-quadril",
+    "elevacao-pelvica-com-barra"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "raiz": "pescoco",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        206,
+        275
+      ],
+      "pe-direito": [
+        206,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "banco",
+        "presoEm": "chao",
+        "pos": [
+          62,
+          236
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          112,
+          226
+        ],
+        "angulos": {
+          "tronco": -134,
+          "torax": -150,
+          "cabeca": 200,
+          "braco": 40,
+          "antebraco": -20,
+          "mao": -20
+        }
+      },
+      {
+        "raiz": [
+          112,
+          226
+        ],
+        "angulos": {
+          "tronco": -180,
+          "torax": -182,
+          "cabeca": 190,
+          "braco": 10,
+          "antebraco": -44,
+          "mao": -44
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.6,
+      "subida": 1.6
+    }
+  }
+}

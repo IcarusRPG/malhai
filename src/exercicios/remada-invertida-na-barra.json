@@ -1,0 +1,159 @@
+{
+  "id": "remada-invertida-na-barra",
+  "nome": "Remada invertida na barra",
+  "modalidade": "musculacao",
+  "grupo": "puxar",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "barra"
+  ],
+  "musculosPrincipais": [
+    "dorsais"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "trapezio",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Ajuste uma barra firme na altura da cintura.",
+    "Deite embaixo dela e segure a barra com as mãos um pouco mais abertas que os ombros.",
+    "Estique as pernas e apoie os calcanhares no chão.",
+    "Firme o abdômen e os glúteos. O corpo fica reto, como uma prancha.",
+    "Solte o ar e puxe o peito em direção à barra.",
+    "Aproxime as escápulas no alto.",
+    "Puxe o ar e desça devagar até esticar os braços."
+  ],
+  "errosComuns": [
+    "Deixar o quadril cair.",
+    "Puxar só até a metade.",
+    "Levar o queixo à frente para chegar na barra."
+  ],
+  "dica": "Para facilitar, dobre os joelhos e apoie os pés. Quanto mais em pé, mais fácil.",
+  "alternativas": [
+    "remada-curvada-com-halteres",
+    "barra-fixa-assistida-na-maquina"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito",
+      "mao-esquerda",
+      "mao-direita"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        244,
+        278
+      ],
+      "pe-direito": [
+        244,
+        278
+      ],
+      "mao-esquerda": [
+        108,
+        168
+      ],
+      "mao-direita": [
+        108,
+        168
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              62,
+              162
+            ],
+            "ate": [
+              108,
+              162
+            ],
+            "r": 3,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              62,
+              120
+            ],
+            "ate": [
+              62,
+              282.5
+            ],
+            "r": 4,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              44,
+              282.5
+            ],
+            "ate": [
+              80,
+              282.5
+            ],
+            "r": 2.5,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              108,
+              162
+            ],
+            "r": 4.5,
+            "cor": "claro"
+          }
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          159.2,
+          243.4
+        ],
+        "angulos": {
+          "tronco": -158,
+          "torax": -158,
+          "cabeca": -156,
+          "coxa": 22,
+          "canela": 22,
+          "pe": -48,
+          "braco": -84,
+          "antebraco": -88,
+          "mao": -90
+        }
+      },
+      {
+        "raiz": [
+          173.9,
+          219.2
+        ],
+        "angulos": {
+          "tronco": -140,
+          "torax": -140,
+          "cabeca": -134,
+          "coxa": 40,
+          "canela": 40,
+          "braco": -10,
+          "antebraco": -120
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.4,
+      "pausa": 0.3,
+      "subida": 1.6
+    }
+  }
+}

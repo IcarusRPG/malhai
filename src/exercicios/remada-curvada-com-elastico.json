@@ -1,0 +1,127 @@
+{
+  "id": "remada-curvada-com-elastico",
+  "nome": "Remada curvada com elástico",
+  "modalidade": "musculacao",
+  "grupo": "puxar",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "elastico"
+  ],
+  "musculosPrincipais": [
+    "dorsais"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "trapezio",
+    "lombar"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Pise no meio do elástico com os pés na largura do quadril.",
+    "Segure as pontas com as palmas viradas uma para a outra.",
+    "Dobre um pouco os joelhos e incline o tronco à frente, com as costas retas.",
+    "Deixe os braços esticados abaixo dos ombros.",
+    "Solte o ar e puxe as mãos em direção à barriga, levando os cotovelos para trás.",
+    "Aproxime as escápulas no fim do movimento.",
+    "Puxe o ar e volte devagar até esticar os braços."
+  ],
+  "errosComuns": [
+    "Arredondar as costas.",
+    "Levantar o tronco a cada repetição.",
+    "Soltar o elástico de uma vez na volta."
+  ],
+  "dica": "Se ficar fácil, pise no elástico com os pés mais afastados ou segure mais curto.",
+  "alternativas": [
+    "remada-curvada-com-halteres",
+    "remada-unilateral-halter"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        158,
+        275
+      ],
+      "pe-direito": [
+        158,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "naFrente": true,
+        "pecas": [
+          {
+            "de": [
+              166,
+              283
+            ],
+            "ate": {
+              "junta": "maoD"
+            },
+            "r": 2,
+            "cor": "claro"
+          }
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          124,
+          192
+        ],
+        "angulos": {
+          "tronco": -30,
+          "torax": -30,
+          "cabeca": -24,
+          "mao": 90
+        },
+        "alvos": {
+          "punhoE": [
+            169.6,
+            225.5
+          ],
+          "punhoD": [
+            169.6,
+            225.5
+          ]
+        }
+      },
+      {
+        "raiz": [
+          124,
+          192
+        ],
+        "angulos": {
+          "mao": 100
+        },
+        "alvos": {
+          "punhoE": [
+            153.4,
+            191
+          ],
+          "punhoD": [
+            153.4,
+            191
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.0,
+      "pausa": 0.4,
+      "subida": 1.6
+    },
+    "bracoAtras": true
+  }
+}

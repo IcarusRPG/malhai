@@ -1,0 +1,95 @@
+{
+  "id": "elevacao-frontal-com-halteres",
+  "nome": "Elevação frontal com halteres",
+  "modalidade": "musculacao",
+  "grupo": "empurrar",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "halteres"
+  ],
+  "musculosPrincipais": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "peitoral",
+    "trapezio"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Fique em pé com os pés na largura do quadril.",
+    "Segure um halter em cada mão, na frente das coxas.",
+    "Deixe os cotovelos levemente dobrados e firme o abdômen.",
+    "Solte o ar e suba os braços à frente até a altura dos ombros.",
+    "Pare um instante no alto.",
+    "Puxe o ar e desça devagar até a frente das coxas."
+  ],
+  "errosComuns": [
+    "Balançar o tronco para subir.",
+    "Subir os halteres acima da cabeça.",
+    "Descer de uma vez."
+  ],
+  "dica": "Um peso leve já basta. A parte da frente do ombro também trabalha no supino.",
+  "alternativas": [
+    "elevacao-lateral-com-halteres",
+    "desenvolvimento-halteres"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        145,
+        275
+      ],
+      "pe-direito": [
+        145,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "halteres",
+        "presoEm": "maos",
+        "raio": 9
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          146,
+          183.6
+        ],
+        "angulos": {
+          "tronco": -90,
+          "torax": -90,
+          "cabeca": -90,
+          "braco": 88,
+          "antebraco": 86,
+          "mao": 86
+        }
+      },
+      {
+        "raiz": [
+          146,
+          183.6
+        ],
+        "angulos": {
+          "braco": -4,
+          "antebraco": -6,
+          "mao": -6
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.3,
+      "subida": 1.8
+    }
+  }
+}

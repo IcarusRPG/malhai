@@ -1,0 +1,98 @@
+{
+  "id": "pulldown-com-bracos-estendidos-na-polia",
+  "nome": "Pulldown com braços estendidos na polia",
+  "modalidade": "musculacao",
+  "grupo": "puxar",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "polia"
+  ],
+  "musculosPrincipais": [
+    "dorsais"
+  ],
+  "musculosSecundarios": [
+    "triceps",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Encaixe uma barra reta ou uma corda na polia alta.",
+    "Fique de frente para a polia, a um passo dela, com os pés na largura do quadril.",
+    "Segure a barra com os braços esticados à frente e acima da cabeça.",
+    "Dobre um pouco os joelhos e incline o tronco à frente, com as costas retas.",
+    "Solte o ar e leve a barra até as coxas, sem dobrar os cotovelos.",
+    "Puxe o ar e volte devagar até a altura da cabeça."
+  ],
+  "errosComuns": [
+    "Dobrar os cotovelos e virar um tríceps.",
+    "Balançar o tronco para ajudar.",
+    "Subir os ombros quando a barra volta."
+  ],
+  "dica": "Os braços ficam quase retos o tempo todo. Quem faz força são as costas.",
+  "alternativas": [
+    "puxada-polia",
+    "puxada-na-maquina"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        126,
+        275
+      ],
+      "pe-direito": [
+        126,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "polia",
+        "presoEm": "chao",
+        "pos": [
+          200,
+          40
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          122,
+          190
+        ],
+        "angulos": {
+          "tronco": -70,
+          "torax": -70,
+          "cabeca": -62,
+          "braco": -48,
+          "antebraco": -52,
+          "mao": -52
+        }
+      },
+      {
+        "raiz": [
+          122,
+          190
+        ],
+        "angulos": {
+          "braco": 76,
+          "antebraco": 72,
+          "mao": 72
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.3,
+      "subida": 1.8
+    }
+  }
+}

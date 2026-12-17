@@ -1,0 +1,94 @@
+{
+  "id": "desenvolvimento-com-barra",
+  "nome": "Desenvolvimento com barra",
+  "modalidade": "musculacao",
+  "grupo": "empurrar",
+  "nivel": "intermediario",
+  "vista": "frontal",
+  "equipamento": [
+    "barra"
+  ],
+  "musculosPrincipais": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "triceps",
+    "trapezio",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Segure a barra na frente dos ombros, com as mãos um pouco mais abertas que eles.",
+    "Fique em pé com os pés na largura do quadril.",
+    "Firme o abdômen e os glúteos para não arquear a lombar.",
+    "Solte o ar e empurre a barra para cima, passando perto do rosto.",
+    "No alto, a barra fica em cima da cabeça, com os braços quase esticados.",
+    "Puxe o ar e desça devagar até a frente dos ombros."
+  ],
+  "errosComuns": [
+    "Arquear a lombar para empurrar.",
+    "Usar impulso das pernas.",
+    "Levar a barra muito à frente do corpo."
+  ],
+  "dica": "Tire o queixo do caminho na subida e volte a cabeça para o lugar quando a barra passar.",
+  "alternativas": [
+    "desenvolvimento-halteres",
+    "desenvolvimento-na-maquina"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "equipamentos": [
+      {
+        "tipo": "barra",
+        "presoEm": "maos"
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          150,
+          178.2
+        ],
+        "angulos": {
+          "coxaE": 90,
+          "coxaD": 90,
+          "canelaE": 90,
+          "canelaD": 90,
+          "peE": 78,
+          "peD": 102,
+          "bracoD": 160,
+          "antebracoD": 280,
+          "maoD": 270,
+          "bracoE": 20,
+          "antebracoE": -100,
+          "maoE": -90
+        }
+      },
+      {
+        "raiz": [
+          150,
+          178.2
+        ],
+        "angulos": {
+          "bracoD": 248,
+          "antebracoD": 262,
+          "maoD": 266,
+          "bracoE": -68,
+          "antebracoE": -82,
+          "maoE": -86
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.4,
+      "pausa": 0.3,
+      "subida": 1.6
+    }
+  }
+}

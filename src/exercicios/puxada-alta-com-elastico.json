@@ -1,0 +1,148 @@
+{
+  "id": "puxada-alta-com-elastico",
+  "nome": "Puxada alta com elástico",
+  "modalidade": "musculacao",
+  "grupo": "puxar",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "elastico"
+  ],
+  "musculosPrincipais": [
+    "dorsais"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "trapezio"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Prenda o elástico num ponto firme e alto, acima da cabeça.",
+    "Fique de joelhos de frente para o ponto, a um passo de distância.",
+    "Segure as pontas com os braços esticados para cima e para a frente.",
+    "Firme o abdômen e deixe o peito aberto.",
+    "Solte o ar e puxe as mãos até a altura do peito, levando os cotovelos para baixo.",
+    "Aproxime as escápulas por um instante.",
+    "Puxe o ar e volte devagar até esticar os braços."
+  ],
+  "errosComuns": [
+    "Jogar o tronco para trás para puxar.",
+    "Subir os ombros em direção às orelhas.",
+    "Prender o elástico num lugar que pode soltar."
+  ],
+  "dica": "Confira se o ponto onde o elástico está preso aguenta o puxão antes de começar.",
+  "alternativas": [
+    "puxada-polia",
+    "barra-fixa-assistida-na-maquina"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [],
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              130,
+              22
+            ],
+            "ate": [
+              250,
+              22
+            ],
+            "r": 3,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              190,
+              24
+            ],
+            "r": 4.5,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              190,
+              24
+            ],
+            "ate": {
+              "junta": "maoE"
+            },
+            "r": 2,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              190,
+              24
+            ],
+            "ate": {
+              "junta": "maoD"
+            },
+            "r": 2,
+            "cor": "claro"
+          }
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          130,
+          229
+        ],
+        "angulos": {
+          "tronco": -98,
+          "torax": -98,
+          "cabeca": -92,
+          "coxa": 90,
+          "canela": 180,
+          "pe": 172,
+          "mao": -90
+        },
+        "alvos": {
+          "punhoE": [
+            144,
+            124
+          ],
+          "punhoD": [
+            144,
+            124
+          ]
+        }
+      },
+      {
+        "raiz": [
+          130,
+          229
+        ],
+        "angulos": {
+          "tronco": -104,
+          "torax": -104,
+          "cabeca": -96,
+          "mao": -80
+        },
+        "alvos": {
+          "punhoE": [
+            148,
+            166
+          ],
+          "punhoD": [
+            148,
+            166
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.4,
+      "pausa": 0.3,
+      "subida": 1.8
+    }
+  }
+}

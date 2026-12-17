@@ -1,0 +1,113 @@
+{
+  "id": "levantamento-terra-com-elastico",
+  "nome": "Levantamento terra com elástico",
+  "modalidade": "musculacao",
+  "grupo": "inferior",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "elastico"
+  ],
+  "musculosPrincipais": [
+    "gluteos",
+    "posterior-coxa"
+  ],
+  "musculosSecundarios": [
+    "lombar",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Pise no meio do elástico com os pés na largura do quadril.",
+    "Segure as pontas do elástico com os braços esticados.",
+    "Dobre um pouco os joelhos e firme o abdômen.",
+    "Leve o quadril para trás e incline o tronco, com as costas retas.",
+    "Desça até sentir a parte de trás das coxas esticar.",
+    "Solte o ar e suba empurrando o quadril para a frente.",
+    "No alto, fique em pé sem jogar o tronco para trás."
+  ],
+  "errosComuns": [
+    "Arredondar as costas para descer mais.",
+    "Dobrar demais os joelhos e virar um agachamento.",
+    "Puxar o elástico com os braços."
+  ],
+  "dica": "Imagine que vai fechar uma porta com o bumbum ao descer.",
+  "alternativas": [
+    "terra-romeno-halteres",
+    "elevacao-quadril"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        150,
+        275
+      ],
+      "pe-direito": [
+        150,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "naFrente": true,
+        "pecas": [
+          {
+            "de": [
+              162,
+              283
+            ],
+            "ate": {
+              "junta": "maoD"
+            },
+            "r": 2,
+            "cor": "claro"
+          }
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          149,
+          184
+        ],
+        "angulos": {
+          "tronco": -88,
+          "torax": -88,
+          "cabeca": -88,
+          "braco": 92,
+          "antebraco": 92,
+          "mao": 92
+        }
+      },
+      {
+        "raiz": [
+          118,
+          191
+        ],
+        "angulos": {
+          "tronco": -24,
+          "torax": -24,
+          "cabeca": -14,
+          "braco": 90,
+          "antebraco": 90,
+          "mao": 90
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 2.0,
+      "pausa": 0.3,
+      "subida": 1.6
+    }
+  }
+}

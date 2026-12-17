@@ -1,0 +1,147 @@
+{
+  "id": "barra-fixa-supinada",
+  "nome": "Barra fixa supinada",
+  "modalidade": "musculacao",
+  "grupo": "puxar",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "barra-fixa"
+  ],
+  "musculosPrincipais": [
+    "dorsais",
+    "biceps"
+  ],
+  "musculosSecundarios": [
+    "trapezio",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Segure a barra com as palmas viradas para você, na largura dos ombros.",
+    "Fique pendurado com os braços esticados.",
+    "Firme o abdômen e cruze os pés se ficar mais confortável.",
+    "Solte o ar e puxe o corpo até o queixo passar a barra.",
+    "Leve os cotovelos para baixo, perto do corpo.",
+    "Puxe o ar e desça devagar até esticar os braços."
+  ],
+  "errosComuns": [
+    "Balançar o corpo para subir.",
+    "Descer só até a metade.",
+    "Soltar o corpo de uma vez na descida."
+  ],
+  "dica": "Se ainda não sobe, comece pela barra fixa assistida ou só pela descida lenta.",
+  "alternativas": [
+    "barra-fixa-assistida-na-maquina",
+    "puxada-supinada"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "mao-esquerda",
+      "mao-direita"
+    ],
+    "apoios": {
+      "mao-esquerda": [
+        150,
+        56
+      ],
+      "mao-direita": [
+        150,
+        56
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              150,
+              50
+            ],
+            "r": 4.5,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              70,
+              50
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              232,
+              50
+            ]
+          },
+          {
+            "de": [
+              70,
+              50
+            ],
+            "r": 4,
+            "cor": "escuro",
+            "ate": [
+              70,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              232,
+              50
+            ],
+            "r": 4,
+            "cor": "escuro",
+            "ate": [
+              232,
+              282.5
+            ]
+          }
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          146,
+          164
+        ],
+        "angulos": {
+          "tronco": -88,
+          "torax": -88,
+          "cabeca": -90,
+          "braco": -86,
+          "antebraco": -88,
+          "mao": -90,
+          "coxa": 96,
+          "canela": 118,
+          "pe": 60
+        }
+      },
+      {
+        "raiz": [
+          134,
+          128
+        ],
+        "angulos": {
+          "tronco": -80,
+          "torax": -78,
+          "cabeca": -72,
+          "coxa": 100,
+          "canela": 124,
+          "pe": 64
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.4,
+      "pausa": 0.3,
+      "subida": 2.0
+    }
+  }
+}

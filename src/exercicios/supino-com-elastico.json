@@ -1,0 +1,155 @@
+{
+  "id": "supino-com-elastico",
+  "nome": "Supino com elástico",
+  "modalidade": "musculacao",
+  "grupo": "empurrar",
+  "nivel": "iniciante",
+  "vista": "lateral",
+  "equipamento": [
+    "elastico"
+  ],
+  "musculosPrincipais": [
+    "peitoral"
+  ],
+  "musculosSecundarios": [
+    "triceps",
+    "ombros",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Prenda o elástico num ponto firme atrás de você, na altura do peito.",
+    "Fique de costas para o ponto, com um pé um pouco à frente do outro.",
+    "Segure as pontas com as mãos perto do peito e os cotovelos para trás.",
+    "Firme o abdômen e deixe o tronco levemente inclinado à frente.",
+    "Solte o ar e empurre as mãos à frente até quase esticar os braços.",
+    "Puxe o ar e volte devagar até as mãos chegarem perto do peito."
+  ],
+  "errosComuns": [
+    "Deixar o elástico puxar os braços de volta de uma vez.",
+    "Arquear as costas para empurrar.",
+    "Subir os ombros."
+  ],
+  "dica": "Dê um passo à frente para deixar mais difícil, ou para trás para facilitar.",
+  "alternativas": [
+    "flexao-inclinada",
+    "supino-reto-com-halteres"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        130,
+        275
+      ],
+      "pe-direito": [
+        162,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              64,
+              80
+            ],
+            "ate": [
+              64,
+              282.5
+            ],
+            "r": 4,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              64,
+              140
+            ],
+            "r": 4,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              64,
+              140
+            ],
+            "ate": {
+              "junta": "maoE"
+            },
+            "r": 2,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              64,
+              140
+            ],
+            "ate": {
+              "junta": "maoD"
+            },
+            "r": 2,
+            "cor": "claro"
+          }
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          144,
+          184
+        ],
+        "angulos": {
+          "tronco": -84,
+          "torax": -84,
+          "cabeca": -88,
+          "mao": -80
+        },
+        "alvos": {
+          "punhoE": [
+            174,
+            144
+          ],
+          "punhoD": [
+            174,
+            144
+          ]
+        }
+      },
+      {
+        "raiz": [
+          144,
+          184
+        ],
+        "angulos": {
+          "mao": -84
+        },
+        "alvos": {
+          "punhoE": [
+            204,
+            140
+          ],
+          "punhoD": [
+            204,
+            140
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.6,
+      "pausa": 0.3,
+      "subida": 1.2
+    }
+  }
+}

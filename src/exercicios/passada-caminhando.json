@@ -1,0 +1,125 @@
+{
+  "id": "passada-caminhando",
+  "nome": "Passada caminhando",
+  "modalidade": "calistenia",
+  "grupo": "inferior",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [],
+  "musculosPrincipais": [
+    "quadriceps",
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posterior-coxa",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Fique em pé num espaço livre, com os pés na largura do quadril.",
+    "Firme o abdômen e deixe o tronco reto.",
+    "Dê um passo grande à frente e desça dobrando os dois joelhos.",
+    "Desça até o joelho de trás ficar perto do chão.",
+    "Solte o ar e empurre o chão com o pé da frente para subir.",
+    "Traga o pé de trás para a frente e já dê o próximo passo com ele.",
+    "Cada passo conta uma repetição. Siga andando até completar a série."
+  ],
+  "errosComuns": [
+    "Dar passos curtos, que jogam o joelho muito à frente.",
+    "Deixar o joelho da frente cair para dentro.",
+    "Andar rápido e perder o equilíbrio."
+  ],
+  "dica": "Olhe para um ponto à frente. Isso ajuda a andar em linha reta.",
+  "alternativas": [
+    "afundo",
+    "afundo-para-tras"
+  ],
+  "revisado": false,
+  "unilateral": true,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "ponta-pe-esquerdo"
+    ],
+    "apoios": {
+      "ponta-pe-esquerdo": [
+        80,
+        280.5
+      ]
+    },
+    "poses": [
+      {
+        "raiz": [
+          64.5,
+          183.6
+        ],
+        "angulos": {
+          "tronco": -90,
+          "torax": -90,
+          "cabeca": -88
+        },
+        "alvos": {
+          "tornozeloD": [
+            62.9,
+            275
+          ]
+        }
+      },
+      {
+        "raiz": [
+          90,
+          186
+        ],
+        "angulos": {
+          "peE": 25,
+          "peD": 8
+        },
+        "alvos": {
+          "tornozeloD": [
+            126,
+            258
+          ]
+        }
+      },
+      {
+        "raiz": [
+          134,
+          212
+        ],
+        "angulos": {
+          "peE": 50,
+          "peD": 17.79,
+          "tronco": -89
+        },
+        "alvos": {
+          "tornozeloD": [
+            190,
+            275
+          ]
+        }
+      },
+      {
+        "raiz": [
+          144,
+          229
+        ],
+        "angulos": {
+          "peE": 70,
+          "tronco": -88
+        },
+        "alvos": {
+          "tornozeloD": [
+            190,
+            275
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 2.2,
+      "pausa": 0.3,
+      "subida": 1.8
+    }
+  }
+}

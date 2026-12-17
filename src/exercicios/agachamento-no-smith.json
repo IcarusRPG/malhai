@@ -1,0 +1,153 @@
+{
+  "id": "agachamento-no-smith",
+  "nome": "Agachamento no Smith",
+  "modalidade": "musculacao",
+  "grupo": "inferior",
+  "nivel": "intermediario",
+  "vista": "lateral",
+  "equipamento": [
+    "smith"
+  ],
+  "musculosPrincipais": [
+    "quadriceps",
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posterior-coxa",
+    "core"
+  ],
+  "medida": "repeticoes",
+  "passos": [
+    "Ajuste a barra do Smith um pouco abaixo da altura dos ombros.",
+    "Encaixe a barra no alto das costas e segure-a um pouco mais aberta que os ombros.",
+    "Deixe os pés um pouco à frente da barra, na largura dos ombros.",
+    "Gire a barra para soltar as travas e firme o abdômen.",
+    "Puxe o ar e desça levando o quadril para trás, até as coxas ficarem perto da linha dos joelhos.",
+    "Solte o ar e suba empurrando o chão com os pés inteiros.",
+    "No fim da série, gire a barra para prender de novo nas travas."
+  ],
+  "errosComuns": [
+    "Deixar os pés embaixo da barra, o que joga peso demais nos joelhos.",
+    "Esquecer de prender a barra nas travas no fim.",
+    "Deixar os joelhos caírem para dentro."
+  ],
+  "dica": "Antes de colocar carga, ajuste as travas de segurança um pouco abaixo do ponto mais baixo.",
+  "alternativas": [
+    "agachamento-barra",
+    "leg-press-45"
+  ],
+  "revisado": false,
+  "animacao": {
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        140,
+        275
+      ],
+      "pe-direito": [
+        140,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              150,
+              40
+            ],
+            "ate": [
+              150,
+              282.5
+            ],
+            "r": 3.5,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              118,
+              40
+            ],
+            "ate": [
+              182,
+              40
+            ],
+            "r": 3,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              118,
+              282.5
+            ],
+            "ate": [
+              182,
+              282.5
+            ],
+            "r": 2.5,
+            "cor": "escuro"
+          }
+        ]
+      },
+      {
+        "tipo": "barra",
+        "presoEm": "costas",
+        "maosNoEquipamento": true
+      }
+    ],
+    "dobra": {
+      "cotoveloE": "tras-baixo",
+      "cotoveloD": "tras-baixo"
+    },
+    "poses": [
+      {
+        "raiz": [
+          146.7,
+          183.6
+        ],
+        "angulos": {
+          "tronco": -78,
+          "torax": -80,
+          "cabeca": -84,
+          "mao": -60
+        }
+      },
+      {
+        "raiz": [
+          131.1,
+          214
+        ],
+        "angulos": {
+          "tronco": -61,
+          "torax": -63,
+          "cabeca": -70
+        }
+      },
+      {
+        "raiz": [
+          116.2,
+          241
+        ],
+        "angulos": {
+          "tronco": -43,
+          "torax": -45,
+          "cabeca": -55
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 2.0,
+      "pausa": 0.3,
+      "subida": 1.2
+    },
+    "bracoAtras": true
+  }
+}
