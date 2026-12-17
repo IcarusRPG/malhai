@@ -579,6 +579,15 @@ def aplicar(rig, h, cfg, p, objs, pegadas, quadro):
             if f'{alvo}_{lado}' in p:
                 bpy.data.objects[f'{alvo}_{lado}'].location = p[f'{alvo}_{lado}']
     bpy.context.view_layer.update()
+    # Polo do cotovelo preso ao tronco (cotovelo_tronco_<lado>): segue o corpo quando ele desce ou inclina.
+    # O vetor é dado a partir do ombro, nos eixos do mundo com o tronco em pé (X lado, Y trás, Z cima).
+    for lado in ('l', 'r'):
+        if f'cotovelo_tronco_{lado}' in p:
+            mw = rig.matrix_world
+            ombro = mw @ pb[f'upperarm_{lado}'].head
+            giro = (mw @ pb['spine_03'].matrix).to_quaternion() @ (mw @ pb['spine_03'].bone.matrix_local).to_quaternion().inverted()
+            bpy.data.objects[f'cotovelo_{lado}'].location = ombro + giro @ Vector(p[f'cotovelo_tronco_{lado}'])
+    bpy.context.view_layer.update()
     # Mãos: cada uma no seu ponto do cabo, com o punho virado para o ombro.
     for lado in ('l', 'r'):
         # Um objeto para as duas mãos (ex.: um halter no goblet): objeto_l = 'halter_r'.
@@ -664,7 +673,7 @@ def aplicar(rig, h, cfg, p, objs, pegadas, quadro):
 def contornos(h):
     humano.contorno(h, 0.0055)
     for o in bpy.data.objects:
-        if o.type == 'MESH' and o is not h and o.name != 'chao' and not o.name.startswith('cabo'):
+        if o.type == 'MESH' and o is not h and o.name != 'chao' and not o.name.startswith(('cabo', 'olho')):
             d = max(o.dimensions)
             if d > 0.03:
                 humano.contorno(o, 0.004)

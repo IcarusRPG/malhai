@@ -118,58 +118,197 @@ def mascaras(h, rig):
             lado_ok = suave(corte - 0.25, corte + 0.15, r.dot(direcao))
         return w * faixa(t, t0, t1, borda) * lado_ok
 
+    # Cada músculo é uma forma com distância assinada (metros, negativa por dentro). O valor gravado no
+    # vértice cai em linha reta ao cruzar a borda; o material corta em 0,5. Assim a borda é uma curva limpa,
+    # que não mostra os triângulos da malha.
+    def campo(d, largura=0.06):
+        return max(0.0, min(1.0, 0.5 - d / largura))
+
+    def d_membro(i, lado, nome_osso, t0, t1, centro=None, meia=None):
+        """Distância até uma faixa do membro: de t0 a t1 ao longo do osso e, se houver, um arco em volta
+        dele (ângulo 0 = frente, +90° = para fora, -90° = para dentro, 180° = trás)."""
+        o = f'{nome_osso}_{lado}'
+        w = pesos[i].get(o, 0.0)
+        if w < 0.15:
+            return 1.0
+        a, b = osso(o)
+        L = (b - a).length
+        t, r = ao_longo(pos[i], o)
+        d = max((t0 - t) * L, (t - t1) * L, (0.5 - w) * 0.12)
+        if centro is not None:
+            fora = Vector((1 if lado == 'l' else -1, 0, 0))
+            ang = math.atan2(r.dot(fora), r.dot(FRENTE))
+            dif = abs((ang - centro + math.pi) % (2 * math.pi) - math.pi)
+            raio = (pos[i] - (a + (b - a) * t)).length
+            mw = meia(t) if callable(meia) else meia
+            d = max(d, (dif - mw) * max(raio, 0.03))
+        return d
+
+    def d_elipse(x, z, cx, cz, rx, rz):
+        return (math.sqrt(((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2) - 1) * min(rx, rz)
+
+    def d_caixa(x, z, cx, cz, hx, hz, canto):
+        qx, qz = abs(x - cx) - hx + canto, abs(z - cz) - hz + canto
+        return math.hypot(max(qx, 0), max(qz, 0)) + min(max(qx, qz), 0) - canto
+
     regioes = {m: [0.0] * n for m in MUSCULOS}
+    linhas = [0.0] * n
+    z_abd0, z_abd1 = z_sp1 - 0.01, z_mamilo - 0.03
+    ombros = {lado: osso(f'upperarm_{lado}')[0] for lado in ('l', 'r')}
     for i in range(n):
         p, nv = pos[i], nor[i]
         ax = abs(p.x)
         f = nv.dot(FRENTE)
-        tronco = membro(i, ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'clavicle_l', 'clavicle_r'])
+        D = {m: 1.0 for m in MUSCULOS}
         for lado in ('l', 'r'):
-            regioes['quadriceps'][i] = max(regioes['quadriceps'][i], m_membro(i, lado, 'thigh', 0.12, 0.86, FRENTE, -0.35))
-            regioes['posterior-coxa'][i] = max(regioes['posterior-coxa'][i], m_membro(i, lado, 'thigh', 0.18, 0.88, tras, 0.25))
-            regioes['panturrilha'][i] = max(regioes['panturrilha'][i], m_membro(i, lado, 'calf', 0.06, 0.55, tras, -0.1))
-            regioes['ombros'][i] = max(regioes['ombros'][i], m_membro(i, lado, 'upperarm', -0.15, 0.3, None, 0, 0.1))
-            regioes['biceps'][i] = max(regioes['biceps'][i], m_membro(i, lado, 'upperarm', 0.34, 0.9, FRENTE, 0.4))
-            regioes['triceps'][i] = max(regioes['triceps'][i], m_membro(i, lado, 'upperarm', 0.3, 0.92, tras, 0.05))
-            regioes['antebraco'][i] = max(regioes['antebraco'][i], m_membro(i, lado, 'lowerarm', 0.06, 0.7, None, 0))
-            # Lado l fica em +X: o lado de dentro da coxa esquerda aponta para -X.
-            dentro = Vector((-1 if lado == 'l' else 1, 0, 0))
-            regioes['adutores'][i] = max(regioes['adutores'][i], m_membro(i, lado, 'thigh', 0.04, 0.62, dentro, 0.35))
-            regioes['abdutores'][i] = max(regioes['abdutores'][i], m_membro(i, lado, 'thigh', -0.12, 0.3, -dentro, 0.3))
-        # Ombro: a parte de cima do deltoide fica pesada na clavícula.
-        if ax > x_ombro * 0.78 and p.z > z_mamilo + 0.1 and membro(i, ['clavicle_l', 'clavicle_r', 'upperarm_l', 'upperarm_r']) > 0.4:
-            regioes['ombros'][i] = max(regioes['ombros'][i], suave(x_ombro * 0.78, x_ombro * 0.9, ax))
-        g = suave(0.3, 0.6, tronco + membro(i, ['thigh_l', 'thigh_r']) * 0.6)
-        if g > 0:
-            def elipse(cx, cz, rx, rz):
-                d = ((ax - cx) / rx) ** 2 + ((p.z - cz) / rz) ** 2
-                return suave(1.15, 0.7, d)
-            frente = suave(0.05, 0.35, f)
-            costas = suave(0.05, 0.35, -f)
-            z_abd0, z_abd1 = z_coxa + 0.09, z_mamilo - 0.07
-            regioes['core'][i] = g * frente * elipse(0, (z_abd0 + z_abd1) / 2, 0.11, (z_abd1 - z_abd0) / 2 + 0.02)
-            regioes['peitoral'][i] = g * frente * elipse(0.085, z_mamilo + 0.04, 0.105, 0.085)
-            regioes['lombar'][i] = g * costas * elipse(0, z_sp1 + 0.02, 0.085, 0.075)
-            regioes['dorsais'][i] = g * suave(0.25, -0.1, f) * elipse(0.115, z_mamilo - 0.01, 0.085, 0.13)
-            regioes['trapezio'][i] = g * costas * max(elipse(0, z_pescoco - 0.07, 0.15, 0.1), elipse(0, z_mamilo + 0.02, 0.05, 0.12))
-            regioes['gluteos'][i] = suave(0.3, 0.6, membro(i, ['pelvis', 'thigh_l', 'thigh_r'])) * suave(0.1, 0.4, -f) * elipse(0.075, z_coxa - 0.045, 0.085, 0.095)
-    # Pescoço: tudo que pesa no osso do pescoço, sem a cabeça.
-    for i in range(n):
-        regioes['pescoco'][i] = suave(0.35, 0.65, membro(i, ['neck_01'])) * suave(0.5, 0.2, pesos[i].get('head', 0.0))
-    # Short: da cintura até um terço da coxa.
+            quad = d_membro(i, lado, 'thigh', 0.12, 0.84, 0.1, lambda t: 0.45 + 0.6 * min(1.0, max(0.0, (t - 0.12) / 0.3)))
+            vasto = d_membro(i, lado, 'thigh', 0.55, 0.9, -0.85, 0.6)  # gota do vasto medial, acima do joelho
+            D['quadriceps'] = min(D['quadriceps'], quad, vasto)
+            D['posterior-coxa'] = min(D['posterior-coxa'], d_membro(i, lado, 'thigh', 0.22, 0.88, math.pi, 1.0))
+            D['adutores'] = min(D['adutores'], d_membro(i, lado, 'thigh', 0.04, 0.6, -math.pi / 2, 0.55))
+            D['abdutores'] = min(D['abdutores'], d_membro(i, lado, 'thigh', -0.1, 0.32, math.pi / 2, 0.7))
+            D['panturrilha'] = min(D['panturrilha'], d_membro(i, lado, 'calf', 0.08, 0.58, math.pi, lambda t: 1.4 - 1.2 * max(0.0, t - 0.35)))
+            D['biceps'] = min(D['biceps'], d_membro(i, lado, 'upperarm', 0.32, 0.88, 0.0, 0.95))
+            D['triceps'] = min(D['triceps'], d_membro(i, lado, 'upperarm', 0.25, 0.9, math.pi, 1.1))
+            D['antebraco'] = min(D['antebraco'], d_membro(i, lado, 'lowerarm', 0.05, 0.62))
+            # Deltoide: a "tampa" do ombro, uma esfera em volta da cabeça do úmero.
+            c = ombros[lado] + Vector((0.025 if lado == 'l' else -0.025, 0, 0.005))
+            braco = pesos[i].get(f'upperarm_{lado}', 0) + pesos[i].get(f'clavicle_{lado}', 0)
+            D['ombros'] = min(D['ombros'], max((p - c).length - 0.075, (0.4 - braco) * 0.12))
+        tronco = membro(i, ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'clavicle_l', 'clavicle_r'])
+        d_tr = (0.5 - tronco) * 0.12
+        frente = (0.3 - f) * 0.1
+        costas = (0.3 + f) * 0.1
+        # Reto do abdome: faixa arredondada, um pouco mais estreita embaixo.
+        meia_x = 0.06 + 0.02 * max(0.0, min(1.0, (p.z - z_abd0) / (z_abd1 - z_abd0)))
+        D['core'] = max(d_caixa(ax, p.z, 0, (z_abd0 + z_abd1) / 2, meia_x, (z_abd1 - z_abd0) / 2, 0.04), frente, d_tr)
+        D['peitoral'] = max(d_elipse(ax, p.z, 0.088, z_mamilo + 0.035, 0.1, 0.072), frente, d_tr)
+        D['lombar'] = max(d_caixa(ax, p.z, 0.042, z_sp1 + 0.03, 0.026, 0.1, 0.02), costas, d_tr)
+        D['dorsais'] = max(d_elipse(ax, p.z, 0.12, z_mamilo - 0.03, 0.075, 0.12), (f - 0.15) * 0.1, d_tr)
+        D['trapezio'] = max(min(d_elipse(ax, p.z, 0, z_pescoco - 0.055, 0.14, 0.075),
+                                d_elipse(ax, p.z, 0, z_mamilo + 0.01, 0.045, 0.13)), costas, d_tr)
+        quadril = membro(i, ['pelvis', 'thigh_l', 'thigh_r'])
+        D['gluteos'] = max(d_elipse(ax, p.z, 0.08, z_coxa - 0.05, 0.1, 0.105), (0.03 - p.y) * 0.8, (0.5 - quadril) * 0.12)
+        D['pescoco'] = max((0.5 - pesos[i].get('neck_01', 0.0)) * 0.12, (pesos[i].get('head', 0.0) - 0.35) * 0.12)
+        for m in MUSCULOS:
+            regioes[m][i] = campo(D[m])
+        # Divisões do reto do abdome: linha do meio e três faixas de tendão (só aparecem com o músculo pintado).
+        if D['core'] < 0.03:
+            alt = z_abd1 - z_abd0
+            dl = min(ax - 0.0035, *(abs(p.z - (z_abd0 + alt * k)) - 0.003 for k in (0.42, 0.66, 0.88)))
+            linhas[i] = max(linhas[i], campo(max(dl, D['core'] + 0.006), 0.012))
+    # Short: da cintura até um terço da coxa, também por distância.
+    z_cintura = z_sp1 + 0.02
     short = [0.0] * n
     for i in range(n):
         p = pos[i]
-        coxa = max(ao_longo(p, 'thigh_l')[0] if pesos[i].get('thigh_l', 0) > 0.3 else -1,
-                   ao_longo(p, 'thigh_r')[0] if pesos[i].get('thigh_r', 0) > 0.3 else -1)
-        if coxa >= -0.5:
-            short[i] = suave(0.36, 0.32, coxa) * suave(z_sp1 + 0.03, z_sp1 + 0.01, p.z)
-        elif p.z < z_sp1 + 0.03 and p.z > z_coxa - 0.2 and membro(i, ['pelvis', 'spine_01', 'thigh_l', 'thigh_r']) > 0.5:
-            short[i] = suave(z_sp1 + 0.03, z_sp1 + 0.01, p.z)
+        d = 1.0
+        for lado in ('l', 'r'):
+            o = f'thigh_{lado}'
+            if pesos[i].get(o, 0) > 0.3:
+                a, b = osso(o)
+                d = min(d, max((ao_longo(p, o)[0] - 0.34) * (b - a).length, p.z - z_cintura))
+        if membro(i, ['pelvis', 'spine_01']) > 0.5 and p.z > z_coxa - 0.2:
+            d = min(d, p.z - z_cintura)
+        short[i] = campo(d, 0.04)
+    rosto(h, rig, pos, nor, pesos)
     _REGIOES[h.name] = regioes  # guardado para trocar o destaque por exercício
     _atributo(h, 'short', short)
+    _atributo(h, 'linhas', linhas)
     _atributo(h, 'principal', [0.0] * n)
     _atributo(h, 'secundario', [0.0] * n)
+
+
+def rosto(h, rig, pos, nor, pesos):
+    """Rosto ilustrado: globos dos olhos com íris, cabelo curto e sobrancelhas pintados, e contorno fino
+    dentro do rosto (nariz e boca não viram riscos pretos)."""
+    n = len(pos)
+    olhos = {}
+    for lado in ('l', 'r'):
+        pts = [pos[i] for i in range(n) if pesos[i].get(f'helper-{lado}-eye', 0) > 0.5]
+        c = sum(pts, Vector()) / len(pts)
+        olhos[lado] = (c, sum((q - c).length for q in pts) / len(pts))
+    olho_z = (olhos['l'][0].z + olhos['r'][0].z) / 2
+    olho_x = abs(olhos['l'][0].x)
+    olho_y = olhos['l'][0].y
+    cabeca = [i for i in range(n) if pesos[i].get('head', 0) > 0.8 and pesos[i].get('HelperGeometry', 0) < 0.5]
+    topo = max(pos[i].z for i in cabeca)
+    centro = Vector((0, olho_y + 0.085, olho_z))
+    z_frente, z_lado, z_nuca = olho_z + 0.6 * (topo - olho_z), olho_z + 0.03, olho_z - 0.05
+
+    def campo(d, largura):
+        return max(0.0, min(1.0, 0.5 - d / largura))
+
+    cabelo, sobr, peso = [0.0] * n, [0.0] * n, [1.0] * n
+    for i in range(n):
+        p = pos[i]
+        wc = pesos[i].get('head', 0.0)
+        if wc < 0.1 or pesos[i].get('HelperGeometry', 0) > 0.5:
+            continue
+        v = Vector((p.x, p.y - centro.y, 0))
+        c = -v.y / v.length if v.length > 1e-6 else 0.0
+        linha = z_lado + (z_frente - z_lado) * c if c > 0 else z_lado + (z_nuca - z_lado) * (-c)
+        cabelo[i] = campo(max(linha - p.z, (0.5 - wc) * 0.1), 0.02)
+        ax = abs(p.x)
+        u = (ax - olho_x - 0.004) / 0.021
+        cz = olho_z + 0.02 + 0.005 * (1 - u * u)
+        d = (math.sqrt(u * u + ((p.z - cz) / 0.0042) ** 2) - 1) * 0.0042
+        sobr[i] = campo(max(d, (0.4 - nor[i].dot(FRENTE)) * 0.05), 0.006)
+        # Rosto: contorno com 15% da espessura (só a silhueta da cabeça continua marcada).
+        no_rosto = p.y < olho_y + 0.035 and olho_z - 0.11 < p.z < olho_z + 0.045 and ax < 0.065
+        if no_rosto:
+            peso[i] = 0.15
+    _atributo(h, 'cabelo', cabelo)
+    _atributo(h, 'sobrancelha', sobr)
+    g = h.vertex_groups.new(name='contorno_peso')
+    for i in range(n):
+        g.add([i], peso[i], 'REPLACE')
+    # Globos dos olhos, presos ao osso da cabeça.
+    m = material_olho()
+    for lado, (c, r) in olhos.items():
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=16, radius=r * 0.97, location=c)
+        o = bpy.context.active_object
+        o.name = f'olho_{lado}'
+        for f in o.data.polygons:
+            f.use_smooth = True
+        o.data.materials.append(m)
+        o.parent = rig
+        o.parent_type = 'BONE'
+        o.parent_bone = 'head'
+        bpy.context.view_layer.update()
+        o.matrix_world = Matrix.Translation(c)
+
+
+def material_olho():
+    m = bpy.data.materials.new('Olho')
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    nm = nt.nodes.new('ShaderNodeVectorMath')
+    nm.operation = 'NORMALIZE'
+    nt.links.new(tc.outputs['Object'], nm.inputs[0])
+    dot = nt.nodes.new('ShaderNodeVectorMath')
+    dot.operation = 'DOT_PRODUCT'
+    dot.inputs[1].default_value = (0, -1, 0)
+    nt.links.new(nm.outputs['Vector'], dot.inputs[0])
+    rampa = nt.nodes.new('ShaderNodeValToRGB')
+    rampa.color_ramp.interpolation = 'CONSTANT'
+    els = rampa.color_ramp.elements
+    els[0].position, els[0].color = 0.0, srgb('#ECEDEF')
+    els[1].position, els[1].color = 0.87, srgb('#5A4232')
+    e = els.new(0.965)
+    e.color = srgb('#121214')
+    nt.links.new(dot.outputs['Value'], rampa.inputs['Fac'])
+    if ESTILO['nome'] == 'ilustrado':
+        nt.links.new(_toon(nt, cor_socket=rampa.outputs['Color'], faixas=(0.85, 0.95, 1.0)), out.inputs['Surface'])
+    else:
+        b = nt.nodes.new('ShaderNodeBsdfPrincipled')
+        nt.links.new(rampa.outputs['Color'], b.inputs['Base Color'])
+        b.inputs['Roughness'].default_value = 0.3
+        nt.links.new(b.outputs['BSDF'], out.inputs['Surface'])
+    return m
 
 
 def _atributo(h, nome, valores):
@@ -264,6 +403,9 @@ def contorno(obj, espessura=0.006):
     mod.use_flip_normals = True
     mod.use_rim = False
     mod.material_offset = len(obj.data.materials) - 1
+    if 'contorno_peso' in obj.vertex_groups:
+        mod.vertex_group = 'contorno_peso'
+        mod.thickness_vertex_group = 0.0
     for mat in obj.data.materials[:-1]:
         if mat:
             mat.use_backface_culling = True
@@ -302,13 +444,31 @@ def material_corpo():
         def nitido(nome, limiar=0.5):
             # Borda nítida, como numa ilustração: a máscara suave vira recorte limpo.
             mr = nt.nodes.new('ShaderNodeMapRange')
-            mr.inputs['From Min'].default_value = limiar - 0.04
-            mr.inputs['From Max'].default_value = limiar + 0.04
+            mr.inputs['From Min'].default_value = limiar - 0.03
+            mr.inputs['From Max'].default_value = limiar + 0.03
             nt.links.new(attr(nome), mr.inputs['Value'])
             return mr.outputs['Result']
         cor = mix(nitido('short'), srgb('#D3D6DC'), srgb('#2B2E36'))
-        cor = mix(nitido('secundario', 0.45), cor, srgb('#FFC98C'))
-        cor = mix(nitido('principal', 0.45), cor, srgb('#FF8A1F'))
+        cor = mix(nitido('secundario'), cor, srgb('#FFB463'))
+        cor = mix(nitido('principal'), cor, srgb('#FF8A1F'))
+        # Linhas do músculo: um tom mais escuro, só onde há destaque.
+        destaque = nt.nodes.new('ShaderNodeMath')
+        destaque.operation = 'MAXIMUM'
+        nt.links.new(nitido('principal'), destaque.inputs[0])
+        nt.links.new(nitido('secundario'), destaque.inputs[1])
+        so = nt.nodes.new('ShaderNodeMath')
+        so.operation = 'MULTIPLY'
+        nt.links.new(destaque.outputs[0], so.inputs[0])
+        nt.links.new(nitido('linhas'), so.inputs[1])
+        escuro = nt.nodes.new('ShaderNodeMix')
+        escuro.data_type = 'RGBA'
+        escuro.blend_type = 'MULTIPLY'
+        escuro.inputs['B'].default_value = srgb('#C96A1E')
+        nt.links.new(so.outputs[0], escuro.inputs['Factor'])
+        nt.links.new(cor, escuro.inputs['A'])
+        cor = escuro.outputs['Result']
+        cor = mix(nitido('cabelo'), cor, srgb('#2E2926'))
+        cor = mix(nitido('sobrancelha'), cor, srgb('#2E2926'))
         nt.links.new(_toon(nt, cor_socket=cor, faixas=(0.62, 0.83, 1.0)), out.inputs['Surface'])
         return m
     cor = mix(attr('principal'), cor, srgb('#FF9A1F'))
@@ -373,8 +533,11 @@ def preparar_ik(rig):
         cr.target = alvo_mao
         ik = pb[f'calf_{lado}'].constraints.new('IK')
         ik.target, ik.pole_target, ik.chain_count = alvo_pe, polo_joe, 2
-        # Calibrado (sonda polo.py): com -90 o joelho girava 38,5° para dentro do polo e "caía" para dentro.
-        ik.pole_angle = math.radians(-128.5 if lado == 'l' else -51.5)
+        # Joelho é dobradiça: só dobra no eixo X do osso da canela. Sem a trava, a cinemática inversa dobrava
+        # num plano torto e a coxa girava ~40° para fora. Ângulo do polo calibrado pela sonda torcao.py.
+        canela = pb[f'calf_{lado}']
+        canela.lock_ik_y = canela.lock_ik_z = True
+        ik.pole_angle = math.radians(-120 if lado == 'l' else -60)
         cr = pb[f'foot_{lado}'].constraints.new('COPY_ROTATION')
         cr.target = alvo_pe
     for b in rig.pose.bones:
