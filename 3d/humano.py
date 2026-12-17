@@ -44,6 +44,10 @@ def criar_humano(corpo='masculino'):
     for p in h.data.polygons:
         p.use_smooth = True
     mascaras(h, rig)
+    # Preserva o volume nas dobras: joelho e cotovelo não afinam (a pele não "derrete" ao dobrar).
+    for m in h.modifiers:
+        if m.type == 'ARMATURE':
+            m.use_deform_preserve_volume = True
     sub = h.modifiers.new('Suavizar', 'SUBSURF')
     sub.levels, sub.render_levels = 0, 1
     h.data.materials.append(material_corpo())
@@ -197,6 +201,74 @@ def srgb(hexa):
     return (lin(int(hexa[1:3], 16)), lin(int(hexa[3:5], 16)), lin(int(hexa[5:7], 16)), 1)
 
 
+ESTILO = {'nome': 'realista'}  # 'ilustrado': cores chapadas com faixas de luz e contorno (Eevee)
+
+
+def _toon(nt, cor_socket=None, cor=None, faixas=(0.62, 0.84, 1.0)):
+    """Luz em 3 faixas (sombra, meio, luz) multiplicando a cor; sai como emissão (não depende da exposição)."""
+    dif = nt.nodes.new('ShaderNodeBsdfDiffuse')
+    rgb = nt.nodes.new('ShaderNodeShaderToRGB')
+    nt.links.new(dif.outputs['BSDF'], rgb.inputs['Shader'])
+    rampa = nt.nodes.new('ShaderNodeValToRGB')
+    rampa.color_ramp.interpolation = 'CONSTANT'
+    els = rampa.color_ramp.elements
+    els[0].position, els[0].color = 0.0, (faixas[0],) * 3 + (1,)
+    els[1].position, els[1].color = 0.08, (faixas[1],) * 3 + (1,)
+    e = els.new(0.3)
+    e.color = (faixas[2],) * 3 + (1,)
+    nt.links.new(rgb.outputs['Color'], rampa.inputs['Fac'])
+    mul = nt.nodes.new('ShaderNodeMix')
+    mul.data_type = 'RGBA'
+    mul.blend_type = 'MULTIPLY'
+    mul.inputs['Factor'].default_value = 1.0
+    nt.links.new(rampa.outputs['Color'], mul.inputs['A'])
+    if cor_socket is not None:
+        nt.links.new(cor_socket, mul.inputs['B'])
+    else:
+        mul.inputs['B'].default_value = cor
+    emi = nt.nodes.new('ShaderNodeEmission')
+    nt.links.new(mul.outputs['Result'], emi.inputs['Color'])
+    return emi.outputs['Emission']
+
+
+def material_contorno():
+    m = bpy.data.materials.get('Contorno')
+    if m:
+        return m
+    m = bpy.data.materials.new('Contorno')
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    emi = nt.nodes.new('ShaderNodeEmission')
+    emi.inputs['Color'].default_value = srgb('#0B0C0F')
+    # A casca do contorno não pode fazer sombra no corpo: para os raios de sombra ela é transparente.
+    caminho = nt.nodes.new('ShaderNodeLightPath')
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent')
+    mx = nt.nodes.new('ShaderNodeMixShader')
+    nt.links.new(caminho.outputs['Is Shadow Ray'], mx.inputs['Fac'])
+    nt.links.new(emi.outputs['Emission'], mx.inputs[1])
+    nt.links.new(tr.outputs['BSDF'], mx.inputs[2])
+    nt.links.new(mx.outputs['Shader'], out.inputs['Surface'])
+    m.use_backface_culling = True
+    m.use_transparent_shadow = True
+    return m
+
+
+def contorno(obj, espessura=0.006):
+    """Contorno pelo casco invertido: uma cópia um pouco maior, de dentro para fora, só com o verso visível."""
+    obj.data.materials.append(material_contorno())
+    mod = obj.modifiers.new('Contorno', 'SOLIDIFY')
+    mod.thickness = -espessura
+    mod.offset = 1.0
+    mod.use_flip_normals = True
+    mod.use_rim = False
+    mod.material_offset = len(obj.data.materials) - 1
+    for mat in obj.data.materials[:-1]:
+        if mat:
+            mat.use_backface_culling = True
+
+
 def material_corpo():
     m = bpy.data.materials.new('Corpo')
     m.use_nodes = True
@@ -226,6 +298,19 @@ def material_corpo():
     # O short vem antes: o glúteo destacado aparece por cima dele.
     cor = mix(attr('short'), srgb('#7F838B'), srgb('#24262C'))
     cor = mix(attr('secundario'), cor, srgb('#F2C894'))
+    if ESTILO['nome'] == 'ilustrado':
+        def nitido(nome, limiar=0.5):
+            # Borda nítida, como numa ilustração: a máscara suave vira recorte limpo.
+            mr = nt.nodes.new('ShaderNodeMapRange')
+            mr.inputs['From Min'].default_value = limiar - 0.04
+            mr.inputs['From Max'].default_value = limiar + 0.04
+            nt.links.new(attr(nome), mr.inputs['Value'])
+            return mr.outputs['Result']
+        cor = mix(nitido('short'), srgb('#D3D6DC'), srgb('#2B2E36'))
+        cor = mix(nitido('secundario', 0.45), cor, srgb('#FFC98C'))
+        cor = mix(nitido('principal', 0.45), cor, srgb('#FF8A1F'))
+        nt.links.new(_toon(nt, cor_socket=cor, faixas=(0.62, 0.83, 1.0)), out.inputs['Surface'])
+        return m
     cor = mix(attr('principal'), cor, srgb('#FF9A1F'))
     nt.links.new(cor, bsdf.inputs['Base Color'])
     nt.links.new(bsdf.outputs['BSDF'], out.inputs['Surface'])
@@ -233,11 +318,21 @@ def material_corpo():
 
 
 def material_simples(nome, hexa, rugosidade=0.5, metal=0.0):
-    m = bpy.data.materials.get(nome)
+    chave = ('il_' if ESTILO['nome'] == 'ilustrado' else '') + nome
+    m = bpy.data.materials.get(chave)
     if m:
         return m
-    m = bpy.data.materials.new(nome)
+    m = bpy.data.materials.new(chave)
     m.use_nodes = True
+    if ESTILO['nome'] == 'ilustrado':
+        # Equipamento chapado; o metal fica um pouco mais claro para separar do estofado.
+        nt = m.node_tree
+        nt.nodes.clear()
+        out = nt.nodes.new('ShaderNodeOutputMaterial')
+        cor = {'aco': '#B9BEC7', 'metal': '#7C828D', 'anilha': '#3A3E47', 'estofado': '#2E3139', 'borda': '#4A4F59',
+               'lona': '#24272E', 'parede': '#30333A', 'tapete': '#2A2D34', 'cabo': '#15161A'}.get(nome, hexa)
+        nt.links.new(_toon(nt, cor=srgb(cor), faixas=(0.55, 0.8, 1.0)), out.inputs['Surface'])
+        return m
     b = m.node_tree.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = srgb(hexa)
     b.inputs['Roughness'].default_value = rugosidade

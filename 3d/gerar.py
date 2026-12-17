@@ -7,6 +7,7 @@ from mathutils import Vector, Matrix, Quaternion, Euler
 PASTA = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, PASTA)
 import humano
+import movimento
 from humano import srgb, material_simples
 
 FPS = 30
@@ -65,7 +66,79 @@ def limpar():
         bpy.data.objects.remove(o)
 
 
+def cena_ilustrada(cfg):
+    """Eevee com luz de um sol: o material ilustrado transforma a luz em faixas chapadas."""
+    sc = bpy.context.scene
+    sc.render.engine = 'BLENDER_EEVEE'
+    sc.eevee.taa_render_samples = 16
+    sc.render.resolution_x = sc.render.resolution_y = 640
+    sc.render.film_transparent = True
+    sc.render.fps = FPS
+    sc.view_settings.view_transform = 'Standard'
+    sc.view_settings.look = 'None'
+    w = bpy.data.worlds.new('mundo')
+    sc.world = w
+    w.use_nodes = True
+    w.node_tree.nodes['Background'].inputs[1].default_value = 0.0
+    cam = bpy.data.objects.new('camera', bpy.data.cameras.new('camera'))
+    sc.collection.objects.link(cam)
+    sc.camera = cam
+    c = cfg['camera']
+    cam.data.lens = c.get('lente', 50)
+    cam.location = c['pos']
+    olhar(cam, Vector(c['alvo']))
+    # Sol vindo de cima, do lado da câmera: a frente do corpo fica clara e o lado de longe, na sombra.
+    sol = bpy.data.objects.new('sol', bpy.data.lights.new('sol', 'SUN'))
+    sol.data.energy = 1.0
+    sol.data.angle = math.radians(8)
+    sc.collection.objects.link(sol)
+    v = (Vector(c['pos']) - Vector(c['alvo'])).normalized()
+    lado = Vector((v.y, -v.x, 0)).normalized()
+    direcao = (v * 0.55 + lado * 0.6 + Vector((0, 0, 1.1))).normalized()
+    sol.rotation_euler = (-direcao).to_track_quat('-Z', 'Y').to_euler()
+    # Sombra de contato: mancha suave no chão, embaixo da pessoa.
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, cfg.get('sombra_y', 0.0), 0.002))
+    chao = bpy.context.active_object
+    chao.name = 'chao'
+    chao.scale = cfg.get('sombra', (1.1, 0.8, 1))
+    m = bpy.data.materials.new('sombra')
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    gr = nt.nodes.new('ShaderNodeTexGradient')
+    gr.gradient_type = 'SPHERICAL'
+    mp = nt.nodes.new('ShaderNodeMapping')
+    mp.inputs['Location'].default_value = (0.5, 0.5, 0)
+    mp.inputs['Scale'].default_value = (2, 2, 1)
+    ve = nt.nodes.new('ShaderNodeVectorMath')
+    ve.operation = 'SUBTRACT'
+    ve.inputs[1].default_value = (0.5, 0.5, 0)
+    nt.links.new(tc.outputs['UV'], ve.inputs[0])
+    nt.links.new(ve.outputs[0], mp.inputs['Vector'])
+    mp.inputs['Location'].default_value = (0, 0, 0)
+    nt.links.new(mp.outputs['Vector'], gr.inputs['Vector'])
+    rampa = nt.nodes.new('ShaderNodeMapRange')
+    rampa.inputs['To Min'].default_value = 0.0
+    rampa.inputs['To Max'].default_value = 0.55
+    nt.links.new(gr.outputs['Fac'], rampa.inputs['Value'])
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent')
+    em = nt.nodes.new('ShaderNodeEmission')
+    em.inputs['Color'].default_value = (0, 0, 0, 1)
+    mx = nt.nodes.new('ShaderNodeMixShader')
+    nt.links.new(rampa.outputs['Result'], mx.inputs['Fac'])
+    nt.links.new(tr.outputs['BSDF'], mx.inputs[1])
+    nt.links.new(em.outputs['Emission'], mx.inputs[2])
+    nt.links.new(mx.outputs['Shader'], out.inputs['Surface'])
+    m.surface_render_method = 'BLENDED'
+    chao.data.materials.append(m)
+    return cam
+
+
 def cena(cfg):
+    if humano.ESTILO['nome'] == 'ilustrado':
+        return cena_ilustrada(cfg)
     sc = bpy.context.scene
     sc.render.engine = 'CYCLES'
     sc.cycles.samples = cfg.get('amostras', 16)
@@ -444,6 +517,12 @@ def aplicar(rig, h, cfg, p, objs, pegadas, quadro):
     for lado in ('l', 'r'):
         cl = p.get(f'clavicula_{lado}', 0)
         pb[f'clavicle_{lado}'].rotation_euler = (0, 0, math.radians(cl))
+    if 'quadril_alvo' in p:
+        # Motor por ângulos: põe o meio do quadril exatamente onde as pernas mandam.
+        bpy.context.view_layer.update()
+        mw = rig.matrix_world
+        atual = (mw @ pb['thigh_l'].head + mw @ pb['thigh_r'].head) / 2
+        raiz.location = Vector(raiz.location) + (Vector(p['quadril_alvo']) - atual)
     # Equipamento. Barra presa ao corpo (agachamento) ou solta, com posição própria.
     if 'barra' in objs and 'barra_presa' in cfg:
         bpy.context.view_layer.update()
@@ -564,9 +643,19 @@ def aplicar(rig, h, cfg, p, objs, pegadas, quadro):
             o.keyframe_insert('scale', frame=quadro)
 
 
+def contornos(h):
+    humano.contorno(h, 0.0055)
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and o is not h and o.name != 'chao' and not o.name.startswith('cabo'):
+            d = max(o.dimensions)
+            if d > 0.03:
+                humano.contorno(o, 0.004)
+
+
 def montar(cfg, previa=False):
     limpar()
     CABOS.clear()
+    humano.ESTILO['nome'] = cfg.get('estilo', 'realista')
     h, rig = humano.criar_humano(cfg.get('corpo', 'masculino'))
     humano.destacar(h, cfg['principais'], cfg['secundarios'])
     pegadas = {lado: medir_pegada(h, rig, lado) for lado in ('l', 'r')}
@@ -613,11 +702,26 @@ def montar(cfg, previa=False):
         poses.append({**(poses[-1] if poses else {}), **q})
     cfg = dict(cfg, poses=poses)
     sc = bpy.context.scene
+    if cfg.get('motor') == 'angulos':
+        # Ritmo de verdade: desce devagar, pausa curta, sobe mais rápido, pausa em cima.
+        ritmo = cfg['ritmo']
+        total = round(sum(d for _, d in ritmo) * FPS)
+        sc.frame_start, sc.frame_end = 1, total
+        base = cfg['poses'][0]
+        for f in range(total):
+            s_ = movimento.fase(ritmo, f / FPS)
+            p = {**base, **movimento.pose_em_pe(cfg, s_)}
+            aplicar(rig, h, cfg, p, objs, pegadas, f + 1)
+        if humano.ESTILO['nome'] == 'ilustrado':
+            contornos(h)
+        return h, rig, total
     total = round(cfg['duracao'] * FPS)
     sc.frame_start, sc.frame_end = 1, total
     for f in range(total):
         p = pose_em(cfg['poses'], cfg.get('modo', 'ida-e-volta'), f / total)
         aplicar(rig, h, cfg, p, objs, pegadas, f + 1)
+    if humano.ESTILO['nome'] == 'ilustrado':
+        contornos(h)
     # Interpolação linear entre as chaves (cada quadro já tem a sua).
     for o in bpy.data.objects:
         if o.animation_data and o.animation_data.action:

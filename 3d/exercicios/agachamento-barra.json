@@ -1,7 +1,26 @@
 {
   "id": "agachamento-barra",
-  "duracao": 3.4,
-  "modo": "ida-e-volta",
+  "estilo": "ilustrado",
+  "motor": "angulos",
+  "modo": "ritmo",
+  "ritmo": [
+    [
+      "desce",
+      1.5
+    ],
+    [
+      "pausa",
+      0.2
+    ],
+    [
+      "sobe",
+      1.0
+    ],
+    [
+      "pausa",
+      0.5
+    ]
+  ],
   "principais": [
     "quadriceps",
     "gluteos"
@@ -13,16 +32,16 @@
   ],
   "camera": {
     "pos": [
-      -2.3,
-      1.35,
-      1.4
+      -2.75,
+      -1.55,
+      1.2
     ],
     "alvo": [
       0,
-      0.12,
-      0.74
+      0.02,
+      0.82
     ],
-    "lente": 45
+    "lente": 50
   },
   "equipamento": [
     {
@@ -39,47 +58,30 @@
       -0.085
     ]
   },
+  "angulos": {
+    "pes": {
+      "largura": 0.2,
+      "y": -0.02,
+      "abertura": 15
+    },
+    "equilibrio": "barra",
+    "fases": [
+      {
+        "joelho": 0,
+        "quadril": 0,
+        "olhar": 0,
+        "coluna": 0.12
+      },
+      {
+        "joelho": 118,
+        "quadril": 114,
+        "olhar": 18,
+        "coluna": 0.1
+      }
+    ]
+  },
   "poses": [
     {
-      "raiz": [
-        0,
-        0,
-        0
-      ],
-      "bacia": 0,
-      "tronco": 0,
-      "pescoco": 0,
-      "cabeca": 0,
-      "pe_l": [
-        0.2,
-        -0.02,
-        0.071
-      ],
-      "pe_r": [
-        -0.2,
-        -0.02,
-        0.071
-      ],
-      "pe_l_giro": [
-        0,
-        0,
-        14
-      ],
-      "pe_r_giro": [
-        0,
-        0,
-        -14
-      ],
-      "joelho_l": [
-        0.5,
-        -1.0,
-        0.5
-      ],
-      "joelho_r": [
-        -0.5,
-        -1.0,
-        0.5
-      ],
       "cotovelo_l": [
         0.7,
         0.6,
@@ -94,37 +96,6 @@
       "pega_r": -0.4,
       "sentido_l": 1,
       "sentido_r": -1
-    },
-    {
-      "raiz": [
-        0,
-        0.24,
-        -0.45
-      ],
-      "bacia": 32,
-      "tronco": 10,
-      "pescoco": -14,
-      "cabeca": -16,
-      "pe_l": [
-        0.2,
-        -0.02,
-        0.071
-      ],
-      "pe_r": [
-        -0.2,
-        -0.02,
-        0.071
-      ],
-      "joelho_l": [
-        0.6,
-        -1.0,
-        0.45
-      ],
-      "joelho_r": [
-        -0.6,
-        -1.0,
-        0.45
-      ]
     }
   ]
 }
