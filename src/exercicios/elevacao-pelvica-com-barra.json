@@ -36,7 +36,108 @@
     "ponte-de-gluteos-unilateral"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "raiz": "pescoco",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        206,
+        275
+      ],
+      "pe-direito": [
+        206,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "banco",
+        "presoEm": "chao",
+        "pos": [
+          62,
+          236
+        ]
+      },
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": {
+              "junta": "quadril",
+              "desloc": [
+                2,
+                -16
+              ]
+            },
+            "r": 15,
+            "cor": "claro"
+          },
+          {
+            "de": {
+              "junta": "quadril",
+              "desloc": [
+                2,
+                -16
+              ]
+            },
+            "r": 9,
+            "cor": "escuro"
+          },
+          {
+            "de": {
+              "junta": "quadril",
+              "desloc": [
+                2,
+                -16
+              ]
+            },
+            "r": 3,
+            "cor": "vazio"
+          }
+        ],
+        "naFrente": true
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          112,
+          226
+        ],
+        "angulos": {
+          "tronco": -134,
+          "torax": -150,
+          "cabeca": 200,
+          "braco": 40,
+          "antebraco": -20,
+          "mao": -20
+        }
+      },
+      {
+        "raiz": [
+          112,
+          226
+        ],
+        "angulos": {
+          "tronco": -180,
+          "torax": -182,
+          "cabeca": 190,
+          "braco": 10,
+          "antebraco": -44,
+          "mao": -44
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.6,
+      "subida": 1.6
+    }
   },
   "revisado": false
 }

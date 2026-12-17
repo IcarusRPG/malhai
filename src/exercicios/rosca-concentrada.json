@@ -35,7 +35,73 @@
     "rosca-martelo-com-halteres"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        176,
+        275
+      ],
+      "pe-direito": [
+        176,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "banco",
+        "presoEm": "chao",
+        "pos": [
+          110,
+          240
+        ]
+      },
+      {
+        "tipo": "halteres",
+        "presoEm": "maos",
+        "raio": 9,
+        "lado": "D"
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          122,
+          227
+        ],
+        "angulos": {
+          "tronco": -52,
+          "torax": -50,
+          "cabeca": -40,
+          "bracoD": 84,
+          "antebracoD": 82,
+          "maoD": 82,
+          "bracoE": 40,
+          "antebracoE": 10,
+          "maoE": 10
+        }
+      },
+      {
+        "raiz": [
+          122,
+          227
+        ],
+        "angulos": {
+          "antebracoD": -62,
+          "maoD": -62
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.4,
+      "subida": 1.8
+    },
+    "bracoAtras": true
   },
   "revisado": false
 }

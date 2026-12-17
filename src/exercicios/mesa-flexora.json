@@ -34,7 +34,130 @@
     "terra-romeno-halteres"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [],
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              62,
+              237
+            ],
+            "r": 5,
+            "cor": "claro",
+            "ate": [
+              212,
+              237
+            ]
+          },
+          {
+            "de": [
+              92,
+              242
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              92,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              190,
+              242
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              190,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              78,
+              282.5
+            ],
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": [
+              206,
+              282.5
+            ]
+          },
+          {
+            "de": {
+              "junta": "joelhoE",
+              "desloc": [
+                0,
+                0
+              ]
+            },
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": {
+              "junta": "joelhoE",
+              "desloc": [
+                40,
+                9
+              ],
+              "eixo": "tornozeloE"
+            }
+          },
+          {
+            "de": {
+              "junta": "joelhoE",
+              "desloc": [
+                40,
+                10
+              ],
+              "eixo": "tornozeloE"
+            },
+            "r": 6.5,
+            "cor": "claro"
+          }
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          130,
+          226
+        ],
+        "angulos": {
+          "tronco": -2,
+          "torax": -2,
+          "cabeca": -4,
+          "coxa": 180,
+          "canela": 180,
+          "pe": 100,
+          "braco": 70,
+          "antebraco": 30,
+          "mao": 30
+        }
+      },
+      {
+        "raiz": [
+          130,
+          226
+        ],
+        "angulos": {
+          "canela": 262,
+          "pe": 190
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.4,
+      "subida": 1.8
+    }
   },
   "revisado": false
 }

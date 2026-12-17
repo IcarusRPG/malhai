@@ -47,7 +47,24 @@ export type PontoFixo =
   | 'ponta-pe-esquerdo' | 'ponta-pe-direito'
   | 'mao-esquerda' | 'mao-direita'
 
-export type TipoEquipamento = 'barra' | 'halteres' | 'banco' | 'esteira' | 'polia' | 'parede'
+export type TipoEquipamento = 'barra' | 'halteres' | 'banco' | 'esteira' | 'polia' | 'parede' | 'maquina'
+
+/**
+ * Ponto de uma peça de máquina: fixo na cena ou preso a uma junta, com deslocamento opcional.
+ * Com "eixo", o deslocamento gira junto com o osso: x vai da junta para o eixo, y é perpendicular.
+ */
+export type PontoPeca = Vec | { junta: Junta; desloc?: Vec; eixo?: Junta }
+
+/**
+ * Peça de máquina: uma barra (de → ate) ou um círculo (só "de"), com raio.
+ * "claro" é a parte que a pessoa toca (estofado, pegador, peso), "escuro" a estrutura, "cabo" um cabo fino.
+ */
+export interface PecaMaquina {
+  de: PontoPeca
+  ate?: PontoPeca
+  r: number
+  cor?: 'claro' | 'escuro' | 'cabo' | 'vazio'
+}
 
 export interface Equipamento {
   tipo: TipoEquipamento
@@ -64,6 +81,10 @@ export interface Equipamento {
   /** Polia: topo do assento e do apoio dos joelhos (máquina sentada). */
   assento?: Vec
   apoioJoelhos?: Vec
+  /** Máquina: peças fixas e peças que acompanham as juntas. */
+  pecas?: PecaMaquina[]
+  /** Máquina desenhada na frente do corpo (ex.: kettlebell nas mãos, rolo sobre a canela). */
+  naFrente?: boolean
 }
 
 /**
@@ -169,6 +190,8 @@ export interface EquipamentoNoQuadro {
   curso?: number
   assento?: Vec
   apoioJoelhos?: Vec
+  pecas?: { a: Vec; b?: Vec; r: number; cor: NonNullable<PecaMaquina['cor']> }[]
+  naFrente?: boolean
 }
 
 export interface Quadro {

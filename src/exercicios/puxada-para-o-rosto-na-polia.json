@@ -32,7 +32,82 @@
     "crucifixo-invertido-com-halteres"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        96,
+        275
+      ],
+      "pe-direito": [
+        124,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "polia",
+        "presoEm": "chao",
+        "pos": [
+          206,
+          126
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          112,
+          186
+        ],
+        "angulos": {
+          "tronco": -96,
+          "torax": -96,
+          "cabeca": -92,
+          "mao": 0
+        },
+        "alvos": {
+          "punhoE": [
+            164,
+            134
+          ],
+          "punhoD": [
+            164,
+            134
+          ]
+        }
+      },
+      {
+        "raiz": [
+          112,
+          186
+        ],
+        "angulos": {
+          "tronco": -98,
+          "torax": -98,
+          "mao": -10
+        },
+        "alvos": {
+          "punhoE": [
+            124,
+            112
+          ],
+          "punhoD": [
+            124,
+            112
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.5,
+      "subida": 1.6
+    }
   },
   "revisado": false
 }

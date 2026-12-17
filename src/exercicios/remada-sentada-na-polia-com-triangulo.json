@@ -35,7 +35,146 @@
     "remada-curvada"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        176,
+        252
+      ],
+      "pe-direito": [
+        176,
+        252
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "polia",
+        "presoEm": "chao",
+        "pos": [
+          200,
+          238
+        ],
+        "pecas": [
+          {
+            "de": [
+              80,
+              262
+            ],
+            "r": 4.5,
+            "cor": "claro",
+            "ate": [
+              124,
+              262
+            ]
+          },
+          {
+            "de": [
+              102,
+              266
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              102,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              84,
+              282.5
+            ],
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": [
+              216,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              186,
+              240
+            ],
+            "r": 4,
+            "cor": "claro",
+            "ate": [
+              186,
+              266
+            ]
+          },
+          {
+            "de": [
+              186,
+              266
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              186,
+              282.5
+            ]
+          }
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          102,
+          250
+        ],
+        "angulos": {
+          "tronco": -64,
+          "torax": -64,
+          "cabeca": -50,
+          "pe": -70,
+          "mao": -10
+        },
+        "alvos": {
+          "punhoE": [
+            164,
+            226
+          ],
+          "punhoD": [
+            164,
+            226
+          ]
+        }
+      },
+      {
+        "raiz": [
+          102,
+          250
+        ],
+        "angulos": {
+          "tronco": -94,
+          "torax": -94,
+          "cabeca": -90,
+          "mao": 0
+        },
+        "alvos": {
+          "punhoE": [
+            126,
+            232
+          ],
+          "punhoD": [
+            126,
+            232
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.4,
+      "pausa": 0.4,
+      "subida": 1.8
+    }
   },
   "revisado": false
 }

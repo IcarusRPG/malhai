@@ -32,7 +32,60 @@
     "rosca-direta"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        145,
+        275
+      ],
+      "pe-direito": [
+        145,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "halteres",
+        "presoEm": "maos",
+        "raio": 9
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          146,
+          183.6
+        ],
+        "angulos": {
+          "tronco": -90,
+          "torax": -90,
+          "cabeca": -90,
+          "braco": 92,
+          "antebraco": 82,
+          "mao": 82
+        }
+      },
+      {
+        "raiz": [
+          146,
+          183.6
+        ],
+        "angulos": {
+          "antebraco": -55,
+          "mao": -40
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.3,
+      "subida": 1.8
+    }
   },
   "revisado": false
 }

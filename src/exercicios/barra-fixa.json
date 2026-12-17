@@ -35,7 +35,112 @@
     "puxada-polia"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "mao-esquerda",
+      "mao-direita"
+    ],
+    "apoios": {
+      "mao-esquerda": [
+        150,
+        56
+      ],
+      "mao-direita": [
+        150,
+        56
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              150,
+              50
+            ],
+            "r": 4.5,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              70,
+              50
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              232,
+              50
+            ]
+          },
+          {
+            "de": [
+              70,
+              50
+            ],
+            "r": 4,
+            "cor": "escuro",
+            "ate": [
+              70,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              232,
+              50
+            ],
+            "r": 4,
+            "cor": "escuro",
+            "ate": [
+              232,
+              282.5
+            ]
+          }
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          146,
+          164
+        ],
+        "angulos": {
+          "tronco": -88,
+          "torax": -88,
+          "cabeca": -90,
+          "braco": -86,
+          "antebraco": -88,
+          "mao": -90,
+          "coxa": 96,
+          "canela": 118,
+          "pe": 60
+        }
+      },
+      {
+        "raiz": [
+          134,
+          128
+        ],
+        "angulos": {
+          "tronco": -80,
+          "torax": -78,
+          "cabeca": -72,
+          "coxa": 100,
+          "canela": 124,
+          "pe": 64
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.4,
+      "pausa": 0.3,
+      "subida": 2.0
+    }
   },
   "revisado": false
 }

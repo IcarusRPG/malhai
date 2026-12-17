@@ -32,7 +32,59 @@
     "desenvolvimento-halteres"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "equipamentos": [
+      {
+        "tipo": "halteres",
+        "presoEm": "maos"
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          150,
+          178.2
+        ],
+        "angulos": {
+          "coxaE": 90,
+          "coxaD": 90,
+          "canelaE": 90,
+          "canelaD": 90,
+          "peE": 78,
+          "peD": 102,
+          "bracoD": 100,
+          "antebracoD": 102,
+          "maoD": 102,
+          "bracoE": 80,
+          "antebracoE": 78,
+          "maoE": 78
+        }
+      },
+      {
+        "raiz": [
+          150,
+          178.2
+        ],
+        "angulos": {
+          "bracoD": 178,
+          "antebracoD": 184,
+          "maoD": 184,
+          "bracoE": 2,
+          "antebracoE": -4,
+          "maoE": -4
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.3,
+      "subida": 1.8
+    }
   },
   "revisado": false
 }

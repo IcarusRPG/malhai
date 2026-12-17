@@ -32,7 +32,156 @@
     "panturrilha-em-pe"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "ponta-pe-esquerdo",
+      "ponta-pe-direito"
+    ],
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              92,
+              232
+            ],
+            "r": 4.5,
+            "cor": "claro",
+            "ate": [
+              140,
+              232
+            ]
+          },
+          {
+            "de": [
+              116,
+              236
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              116,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              92,
+              282.5
+            ],
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": [
+              210,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              186,
+              262
+            ],
+            "r": 4,
+            "cor": "escuro",
+            "ate": [
+              214,
+              262
+            ]
+          },
+          {
+            "de": [
+              200,
+              262
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              200,
+              282.5
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": {
+              "junta": "joelhoD",
+              "desloc": [
+                -18,
+                -9
+              ]
+            },
+            "r": 5,
+            "cor": "claro",
+            "ate": {
+              "junta": "joelhoD",
+              "desloc": [
+                2,
+                -9
+              ]
+            }
+          },
+          {
+            "de": {
+              "junta": "joelhoD",
+              "desloc": [
+                2,
+                -9
+              ]
+            },
+            "r": 3,
+            "cor": "escuro",
+            "ate": {
+              "junta": "joelhoD",
+              "desloc": [
+                30,
+                -9
+              ]
+            }
+          }
+        ],
+        "naFrente": true
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          114,
+          221
+        ],
+        "angulos": {
+          "tronco": -90,
+          "torax": -90,
+          "cabeca": -90,
+          "coxa": 0,
+          "canela": 90,
+          "pe": 4,
+          "braco": 70,
+          "antebraco": 20,
+          "mao": 20
+        }
+      },
+      {
+        "raiz": [
+          114,
+          221
+        ],
+        "angulos": {
+          "pe": 46
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.0,
+      "pausa": 0.5,
+      "subida": 1.6
+    }
   },
   "revisado": false
 }

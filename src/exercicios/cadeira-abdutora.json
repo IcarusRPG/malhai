@@ -32,7 +32,171 @@
     "elevacao-quadril"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [],
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              118,
+              196
+            ],
+            "r": 5,
+            "cor": "claro",
+            "ate": [
+              182,
+              196
+            ]
+          },
+          {
+            "de": [
+              150,
+              201
+            ],
+            "r": 3.5,
+            "cor": "escuro",
+            "ate": [
+              150,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              118,
+              282.5
+            ],
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": [
+              182,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              104,
+              282.5
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              104,
+              100
+            ]
+          },
+          {
+            "de": [
+              196,
+              282.5
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              196,
+              100
+            ]
+          },
+          {
+            "de": [
+              104,
+              100
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              196,
+              100
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": {
+              "junta": "joelhoD",
+              "desloc": [
+                -8,
+                -10
+              ]
+            },
+            "r": 5,
+            "cor": "claro",
+            "ate": {
+              "junta": "joelhoD",
+              "desloc": [
+                -8,
+                8
+              ]
+            }
+          },
+          {
+            "de": {
+              "junta": "joelhoE",
+              "desloc": [
+                8,
+                -10
+              ]
+            },
+            "r": 5,
+            "cor": "claro",
+            "ate": {
+              "junta": "joelhoE",
+              "desloc": [
+                8,
+                8
+              ]
+            }
+          }
+        ],
+        "naFrente": true
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          150,
+          182
+        ],
+        "angulos": {
+          "coxaD": 98,
+          "coxaE": 82,
+          "canelaD": 92,
+          "canelaE": 88,
+          "peD": 150,
+          "peE": 30,
+          "bracoD": 104,
+          "antebracoD": 110,
+          "maoD": 110,
+          "bracoE": 76,
+          "antebracoE": 70,
+          "maoE": 70
+        }
+      },
+      {
+        "raiz": [
+          150,
+          182
+        ],
+        "angulos": {
+          "coxaD": 126,
+          "coxaE": 54,
+          "canelaD": 100,
+          "canelaE": 80
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.4,
+      "subida": 1.8
+    }
   },
   "revisado": false
 }

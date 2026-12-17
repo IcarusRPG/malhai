@@ -36,7 +36,102 @@
     "elevacao-quadril"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        150,
+        275
+      ],
+      "pe-direito": [
+        150,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "naFrente": true,
+        "pecas": [
+          {
+            "de": {
+              "junta": "maoD",
+              "desloc": [
+                0,
+                0
+              ]
+            },
+            "r": 9,
+            "cor": "claro"
+          },
+          {
+            "de": {
+              "junta": "maoD",
+              "desloc": [
+                0,
+                0
+              ]
+            },
+            "r": 3,
+            "cor": "vazio"
+          }
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          122,
+          200
+        ],
+        "angulos": {
+          "tronco": -26,
+          "torax": -26,
+          "cabeca": -16,
+          "braco": 104,
+          "antebraco": 104,
+          "mao": 104
+        }
+      },
+      {
+        "raiz": [
+          140,
+          190
+        ],
+        "angulos": {
+          "tronco": -60,
+          "torax": -60,
+          "cabeca": -60,
+          "braco": 60,
+          "antebraco": 58,
+          "mao": 58
+        }
+      },
+      {
+        "raiz": [
+          149,
+          184
+        ],
+        "angulos": {
+          "tronco": -90,
+          "torax": -90,
+          "cabeca": -88,
+          "braco": -4,
+          "antebraco": -6,
+          "mao": -6
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.1,
+      "descida": 0.7,
+      "pausa": 0.15,
+      "subida": 0.7
+    }
   },
   "revisado": false
 }

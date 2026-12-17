@@ -33,7 +33,160 @@
     "supino-reto-com-halteres"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              30,
+              282.5
+            ],
+            "r": 4,
+            "cor": "escuro",
+            "ate": [
+              30,
+              50
+            ]
+          },
+          {
+            "de": [
+              270,
+              282.5
+            ],
+            "r": 4,
+            "cor": "escuro",
+            "ate": [
+              270,
+              50
+            ]
+          },
+          {
+            "de": [
+              30,
+              60
+            ],
+            "r": 5,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              270,
+              60
+            ],
+            "r": 5,
+            "cor": "claro"
+          },
+          {
+            "de": {
+              "junta": "maoD",
+              "desloc": [
+                0,
+                0
+              ]
+            },
+            "r": 1,
+            "cor": "cabo",
+            "ate": [
+              30,
+              60
+            ]
+          },
+          {
+            "de": {
+              "junta": "maoE",
+              "desloc": [
+                0,
+                0
+              ]
+            },
+            "r": 1,
+            "cor": "cabo",
+            "ate": [
+              270,
+              60
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": {
+              "junta": "maoD",
+              "desloc": [
+                0,
+                0
+              ]
+            },
+            "r": 3.5,
+            "cor": "claro"
+          },
+          {
+            "de": {
+              "junta": "maoE",
+              "desloc": [
+                0,
+                0
+              ]
+            },
+            "r": 3.5,
+            "cor": "claro"
+          }
+        ],
+        "naFrente": true
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          150,
+          178.2
+        ],
+        "angulos": {
+          "coxaE": 90,
+          "coxaD": 90,
+          "canelaE": 90,
+          "canelaD": 90,
+          "peE": 78,
+          "peD": 102,
+          "bracoD": 166,
+          "antebracoD": 176,
+          "maoD": 176,
+          "bracoE": 14,
+          "antebracoE": 4,
+          "maoE": 4
+        }
+      },
+      {
+        "raiz": [
+          150,
+          178.2
+        ],
+        "angulos": {
+          "bracoD": 66,
+          "antebracoD": 80,
+          "maoD": 80,
+          "bracoE": 114,
+          "antebracoE": 100,
+          "maoE": 100
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.4,
+      "pausa": 0.4,
+      "subida": 1.8
+    }
   },
   "revisado": false
 }

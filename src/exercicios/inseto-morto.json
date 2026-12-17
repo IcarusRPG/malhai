@@ -32,7 +32,73 @@
     "abdominal-curto"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ciclo",
+    "raiz": "pescoco",
+    "fixos": [],
+    "poses": [
+      {
+        "raiz": [
+          92,
+          268
+        ],
+        "angulos": {
+          "tronco": 180,
+          "torax": 180,
+          "cabeca": 180,
+          "braco": -90,
+          "antebraco": -90,
+          "mao": -90,
+          "coxa": -90,
+          "canela": 0,
+          "pe": -30
+        }
+      },
+      {
+        "raiz": [
+          92,
+          268
+        ],
+        "angulos": {
+          "bracoD": -164,
+          "antebracoD": -166,
+          "maoD": -168,
+          "coxaE": -14,
+          "canelaE": -12,
+          "peE": -40
+        }
+      },
+      {
+        "raiz": [
+          92,
+          268
+        ],
+        "angulos": {
+          "bracoD": -90,
+          "antebracoD": -90,
+          "maoD": -90,
+          "coxaE": -90,
+          "canelaE": 0,
+          "peE": -30
+        }
+      },
+      {
+        "raiz": [
+          92,
+          268
+        ],
+        "angulos": {
+          "bracoE": -164,
+          "antebracoE": -166,
+          "maoE": -168,
+          "coxaD": -14,
+          "canelaD": -12,
+          "peD": -40
+        }
+      }
+    ],
+    "tempos": {
+      "ciclo": 5.6
+    }
   },
   "revisado": false
 }

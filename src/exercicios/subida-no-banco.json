@@ -38,7 +38,87 @@
     "agachamento-bulgaro-com-halteres"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-direito": [
+        182,
+        226
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "banco",
+        "presoEm": "chao",
+        "pos": [
+          204,
+          236
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          140,
+          186
+        ],
+        "angulos": {
+          "tronco": -84,
+          "torax": -84,
+          "cabeca": -88,
+          "peE": 17.79,
+          "peD": 17.79
+        },
+        "alvos": {
+          "tornozeloE": [
+            128,
+            275
+          ]
+        }
+      },
+      {
+        "raiz": [
+          162,
+          150
+        ],
+        "angulos": {
+          "tronco": -80,
+          "torax": -82,
+          "peE": 60
+        },
+        "alvos": {
+          "tornozeloE": [
+            138,
+            236
+          ]
+        }
+      },
+      {
+        "raiz": [
+          180,
+          135
+        ],
+        "angulos": {
+          "tronco": -88,
+          "torax": -88,
+          "peE": 17.79
+        },
+        "alvos": {
+          "tornozeloE": [
+            176,
+            226
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.6,
+      "pausa": 0.3,
+      "subida": 1.6
+    }
   },
   "revisado": false
 }

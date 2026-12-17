@@ -34,7 +34,58 @@
     "elevacao-quadril"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-direito": [
+        205,
+        275
+      ]
+    },
+    "poses": [
+      {
+        "raiz": [
+          150,
+          268
+        ],
+        "angulos": {
+          "tronco": 180,
+          "torax": 180,
+          "cabeca": 180,
+          "braco": 8,
+          "antebraco": 8,
+          "mao": 8,
+          "coxaE": -30,
+          "canelaE": -30,
+          "peE": -60
+        }
+      },
+      {
+        "raiz": [
+          146,
+          234
+        ],
+        "angulos": {
+          "tronco": 148,
+          "torax": 150,
+          "cabeca": 170,
+          "braco": 14,
+          "antebraco": 10,
+          "mao": 8,
+          "coxaE": -32,
+          "canelaE": -32,
+          "peE": -62
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.6,
+      "subida": 1.6
+    }
   },
   "revisado": false
 }

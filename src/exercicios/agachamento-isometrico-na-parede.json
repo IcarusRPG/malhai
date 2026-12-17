@@ -33,7 +33,65 @@
     "agachamento-goblet-com-halter"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        164,
+        275
+      ],
+      "pe-direito": [
+        164,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "parede",
+        "presoEm": "chao",
+        "pos": [
+          92,
+          285
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          118,
+          229
+        ],
+        "angulos": {
+          "tronco": -90,
+          "torax": -90,
+          "cabeca": -90,
+          "coxa": 0,
+          "canela": 90,
+          "braco": 78,
+          "antebraco": 8,
+          "mao": 8
+        }
+      },
+      {
+        "raiz": [
+          118,
+          229
+        ],
+        "angulos": {
+          "torax": -91,
+          "cabeca": -93
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.2,
+      "descida": 1.8,
+      "pausa": 0.2,
+      "subida": 1.8
+    }
   },
   "revisado": false
 }

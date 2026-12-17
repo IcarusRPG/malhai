@@ -32,7 +32,69 @@
     "triceps-frances-com-halter"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        238,
+        275
+      ],
+      "pe-direito": [
+        238,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "banco",
+        "presoEm": "chao",
+        "pos": [
+          150,
+          240
+        ]
+      },
+      {
+        "tipo": "barra",
+        "presoEm": "maos",
+        "raio": 13
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          185,
+          226.5
+        ],
+        "angulos": {
+          "tronco": 180,
+          "torax": 180,
+          "cabeca": 180,
+          "braco": -98,
+          "antebraco": -98,
+          "mao": -98
+        }
+      },
+      {
+        "raiz": [
+          185,
+          226.5
+        ],
+        "angulos": {
+          "antebraco": -232,
+          "mao": -232
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.8,
+      "pausa": 0.3,
+      "subida": 1.2
+    },
+    "bracoAtras": true
   },
   "revisado": false
 }

@@ -446,7 +446,12 @@ export function montarCena(ex: Exercicio, q: Quadro, opcoes: Opcoes): Cena {
           formas.push({ d: capsula([jx - 6, jy], [jx + 6, jy], 4.5, 4.5), cor: CORES.destaque })
           formas.push({ d: capsula([jx + 6, jy], [torre, jy - 4], 2, 2), cor: LARANJA_ESCURO })
         }
-      } else if (eq.tipo === 'esteira') {
+      }
+      if (eq.pecas) {
+        const COR = { claro: CORES.destaque, escuro: LARANJA_ESCURO, cabo: CORES.linhaClara, vazio: CORES.fundo }
+        for (const pc of eq.pecas) formas.push({ d: pc.b ? capsula(pc.a, pc.b, pc.r, pc.r) : circulo(pc.a, pc.r), cor: COR[pc.cor] })
+      }
+      if (eq.tipo === 'esteira') {
         // pos = começo da lona, na altura onde os pés pisam. A pessoa corre para a direita.
         const [x0, x1] = [x - 100, x + 78]
         formas.push({ d: capsula([x0, y + 5.5], [x1, y + 5.5], 5.5, 5.5), cor: LARANJA_ESCURO })
@@ -473,8 +478,8 @@ export function montarCena(ex: Exercicio, q: Quadro, opcoes: Opcoes): Cena {
     sombras: cs.flatMap((c) => c.sombras ?? []),
     destaques: cs.flatMap((c) => c.destaques),
   })
-  const parados = q.equipamentos.filter((e) => e.parado)
-  const presos = q.equipamentos.filter((e) => !e.parado)
+  const parados = q.equipamentos.filter((e) => e.parado && !e.naFrente)
+  const presos = q.equipamentos.filter((e) => !e.parado || e.naFrente)
   const camadaSe = (lista: Quadro['equipamentos']) => (lista.length ? [desenharEquip(lista)] : [])
   if (vista === 'lateral') {
     // A pessoa olha para a direita: o lado direito fica perto de quem vê, o esquerdo atrás, em cinza.

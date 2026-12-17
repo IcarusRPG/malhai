@@ -31,7 +31,129 @@
     "panturrilha-sentado-na-maquina"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "ponta-pe-esquerdo",
+      "ponta-pe-direito"
+    ],
+    "apoios": {
+      "ponta-pe-esquerdo": [
+        163.8,
+        280.5
+      ],
+      "ponta-pe-direito": [
+        163.8,
+        280.5
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              116,
+              282.5
+            ],
+            "r": 4,
+            "cor": "escuro",
+            "ate": [
+              116,
+              70
+            ]
+          },
+          {
+            "de": [
+              104,
+              282.5
+            ],
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": [
+              190,
+              282.5
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": {
+              "junta": "ombroD",
+              "desloc": [
+                -26,
+                -9
+              ]
+            },
+            "r": 3,
+            "cor": "escuro",
+            "ate": {
+              "junta": "ombroD",
+              "desloc": [
+                -4,
+                -9
+              ]
+            }
+          },
+          {
+            "de": {
+              "junta": "ombroD",
+              "desloc": [
+                -6,
+                -9
+              ]
+            },
+            "r": 5,
+            "cor": "claro",
+            "ate": {
+              "junta": "ombroD",
+              "desloc": [
+                8,
+                -9
+              ]
+            }
+          }
+        ],
+        "naFrente": true
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          146.7,
+          183.0
+        ],
+        "angulos": {
+          "tronco": -90,
+          "torax": -90,
+          "cabeca": -90,
+          "braco": 100,
+          "antebraco": -50,
+          "mao": -50,
+          "pe": 17.79
+        }
+      },
+      {
+        "raiz": [
+          154.4,
+          172.8
+        ],
+        "angulos": {
+          "pe": 58,
+          "tronco": -89
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.5,
+      "subida": 1.6
+    }
   },
   "revisado": false
 }

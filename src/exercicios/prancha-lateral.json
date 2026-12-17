@@ -33,7 +33,51 @@
     "prancha"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito",
+      "mao-direita"
+    ],
+    "poses": [
+      {
+        "raiz": [
+          170,
+          234.5
+        ],
+        "angulos": {
+          "tronco": -160,
+          "torax": -160,
+          "cabeca": -164,
+          "coxa": 20,
+          "canela": 20,
+          "pe": 22,
+          "bracoD": 90,
+          "antebracoD": 180,
+          "maoD": 180,
+          "bracoE": -60,
+          "antebracoE": -64,
+          "maoE": -64
+        }
+      },
+      {
+        "raiz": [
+          170,
+          232.5
+        ],
+        "angulos": {
+          "tronco": -159,
+          "torax": -159,
+          "cabeca": -163
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.2,
+      "descida": 1.8,
+      "pausa": 0.2,
+      "subida": 1.8
+    }
   },
   "revisado": false
 }

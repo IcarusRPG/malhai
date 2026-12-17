@@ -32,7 +32,61 @@
     "puxada-para-o-rosto-na-polia"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        158,
+        275
+      ],
+      "pe-direito": [
+        158,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "halteres",
+        "presoEm": "maos",
+        "raio": 9
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          124,
+          192
+        ],
+        "angulos": {
+          "tronco": -30,
+          "torax": -30,
+          "cabeca": -24,
+          "braco": 92,
+          "antebraco": 88,
+          "mao": 88
+        }
+      },
+      {
+        "raiz": [
+          124,
+          192
+        ],
+        "angulos": {
+          "braco": 152,
+          "antebraco": 142,
+          "mao": 142
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.4,
+      "subida": 1.8
+    }
   },
   "revisado": false
 }

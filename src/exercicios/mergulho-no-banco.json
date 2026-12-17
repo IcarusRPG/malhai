@@ -34,7 +34,73 @@
     "flexao-joelhos"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "mao-esquerda",
+      "mao-direita",
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "mao-esquerda": [
+        118,
+        232
+      ],
+      "mao-direita": [
+        118,
+        232
+      ],
+      "pe-esquerdo": [
+        206,
+        275
+      ],
+      "pe-direito": [
+        206,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "banco",
+        "presoEm": "chao",
+        "pos": [
+          64,
+          240
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          128,
+          227
+        ],
+        "angulos": {
+          "tronco": -90,
+          "torax": -90,
+          "cabeca": -88,
+          "mao": 180
+        }
+      },
+      {
+        "raiz": [
+          128,
+          254
+        ],
+        "angulos": {
+          "tronco": -88,
+          "torax": -88,
+          "cabeca": -86
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.6,
+      "pausa": 0.2,
+      "subida": 1.2
+    },
+    "bracoAtras": true
   },
   "revisado": false
 }

@@ -34,7 +34,112 @@
     "marcha-joelhos-altos"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ciclo",
+    "fixos": [
+      "mao-esquerda",
+      "mao-direita"
+    ],
+    "apoios": {
+      "mao-esquerda": [
+        186,
+        280.4
+      ],
+      "mao-direita": [
+        186,
+        280.4
+      ]
+    },
+    "poses": [
+      {
+        "raiz": [
+          140,
+          228
+        ],
+        "angulos": {
+          "tronco": -13,
+          "torax": -14,
+          "cabeca": -10,
+          "braco": 90,
+          "antebraco": 90,
+          "mao": 0,
+          "peE": 65,
+          "peD": 40
+        },
+        "alvos": {
+          "tornozeloE": [
+            60,
+            262
+          ],
+          "tornozeloD": [
+            112,
+            256
+          ]
+        }
+      },
+      {
+        "raiz": [
+          140,
+          229
+        ],
+        "angulos": {
+          "peE": 55,
+          "peD": 55
+        },
+        "alvos": {
+          "tornozeloE": [
+            84,
+            263
+          ],
+          "tornozeloD": [
+            84,
+            263
+          ]
+        }
+      },
+      {
+        "raiz": [
+          140,
+          228
+        ],
+        "angulos": {
+          "peE": 40,
+          "peD": 65
+        },
+        "alvos": {
+          "tornozeloE": [
+            112,
+            256
+          ],
+          "tornozeloD": [
+            60,
+            262
+          ]
+        }
+      },
+      {
+        "raiz": [
+          140,
+          229
+        ],
+        "angulos": {
+          "peE": 55,
+          "peD": 55
+        },
+        "alvos": {
+          "tornozeloE": [
+            84,
+            263
+          ],
+          "tornozeloD": [
+            84,
+            263
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "ciclo": 1.8
+    }
   },
   "revisado": false
 }

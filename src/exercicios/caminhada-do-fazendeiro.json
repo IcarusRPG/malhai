@@ -16,13 +16,14 @@
     "core",
     "gluteos"
   ],
-  "medida": "distancia",
+  "medida": "segundos",
   "passos": [
     "Coloque um halter pesado de cada lado dos pés.",
     "Agache com as costas retas e pegue os halteres.",
     "Fique em pé, com os ombros para trás e o abdômen firme.",
     "Caminhe em passos curtos, olhando para a frente.",
-    "Ao fim da distância, agache e solte os halteres no chão."
+    "Se o espaço acabar, vire com calma e volte.",
+    "No fim do tempo, agache e solte os halteres no chão."
   ],
   "errosComuns": [
     "Inclinar o corpo para um lado.",
@@ -35,7 +36,82 @@
     "prancha"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ciclo",
+    "fixos": [],
+    "equipamentos": [
+      {
+        "tipo": "halteres",
+        "presoEm": "maos",
+        "raio": 9
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          146,
+          182.4
+        ],
+        "angulos": {
+          "tronco": -89,
+          "torax": -90,
+          "cabeca": -90,
+          "coxaD": 68,
+          "canelaD": 88,
+          "peD": 2,
+          "coxaE": 110,
+          "canelaE": 118,
+          "peE": 32,
+          "braco": 91,
+          "antebraco": 90,
+          "mao": 90
+        }
+      },
+      {
+        "raiz": [
+          146,
+          182.0
+        ],
+        "angulos": {
+          "coxaD": 90,
+          "canelaD": 90,
+          "peD": 17.79,
+          "coxaE": 78,
+          "canelaE": 122,
+          "peE": 30
+        }
+      },
+      {
+        "raiz": [
+          146,
+          182.4
+        ],
+        "angulos": {
+          "coxaE": 68,
+          "canelaE": 88,
+          "peE": 2,
+          "coxaD": 110,
+          "canelaD": 118,
+          "peD": 32
+        }
+      },
+      {
+        "raiz": [
+          146,
+          182.0
+        ],
+        "angulos": {
+          "coxaE": 90,
+          "canelaE": 90,
+          "peE": 17.79,
+          "coxaD": 78,
+          "canelaD": 122,
+          "peD": 30
+        }
+      }
+    ],
+    "tempos": {
+      "ciclo": 1.4
+    }
   },
   "revisado": false
 }

@@ -32,7 +32,130 @@
     "leg-press-45"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [],
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              98,
+              229
+            ],
+            "r": 4.5,
+            "cor": "claro",
+            "ate": [
+              148,
+              229
+            ]
+          },
+          {
+            "de": [
+              102,
+              222
+            ],
+            "r": 5,
+            "cor": "claro",
+            "ate": [
+              96,
+              148
+            ]
+          },
+          {
+            "de": [
+              124,
+              234
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              124,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              100,
+              282.5
+            ],
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": [
+              170,
+              282.5
+            ]
+          },
+          {
+            "de": {
+              "junta": "joelhoD",
+              "desloc": [
+                0,
+                0
+              ]
+            },
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": {
+              "junta": "joelhoD",
+              "desloc": [
+                36,
+                -7
+              ],
+              "eixo": "tornozeloD"
+            }
+          },
+          {
+            "de": {
+              "junta": "joelhoD",
+              "desloc": [
+                36,
+                -8
+              ],
+              "eixo": "tornozeloD"
+            },
+            "r": 6.5,
+            "cor": "claro"
+          }
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          116,
+          218
+        ],
+        "angulos": {
+          "tronco": -96,
+          "torax": -96,
+          "cabeca": -90,
+          "coxa": 0,
+          "braco": 100,
+          "antebraco": 40,
+          "mao": 40,
+          "canela": 92,
+          "pe": 4
+        }
+      },
+      {
+        "raiz": [
+          116,
+          218
+        ],
+        "angulos": {
+          "canela": 6,
+          "pe": -78
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.4,
+      "subida": 1.8
+    }
   },
   "revisado": false
 }

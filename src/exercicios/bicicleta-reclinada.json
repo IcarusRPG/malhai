@@ -35,7 +35,225 @@
     "eliptico"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ciclo",
+    "fixos": [],
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              97,
+              236
+            ],
+            "r": 5,
+            "cor": "claro",
+            "ate": [
+              74,
+              184
+            ]
+          },
+          {
+            "de": [
+              96,
+              240
+            ],
+            "r": 5,
+            "cor": "claro",
+            "ate": [
+              130,
+              240
+            ]
+          },
+          {
+            "de": [
+              112,
+              244
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              112,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              112,
+              262
+            ],
+            "r": 4,
+            "cor": "escuro",
+            "ate": [
+              186,
+              238
+            ]
+          },
+          {
+            "de": [
+              186,
+              238
+            ],
+            "r": 3.5,
+            "cor": "escuro",
+            "ate": [
+              186,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              90,
+              282.5
+            ],
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": [
+              206,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              186,
+              238
+            ],
+            "r": 16,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              186,
+              238
+            ],
+            "r": 10,
+            "cor": "vazio"
+          },
+          {
+            "de": [
+              186,
+              238
+            ],
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": {
+              "junta": "tornozeloE",
+              "desloc": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "de": [
+              186,
+              238
+            ],
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": {
+              "junta": "tornozeloD",
+              "desloc": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          110,
+          232
+        ],
+        "angulos": {
+          "tronco": -115,
+          "torax": -115,
+          "cabeca": -100,
+          "braco": 70,
+          "antebraco": 10,
+          "mao": 10,
+          "peD": -20,
+          "peE": -20
+        },
+        "alvos": {
+          "tornozeloD": [
+            200.0,
+            238.0
+          ],
+          "tornozeloE": [
+            172.0,
+            238.0
+          ]
+        }
+      },
+      {
+        "raiz": [
+          110,
+          232
+        ],
+        "angulos": {
+          "peD": -5,
+          "peE": -35
+        },
+        "alvos": {
+          "tornozeloD": [
+            186.0,
+            252.0
+          ],
+          "tornozeloE": [
+            186.0,
+            224.0
+          ]
+        }
+      },
+      {
+        "raiz": [
+          110,
+          232
+        ],
+        "angulos": {
+          "peD": -20,
+          "peE": -20
+        },
+        "alvos": {
+          "tornozeloD": [
+            172.0,
+            238.0
+          ],
+          "tornozeloE": [
+            200.0,
+            238.0
+          ]
+        }
+      },
+      {
+        "raiz": [
+          110,
+          232
+        ],
+        "angulos": {
+          "peD": -35,
+          "peE": -5
+        },
+        "alvos": {
+          "tornozeloD": [
+            186.0,
+            224.0
+          ],
+          "tornozeloE": [
+            186.0,
+            252.0
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "ciclo": 1.6
+    }
   },
   "revisado": false
 }

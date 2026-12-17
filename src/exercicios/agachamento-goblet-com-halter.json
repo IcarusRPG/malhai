@@ -36,7 +36,79 @@
     "agachamento-barra"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        140,
+        275
+      ],
+      "pe-direito": [
+        140,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "halteres",
+        "presoEm": "maos",
+        "raio": 10,
+        "lado": "D"
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          146.7,
+          183.6
+        ],
+        "angulos": {
+          "tronco": -86,
+          "torax": -86,
+          "cabeca": -88,
+          "braco": 72,
+          "antebraco": -80,
+          "mao": -80
+        }
+      },
+      {
+        "raiz": [
+          131,
+          214
+        ],
+        "angulos": {
+          "tronco": -70,
+          "torax": -72,
+          "cabeca": -80,
+          "braco": 86,
+          "antebraco": -66,
+          "mao": -66
+        }
+      },
+      {
+        "raiz": [
+          118,
+          240
+        ],
+        "angulos": {
+          "tronco": -55,
+          "torax": -57,
+          "cabeca": -70,
+          "braco": 100,
+          "antebraco": -52,
+          "mao": -52
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 2.0,
+      "pausa": 0.3,
+      "subida": 1.4
+    }
   },
   "revisado": false
 }

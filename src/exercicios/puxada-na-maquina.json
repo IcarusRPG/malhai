@@ -34,7 +34,200 @@
     "barra-fixa-assistida-na-maquina"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [],
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              108,
+              247
+            ],
+            "r": 4.5,
+            "cor": "claro",
+            "ate": [
+              148,
+              247
+            ]
+          },
+          {
+            "de": [
+              128,
+              251
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              128,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              110,
+              282.5
+            ],
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": [
+              146,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              165,
+              212
+            ],
+            "r": 4.5,
+            "cor": "claro",
+            "ate": [
+              182,
+              212
+            ]
+          },
+          {
+            "de": [
+              190,
+              212
+            ],
+            "r": 3.5,
+            "cor": "escuro",
+            "ate": [
+              190,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              174,
+              212
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              190,
+              212
+            ]
+          },
+          {
+            "de": [
+              190,
+              40
+            ],
+            "r": 3.5,
+            "cor": "escuro",
+            "ate": [
+              190,
+              212
+            ]
+          },
+          {
+            "de": [
+              96,
+              40
+            ],
+            "r": 3.5,
+            "cor": "escuro",
+            "ate": [
+              190,
+              40
+            ]
+          },
+          {
+            "de": [
+              96,
+              40
+            ],
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": {
+              "junta": "maoD",
+              "desloc": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": {
+              "junta": "maoD",
+              "desloc": [
+                0,
+                0
+              ]
+            },
+            "r": 3.5,
+            "cor": "claro"
+          }
+        ],
+        "naFrente": true
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          130,
+          229
+        ],
+        "angulos": {
+          "tronco": -98,
+          "torax": -98,
+          "cabeca": -92,
+          "coxa": 0,
+          "canela": 90,
+          "pe": 17.79,
+          "mao": -90
+        },
+        "alvos": {
+          "punhoE": [
+            144,
+            124
+          ],
+          "punhoD": [
+            144,
+            124
+          ]
+        }
+      },
+      {
+        "raiz": [
+          130,
+          229
+        ],
+        "angulos": {
+          "tronco": -104,
+          "torax": -104,
+          "cabeca": -96,
+          "mao": -80
+        },
+        "alvos": {
+          "punhoE": [
+            148,
+            166
+          ],
+          "punhoD": [
+            148,
+            166
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.4,
+      "pausa": 0.3,
+      "subida": 1.8
+    }
   },
   "revisado": false
 }

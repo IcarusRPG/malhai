@@ -31,7 +31,63 @@
     "mergulho-no-banco"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        132.7,
+        275
+      ],
+      "pe-direito": [
+        160.7,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "polia",
+        "presoEm": "chao",
+        "pos": [
+          186,
+          50
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          138,
+          184
+        ],
+        "angulos": {
+          "tronco": -82,
+          "torax": -82,
+          "cabeca": -88,
+          "braco": 96,
+          "antebraco": -16,
+          "mao": -10
+        }
+      },
+      {
+        "raiz": [
+          138,
+          184
+        ],
+        "angulos": {
+          "antebraco": 84,
+          "mao": 84
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.3,
+      "subida": 1.6
+    }
   },
   "revisado": false
 }

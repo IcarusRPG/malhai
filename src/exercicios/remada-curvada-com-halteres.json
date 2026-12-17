@@ -36,7 +36,77 @@
     "remada-curvada"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        158,
+        275
+      ],
+      "pe-direito": [
+        158,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "halteres",
+        "presoEm": "maos",
+        "raio": 9
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          124,
+          192
+        ],
+        "angulos": {
+          "tronco": -30,
+          "torax": -30,
+          "cabeca": -24,
+          "mao": 90
+        },
+        "alvos": {
+          "punhoE": [
+            169.6,
+            225.5
+          ],
+          "punhoD": [
+            169.6,
+            225.5
+          ]
+        }
+      },
+      {
+        "raiz": [
+          124,
+          192
+        ],
+        "angulos": {
+          "mao": 100
+        },
+        "alvos": {
+          "punhoE": [
+            153.4,
+            191
+          ],
+          "punhoD": [
+            153.4,
+            191
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.0,
+      "pausa": 0.4,
+      "subida": 1.6
+    }
   },
   "revisado": false
 }

@@ -40,7 +40,75 @@
     "afundo"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-direito",
+      "ponta-pe-esquerdo"
+    ],
+    "apoios": {
+      "pe-direito": [
+        172,
+        275
+      ],
+      "ponta-pe-esquerdo": [
+        92,
+        233
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "banco",
+        "presoEm": "chao",
+        "pos": [
+          52,
+          240
+        ]
+      },
+      {
+        "tipo": "halteres",
+        "presoEm": "maos",
+        "raio": 9
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          150,
+          191
+        ],
+        "angulos": {
+          "tronco": -84,
+          "torax": -84,
+          "cabeca": -86,
+          "peE": 168,
+          "peD": 17.79,
+          "braco": 92,
+          "antebraco": 91,
+          "mao": 91
+        }
+      },
+      {
+        "raiz": [
+          140,
+          224
+        ],
+        "angulos": {
+          "tronco": -76,
+          "torax": -78,
+          "cabeca": -82,
+          "peE": 172,
+          "braco": 98,
+          "antebraco": 97,
+          "mao": 97
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 2.0,
+      "pausa": 0.3,
+      "subida": 1.6
+    }
   },
   "revisado": false
 }

@@ -32,7 +32,61 @@
     "remada-curvada-com-halteres"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "equipamentos": [
+      {
+        "tipo": "halteres",
+        "presoEm": "maos"
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          150,
+          178.2
+        ],
+        "angulos": {
+          "coxaE": 90,
+          "coxaD": 90,
+          "canelaE": 90,
+          "canelaD": 90,
+          "peE": 78,
+          "peD": 102,
+          "cabeca": -90,
+          "bracoD": 96,
+          "antebracoD": 96,
+          "maoD": 96,
+          "bracoE": 84,
+          "antebracoE": 84,
+          "maoE": 84
+        }
+      },
+      {
+        "raiz": [
+          150,
+          178.2
+        ],
+        "angulos": {
+          "cabeca": -90,
+          "bracoD": 88,
+          "antebracoD": 104,
+          "maoD": 96,
+          "bracoE": 92,
+          "antebracoE": 76,
+          "maoE": 84
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 0.9,
+      "pausa": 0.6,
+      "subida": 1.2
+    }
   },
   "revisado": false
 }

@@ -29,7 +29,46 @@
     "inseto-morto"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "raiz": "pescoco",
+    "fixos": [],
+    "poses": [
+      {
+        "raiz": [
+          92,
+          268
+        ],
+        "angulos": {
+          "tronco": 180,
+          "torax": 180,
+          "cabeca": 180,
+          "braco": 8,
+          "antebraco": 4,
+          "mao": 2,
+          "coxa": -90,
+          "canela": 0,
+          "pe": -30
+        }
+      },
+      {
+        "raiz": [
+          92,
+          268
+        ],
+        "angulos": {
+          "tronco": 168,
+          "coxa": -138,
+          "canela": -52,
+          "pe": -80
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.3,
+      "subida": 1.6
+    }
   },
   "revisado": false
 }

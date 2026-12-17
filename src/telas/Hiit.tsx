@@ -34,11 +34,20 @@ function OpcaoSemSalto({ config, original, mudar }: { config: BlocoHiit; origina
     const ligado = config.exercicioId === alternativo.id
     return <Alternar rotulo="Versão sem saltos" ligado={ligado} aoMudar={(v) => mudar({ exercicioId: v ? alternativo.id : original.exercicioId })} />
   }
-  if (ex?.impacto === 'baixo') return null
+  if (!ex || ex.impacto === 'baixo') return null
+  // Sem saltos: a primeira alternativa de baixo impacto do próprio exercício; se não houver, a explicação geral.
+  const troca = ex.alternativas.map(porId).find((a) => a && a.impacto === 'baixo' && a.equipamento.length === 0)
+  if (troca && config.exercicioId !== 'polichinelo') {
+    return <p className="texto-2 pequeno">Sem saltos: troque por {troca.nome.toLowerCase()}, no mesmo tempo de esforço, no seu ritmo.</p>
+  }
   return <p className="texto-2 pequeno">{SEM_SALTO_TEXTO}</p>
 }
 
 const NOME_FASE: Record<Tipo, string> = { preparo: 'Prepare-se', esforco: 'Esforço', descanso: 'Descanso' }
+
+/** No HIIT avulso entram os exercícios sem equipamento: os de repetição e os de cardio (como os tiros de corrida). */
+const servePraHiit = (e: (typeof EXERCICIOS)[number]) =>
+  e.equipamento.length === 0 && (e.medida === 'repeticoes' || e.grupo === 'cardio')
 
 const PADRAO: BlocoHiit = { exercicioId: 'polichinelo', preparo: 10, esforco: 30, descanso: 30, rodadas: 8 }
 
@@ -144,7 +153,7 @@ function HiitTela({ inicial, doTreino }: { inicial: BlocoHiit; doTreino: boolean
           <label className="campo">
             <span className="campo-rotulo">Exercício</span>
             <select value={config.exercicioId} onChange={(e) => mudar({ exercicioId: e.target.value })}>
-              {EXERCICIOS.filter((e) => e.equipamento.length === 0 && e.medida === 'repeticoes').map((e) => (
+              {EXERCICIOS.filter(servePraHiit).map((e) => (
                 <option key={e.id} value={e.id}>{e.nome}</option>
               ))}
             </select>

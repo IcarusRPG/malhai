@@ -36,7 +36,70 @@
     "flexao"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        238,
+        275
+      ],
+      "pe-direito": [
+        238,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "banco",
+        "presoEm": "chao",
+        "pos": [
+          150,
+          240
+        ]
+      },
+      {
+        "tipo": "halteres",
+        "presoEm": "maos",
+        "raio": 9
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          185,
+          226.5
+        ],
+        "angulos": {
+          "tronco": 180,
+          "torax": 180,
+          "cabeca": 180,
+          "braco": -90,
+          "antebraco": -90,
+          "mao": -90
+        }
+      },
+      {
+        "raiz": [
+          185,
+          226.5
+        ],
+        "angulos": {
+          "braco": 50,
+          "antebraco": -90,
+          "mao": -90
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.8,
+      "pausa": 0.3,
+      "subida": 1.2
+    },
+    "bracoAtras": true
   },
   "revisado": false
 }

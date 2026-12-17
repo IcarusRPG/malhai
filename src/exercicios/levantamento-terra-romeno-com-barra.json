@@ -37,7 +37,64 @@
     "elevacao-pelvica-com-barra"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        150,
+        275
+      ],
+      "pe-direito": [
+        150,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "barra",
+        "presoEm": "maos",
+        "raio": 15
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          149,
+          184
+        ],
+        "angulos": {
+          "tronco": -88,
+          "torax": -88,
+          "cabeca": -88,
+          "braco": 92,
+          "antebraco": 92,
+          "mao": 92
+        }
+      },
+      {
+        "raiz": [
+          118,
+          191
+        ],
+        "angulos": {
+          "tronco": -24,
+          "torax": -24,
+          "cabeca": -14,
+          "braco": 90,
+          "antebraco": 90,
+          "mao": 90
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 2.0,
+      "pausa": 0.3,
+      "subida": 1.6
+    }
   },
   "revisado": false
 }

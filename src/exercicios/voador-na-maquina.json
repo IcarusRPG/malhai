@@ -33,7 +33,189 @@
     "crossover-na-polia"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [],
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              118,
+              196
+            ],
+            "r": 5,
+            "cor": "claro",
+            "ate": [
+              182,
+              196
+            ]
+          },
+          {
+            "de": [
+              150,
+              201
+            ],
+            "r": 3.5,
+            "cor": "escuro",
+            "ate": [
+              150,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              118,
+              282.5
+            ],
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": [
+              182,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              104,
+              282.5
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              104,
+              100
+            ]
+          },
+          {
+            "de": [
+              196,
+              282.5
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              196,
+              100
+            ]
+          },
+          {
+            "de": [
+              104,
+              100
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              196,
+              100
+            ]
+          },
+          {
+            "de": [
+              128,
+              104
+            ],
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": {
+              "junta": "maoD",
+              "desloc": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "de": [
+              172,
+              104
+            ],
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": {
+              "junta": "maoE",
+              "desloc": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": {
+              "junta": "maoD",
+              "desloc": [
+                0,
+                0
+              ]
+            },
+            "r": 4,
+            "cor": "claro"
+          },
+          {
+            "de": {
+              "junta": "maoE",
+              "desloc": [
+                0,
+                0
+              ]
+            },
+            "r": 4,
+            "cor": "claro"
+          }
+        ],
+        "naFrente": true
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          150,
+          182
+        ],
+        "angulos": {
+          "coxaD": 104,
+          "coxaE": 76,
+          "canelaD": 92,
+          "canelaE": 88,
+          "peD": 140,
+          "peE": 40,
+          "bracoD": 182,
+          "antebracoD": 192,
+          "maoD": 192,
+          "bracoE": -2,
+          "antebracoE": -12,
+          "maoE": -12
+        }
+      },
+      {
+        "raiz": [
+          150,
+          182
+        ],
+        "angulos": {
+          "bracoD": 64,
+          "antebracoD": 78,
+          "maoD": 78,
+          "bracoE": 116,
+          "antebracoE": 102,
+          "maoE": 102
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.4,
+      "pausa": 0.4,
+      "subida": 1.8
+    }
   },
   "revisado": false
 }

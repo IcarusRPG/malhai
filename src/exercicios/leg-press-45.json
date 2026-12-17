@@ -37,7 +37,170 @@
     "agachamento-goblet-com-halter"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [],
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              95,
+              251
+            ],
+            "r": 5,
+            "cor": "claro",
+            "ate": [
+              43,
+              226
+            ]
+          },
+          {
+            "de": [
+              95,
+              252
+            ],
+            "r": 5,
+            "cor": "claro",
+            "ate": [
+              124,
+              252
+            ]
+          },
+          {
+            "de": [
+              110,
+              256
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              110,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              60,
+              232
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              60,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              50,
+              282.5
+            ],
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": [
+              250,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              166,
+              214
+            ],
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": [
+              262,
+              118
+            ]
+          },
+          {
+            "de": [
+              238,
+              142
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              238,
+              282.5
+            ]
+          },
+          {
+            "de": {
+              "junta": "tornozeloD",
+              "desloc": [
+                15,
+                4
+              ]
+            },
+            "r": 4.5,
+            "cor": "claro",
+            "ate": {
+              "junta": "tornozeloD",
+              "desloc": [
+                -7,
+                -24
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          104,
+          240
+        ],
+        "angulos": {
+          "tronco": -155,
+          "torax": -155,
+          "cabeca": -140,
+          "pe": -125,
+          "braco": 40,
+          "antebraco": 10,
+          "mao": 10
+        },
+        "alvos": {
+          "tornozeloE": [
+            164,
+            180
+          ],
+          "tornozeloD": [
+            164,
+            180
+          ]
+        }
+      },
+      {
+        "raiz": [
+          104,
+          240
+        ],
+        "angulos": {
+          "pe": -110
+        },
+        "alvos": {
+          "tornozeloE": [
+            138,
+            206
+          ],
+          "tornozeloD": [
+            138,
+            206
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 2.0,
+      "pausa": 0.3,
+      "subida": 1.4
+    }
   },
   "revisado": false
 }

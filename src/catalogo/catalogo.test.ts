@@ -4,7 +4,8 @@ const ENTREGUE = Object.values(import.meta.glob<string>('../../../catalogo_exerc
 import { ATIVIDADES, CATALOGO, ehTecnico, GRUPOS_QUE_PUXAM, itemDoCatalogo, lerCatalogo } from '.'
 import { CATALOGO_REGRAS, EXERCICIOS, FORA_DO_CATALOGO, instrucoesCompletas, TODOS } from '../exercicios'
 
-const MEDIDA: Record<string, string> = { repeticoes: 'repeticoes', segundos: 'segundos' }
+// O app ainda não mede distância: o que o catálogo mede em distância é feito por tempo.
+const MEDIDA: Record<string, string> = { repeticoes: 'repeticoes', segundos: 'segundos', distancia: 'segundos' }
 
 describe('catálogo oficial', () => {
   test('tem 444 itens, sem id repetido: 428 exercícios e 16 atividades', () => {
@@ -37,8 +38,10 @@ describe('catálogo oficial', () => {
     }
   })
 
-  test('para o usuário aparecem só os 20 da onda 1, que estão prontos', () => {
-    expect(EXERCICIOS.map((e) => e.id).sort()).toEqual(CATALOGO.filter((i) => i.onda === 1).map((i) => i.id).sort())
+  test('para o usuário aparecem as ondas 1 e 2 (74) e os tiros de corrida do HIIT', () => {
+    const prontos = CATALOGO.filter((i) => i.onda === 1 || i.onda === 2 || i.id === 'tiros-de-corrida').map((i) => i.id)
+    expect(prontos).toHaveLength(75)
+    expect(EXERCICIOS.map((e) => e.id).sort()).toEqual(prontos.sort())
   })
 
   test('o gerador só usa itens liberados, e "puxar" é só costas ou dorsais', () => {

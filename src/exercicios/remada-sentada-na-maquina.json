@@ -35,7 +35,200 @@
     "remada-unilateral-halter"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        158,
+        275
+      ],
+      "pe-direito": [
+        158,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              92,
+              240
+            ],
+            "r": 4.5,
+            "cor": "claro",
+            "ate": [
+              132,
+              240
+            ]
+          },
+          {
+            "de": [
+              112,
+              244
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              112,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              94,
+              282.5
+            ],
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": [
+              210,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              134,
+              150
+            ],
+            "r": 5,
+            "cor": "claro",
+            "ate": [
+              134,
+              196
+            ]
+          },
+          {
+            "de": [
+              140,
+              172
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              204,
+              172
+            ]
+          },
+          {
+            "de": [
+              204,
+              172
+            ],
+            "r": 3.5,
+            "cor": "escuro",
+            "ate": [
+              204,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              204,
+              96
+            ],
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": {
+              "junta": "maoD",
+              "desloc": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "de": [
+              204,
+              96
+            ],
+            "r": 3.5,
+            "cor": "escuro",
+            "ate": [
+              204,
+              172
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": {
+              "junta": "maoD",
+              "desloc": [
+                0,
+                0
+              ]
+            },
+            "r": 3.5,
+            "cor": "claro"
+          }
+        ],
+        "naFrente": true
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          110,
+          228
+        ],
+        "angulos": {
+          "tronco": -90,
+          "torax": -90,
+          "cabeca": -90,
+          "coxa": 0,
+          "canela": 90,
+          "pe": 17.79,
+          "mao": -80
+        },
+        "alvos": {
+          "punhoE": [
+            166,
+            172
+          ],
+          "punhoD": [
+            166,
+            172
+          ]
+        }
+      },
+      {
+        "raiz": [
+          110,
+          228
+        ],
+        "angulos": {
+          "tronco": -92,
+          "torax": -93,
+          "mao": -80
+        },
+        "alvos": {
+          "punhoE": [
+            124,
+            178
+          ],
+          "punhoD": [
+            124,
+            178
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.4,
+      "subida": 1.8
+    }
   },
   "revisado": false
 }

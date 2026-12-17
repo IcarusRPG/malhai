@@ -27,7 +27,54 @@
   "dica": "Para ficar mais difícil, faça num degrau, deixando o calcanhar descer além da borda.",
   "alternativas": [],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "ponta-pe-esquerdo",
+      "ponta-pe-direito"
+    ],
+    "apoios": {
+      "ponta-pe-esquerdo": [
+        163.8,
+        280.5
+      ],
+      "ponta-pe-direito": [
+        163.8,
+        280.5
+      ]
+    },
+    "poses": [
+      {
+        "raiz": [
+          146.7,
+          183.0
+        ],
+        "angulos": {
+          "tronco": -90,
+          "torax": -90,
+          "cabeca": -90,
+          "braco": 92,
+          "antebraco": 88,
+          "mao": 88,
+          "pe": 17.79
+        }
+      },
+      {
+        "raiz": [
+          154.4,
+          172.8
+        ],
+        "angulos": {
+          "pe": 58,
+          "tronco": -89
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.2,
+      "pausa": 0.5,
+      "subida": 1.6
+    }
   },
   "revisado": false
 }

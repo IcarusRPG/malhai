@@ -38,7 +38,100 @@
     "agachamento-bulgaro-com-halteres"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "ponta-pe-esquerdo"
+    ],
+    "apoios": {
+      "ponta-pe-esquerdo": [
+        80,
+        280.5
+      ]
+    },
+    "poses": [
+      {
+        "raiz": [
+          64.5,
+          183.6
+        ],
+        "angulos": {
+          "tronco": -90,
+          "torax": -90,
+          "cabeca": -88,
+          "braco": 92,
+          "antebraco": 91,
+          "mao": 91
+        },
+        "alvos": {
+          "tornozeloD": [
+            62.9,
+            275
+          ]
+        }
+      },
+      {
+        "raiz": [
+          90,
+          186
+        ],
+        "angulos": {
+          "peE": 25,
+          "peD": 8
+        },
+        "alvos": {
+          "tornozeloD": [
+            126,
+            258
+          ]
+        }
+      },
+      {
+        "raiz": [
+          134,
+          212
+        ],
+        "angulos": {
+          "peE": 50,
+          "peD": 17.79,
+          "tronco": -89
+        },
+        "alvos": {
+          "tornozeloD": [
+            190,
+            275
+          ]
+        }
+      },
+      {
+        "raiz": [
+          144,
+          229
+        ],
+        "angulos": {
+          "peE": 70,
+          "tronco": -88
+        },
+        "alvos": {
+          "tornozeloD": [
+            190,
+            275
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 2.2,
+      "pausa": 0.3,
+      "subida": 1.8
+    },
+    "equipamentos": [
+      {
+        "tipo": "halteres",
+        "presoEm": "maos",
+        "raio": 9
+      }
+    ]
   },
   "revisado": false
 }

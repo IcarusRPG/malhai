@@ -4,7 +4,7 @@ import {
   PE_PLANO, cinematicaDireta, dir, dist, esc, folgaDobra, ik2, local, ossos, soma, sub,
 } from './esqueleto'
 import type {
-  Animacao, Equipamento, Exercicio, Junta, Lado, PontoFixo, Pose, Posicoes, Quadro, RegraDobra, Vec, Vista,
+  Animacao, Equipamento, Exercicio, Junta, Lado, PontoFixo, PontoPeca, Pose, Posicoes, Quadro, RegraDobra, Vec, Vista,
 } from './tipos'
 
 const LADOS: Lado[] = ['E', 'D']
@@ -251,6 +251,17 @@ export function quadroNaFracao(prep: AnimacaoPreparada, u: number): Quadro {
   for (const eq of ex.animacao.equipamentos ?? []) {
     for (const pos of resolverEquip(eq)) {
       const item: Quadro['equipamentos'][number] = { tipo: eq.tipo, pos, raio: eq.raio, parado: eq.presoEm === 'chao' }
+      if (eq.pecas) {
+        const ponto = (x: PontoPeca): Vec => {
+          if (Array.isArray(x)) return x
+          const [dx, dy] = x.desloc ?? [0, 0]
+          if (!x.eixo) return soma(p[x.junta], [dx, dy])
+          const u = esc(sub(p[x.eixo], p[x.junta]), 1 / dist(p[x.eixo], p[x.junta]))
+          return soma(p[x.junta], soma(esc(u, dx), esc([-u[1], u[0]], dy)))
+        }
+        item.pecas = eq.pecas.map((pc) => ({ a: ponto(pc.de), b: pc.ate ? ponto(pc.ate) : undefined, r: pc.r, cor: pc.cor ?? 'escuro' }))
+        item.naFrente = eq.naFrente
+      }
       if (eq.tipo === 'polia') {
         // O cabo tem comprimento fixo: o quanto a pegada se afasta da roldana é o quanto a pilha sobe.
         const pegada = meioDaMao('D')

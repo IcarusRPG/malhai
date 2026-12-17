@@ -36,7 +36,124 @@
     "supino-inclinado-com-barra"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        240,
+        275
+      ],
+      "pe-direito": [
+        240,
+        275
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              122,
+              204
+            ],
+            "ate": [
+              172,
+              233
+            ],
+            "r": 5,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              172,
+              234
+            ],
+            "ate": [
+              204,
+              234
+            ],
+            "r": 5,
+            "cor": "claro"
+          },
+          {
+            "de": [
+              150,
+              226
+            ],
+            "ate": [
+              150,
+              282
+            ],
+            "r": 3
+          },
+          {
+            "de": [
+              192,
+              239
+            ],
+            "ate": [
+              192,
+              282
+            ],
+            "r": 3
+          },
+          {
+            "de": [
+              132,
+              282.5
+            ],
+            "ate": [
+              206,
+              282.5
+            ],
+            "r": 2.5
+          }
+        ]
+      },
+      {
+        "tipo": "halteres",
+        "presoEm": "maos",
+        "raio": 9
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          178,
+          222
+        ],
+        "angulos": {
+          "tronco": -150,
+          "torax": -150,
+          "cabeca": -145,
+          "braco": -88,
+          "antebraco": -88,
+          "mao": -88
+        }
+      },
+      {
+        "raiz": [
+          178,
+          222
+        ],
+        "angulos": {
+          "braco": 66,
+          "antebraco": -84,
+          "mao": -84
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.8,
+      "pausa": 0.3,
+      "subida": 1.2
+    }
   },
   "revisado": false
 }

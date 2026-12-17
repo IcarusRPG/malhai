@@ -35,7 +35,65 @@
     "super-homem"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ida-e-volta",
+    "fixos": [
+      "mao-esquerda"
+    ],
+    "apoios": {
+      "mao-esquerda": [
+        171,
+        275
+      ]
+    },
+    "poses": [
+      {
+        "raiz": [
+          122,
+          230
+        ],
+        "angulos": {
+          "tronco": -14,
+          "torax": -14,
+          "cabeca": -8,
+          "coxa": 90,
+          "canela": 180,
+          "pe": 180,
+          "braco": 92,
+          "antebraco": 88,
+          "mao": 0
+        },
+        "alvos": {
+          "punhoD": [
+            171,
+            275
+          ]
+        }
+      },
+      {
+        "raiz": [
+          122,
+          229
+        ],
+        "angulos": {
+          "coxaE": 184,
+          "canelaE": 184,
+          "peE": 175,
+          "maoD": -6
+        },
+        "alvos": {
+          "punhoD": [
+            226.5,
+            215
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "pausaInicial": 0.3,
+      "descida": 1.6,
+      "pausa": 0.8,
+      "subida": 1.6
+    }
   },
   "revisado": false
 }

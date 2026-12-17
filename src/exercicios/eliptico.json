@@ -36,7 +36,252 @@
     "bicicleta-reclinada"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ciclo",
+    "fixos": [],
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              92,
+              282.5
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              216,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              216,
+              282.5
+            ],
+            "r": 4,
+            "cor": "escuro",
+            "ate": [
+              204,
+              96
+            ]
+          },
+          {
+            "de": [
+              92,
+              262
+            ],
+            "r": 12,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              92,
+              262
+            ],
+            "r": 5,
+            "cor": "vazio"
+          },
+          {
+            "de": {
+              "junta": "punhoD",
+              "desloc": [
+                0,
+                0
+              ]
+            },
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": [
+              204,
+              100
+            ]
+          },
+          {
+            "de": {
+              "junta": "punhoE",
+              "desloc": [
+                0,
+                0
+              ]
+            },
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": [
+              204,
+              100
+            ]
+          },
+          {
+            "de": {
+              "junta": "tornozeloD",
+              "desloc": [
+                0,
+                10
+              ]
+            },
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": [
+              92,
+              262
+            ]
+          },
+          {
+            "de": {
+              "junta": "tornozeloE",
+              "desloc": [
+                0,
+                10
+              ]
+            },
+            "r": 2.5,
+            "cor": "escuro",
+            "ate": [
+              92,
+              262
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": {
+              "junta": "tornozeloD",
+              "desloc": [
+                -6,
+                10
+              ]
+            },
+            "r": 3,
+            "cor": "claro",
+            "ate": {
+              "junta": "tornozeloD",
+              "desloc": [
+                20,
+                10
+              ]
+            }
+          }
+        ],
+        "naFrente": true
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          144,
+          176
+        ],
+        "angulos": {
+          "tronco": -86,
+          "torax": -86,
+          "cabeca": -88,
+          "pe": 4,
+          "mao": -70
+        },
+        "alvos": {
+          "tornozeloD": [
+            164.0,
+            258.0
+          ],
+          "tornozeloE": [
+            128.0,
+            258.0
+          ],
+          "punhoD": [
+            164.0,
+            150
+          ],
+          "punhoE": [
+            188.0,
+            150
+          ]
+        }
+      },
+      {
+        "raiz": [
+          144,
+          178
+        ],
+        "angulos": {},
+        "alvos": {
+          "tornozeloD": [
+            146.0,
+            265.0
+          ],
+          "tornozeloE": [
+            146.0,
+            251.0
+          ],
+          "punhoD": [
+            176.0,
+            150
+          ],
+          "punhoE": [
+            176.0,
+            150
+          ]
+        }
+      },
+      {
+        "raiz": [
+          144,
+          176
+        ],
+        "angulos": {},
+        "alvos": {
+          "tornozeloD": [
+            128.0,
+            258.0
+          ],
+          "tornozeloE": [
+            164.0,
+            258.0
+          ],
+          "punhoD": [
+            188.0,
+            150
+          ],
+          "punhoE": [
+            164.0,
+            150
+          ]
+        }
+      },
+      {
+        "raiz": [
+          144,
+          178
+        ],
+        "angulos": {},
+        "alvos": {
+          "tornozeloD": [
+            146.0,
+            251.0
+          ],
+          "tornozeloE": [
+            146.0,
+            265.0
+          ],
+          "punhoD": [
+            176.0,
+            150
+          ],
+          "punhoE": [
+            176.0,
+            150
+          ]
+        }
+      }
+    ],
+    "tempos": {
+      "ciclo": 1.8
+    }
   },
   "revisado": false
 }

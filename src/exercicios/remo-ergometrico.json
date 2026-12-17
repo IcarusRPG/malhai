@@ -37,7 +37,206 @@
     "bicicleta-reclinada"
   ],
   "animacao": {
-    "poses": []
+    "modo": "ciclo",
+    "fixos": [
+      "pe-esquerdo",
+      "pe-direito"
+    ],
+    "apoios": {
+      "pe-esquerdo": [
+        196,
+        254
+      ],
+      "pe-direito": [
+        196,
+        254
+      ]
+    },
+    "equipamentos": [
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": [
+              40,
+              272
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              262,
+              272
+            ]
+          },
+          {
+            "de": [
+              196,
+              262
+            ],
+            "r": 4,
+            "cor": "escuro",
+            "ate": [
+              210,
+              238
+            ]
+          },
+          {
+            "de": [
+              250,
+              240
+            ],
+            "r": 15,
+            "cor": "escuro"
+          },
+          {
+            "de": [
+              250,
+              240
+            ],
+            "r": 6,
+            "cor": "vazio"
+          },
+          {
+            "de": [
+              250,
+              255
+            ],
+            "r": 3.5,
+            "cor": "escuro",
+            "ate": [
+              250,
+              282.5
+            ]
+          },
+          {
+            "de": [
+              44,
+              272
+            ],
+            "r": 3,
+            "cor": "escuro",
+            "ate": [
+              44,
+              282.5
+            ]
+          },
+          {
+            "de": {
+              "junta": "quadril",
+              "desloc": [
+                -12,
+                12
+              ]
+            },
+            "r": 4,
+            "cor": "claro",
+            "ate": {
+              "junta": "quadril",
+              "desloc": [
+                12,
+                12
+              ]
+            }
+          },
+          {
+            "de": {
+              "junta": "maoD",
+              "desloc": [
+                0,
+                0
+              ]
+            },
+            "r": 1,
+            "cor": "cabo",
+            "ate": [
+              246,
+              236
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "maquina",
+        "presoEm": "chao",
+        "pecas": [
+          {
+            "de": {
+              "junta": "maoD",
+              "desloc": [
+                0,
+                0
+              ]
+            },
+            "r": 3.5,
+            "cor": "claro"
+          }
+        ],
+        "naFrente": true
+      }
+    ],
+    "poses": [
+      {
+        "raiz": [
+          132,
+          256
+        ],
+        "angulos": {
+          "tronco": -58,
+          "torax": -58,
+          "cabeca": -50,
+          "pe": -62,
+          "braco": 12,
+          "antebraco": 2,
+          "mao": 2
+        }
+      },
+      {
+        "raiz": [
+          112,
+          256
+        ],
+        "angulos": {
+          "tronco": -82,
+          "torax": -82,
+          "cabeca": -80,
+          "braco": 22,
+          "antebraco": 12,
+          "mao": 12
+        }
+      },
+      {
+        "raiz": [
+          106,
+          256
+        ],
+        "angulos": {
+          "tronco": -108,
+          "torax": -108,
+          "cabeca": -100,
+          "braco": 118,
+          "antebraco": -10,
+          "mao": -10
+        }
+      },
+      {
+        "raiz": [
+          112,
+          256
+        ],
+        "angulos": {
+          "tronco": -80,
+          "torax": -80,
+          "cabeca": -78,
+          "braco": 22,
+          "antebraco": 12,
+          "mao": 12
+        }
+      }
+    ],
+    "tempos": {
+      "ciclo": 2.6
+    }
   },
   "revisado": false
 }
