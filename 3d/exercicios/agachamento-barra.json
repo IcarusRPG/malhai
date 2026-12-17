@@ -83,17 +83,17 @@
   "poses": [
     {
       "cotovelo_tronco_l": [
+        0.45,
         0.12,
-        0.35,
-        -0.45
+        -0.22
       ],
       "cotovelo_tronco_r": [
-        -0.12,
-        0.35,
-        -0.45
+        -0.45,
+        0.12,
+        -0.22
       ],
-      "pega_l": 0.31,
-      "pega_r": -0.31,
+      "pega_l": 0.4,
+      "pega_r": -0.4,
       "sentido_l": 1,
       "sentido_r": -1
     }
